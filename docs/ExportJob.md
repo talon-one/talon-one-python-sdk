@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **timezone** | **str** | A string containing an IANA timezone descriptor. | [optional] [default to 'UTC']
 **enabled** | **bool** | Whether the export job is enabled. | [optional] [default to False]
 **allow_concurrent_runs** | **bool** | Whether to allow concurrent runs of the job. | [optional] [default to False]
-**override_filename** | **str** | Filename that replaces the generated export filename, without extension. | [optional] 
 **id** | **int** | The internal ID of this entity. | 
 **account_id** | **int** | The ID of the account that owns this entity. | 
 **status** | [**ExportJobStatus**](ExportJobStatus.md) |  | [default to ExportJobStatus.IDLE]

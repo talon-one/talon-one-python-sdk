@@ -1,8 +1,10 @@
 # ExportJobLogResult
 
-Result of an export job run.
+Result of an export job run. A run that has not finished yet has the result `running`.
 
 ## Enum
+
+* `RUNNING` (value: `'running'`)
 
 * `SUCCESS` (value: `'success'`)
 

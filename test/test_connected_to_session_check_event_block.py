@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.award_loyalty_points_block1_program import AwardLoyaltyPointsBlock1Program
+from talon_one.models.connected_to_session_check_event_block import ConnectedToSessionCheckEventBlock
 
-class TestAwardLoyaltyPointsBlock1Program(unittest.TestCase):
-    """AwardLoyaltyPointsBlock1Program unit test stubs"""
+class TestConnectedToSessionCheckEventBlock(unittest.TestCase):
+    """ConnectedToSessionCheckEventBlock unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,28 +25,25 @@ class TestAwardLoyaltyPointsBlock1Program(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> AwardLoyaltyPointsBlock1Program:
-        """Test AwardLoyaltyPointsBlock1Program
+    def make_instance(self, include_optional) -> ConnectedToSessionCheckEventBlock:
+        """Test ConnectedToSessionCheckEventBlock
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `AwardLoyaltyPointsBlock1Program`
+        # uncomment below to create an instance of `ConnectedToSessionCheckEventBlock`
         """
-        model = AwardLoyaltyPointsBlock1Program()
+        model = ConnectedToSessionCheckEventBlock()
         if include_optional:
-            return AwardLoyaltyPointsBlock1Program(
-                id = 10,
-                name = 'MainProgram',
-                title = 'Main Loyalty Program'
+            return ConnectedToSessionCheckEventBlock(
+                operator = 'connectedToSession'
             )
         else:
-            return AwardLoyaltyPointsBlock1Program(
-                id = 10,
+            return ConnectedToSessionCheckEventBlock(
         )
         """
 
-    def testAwardLoyaltyPointsBlock1Program(self):
-        """Test AwardLoyaltyPointsBlock1Program"""
+    def testConnectedToSessionCheckEventBlock(self):
+        """Test ConnectedToSessionCheckEventBlock"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

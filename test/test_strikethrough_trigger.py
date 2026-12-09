@@ -39,7 +39,7 @@ class TestStrikethroughTrigger(unittest.TestCase):
                 type = 'CATALOG_SYNC',
                 triggered_at = '2020-06-10T09:05:27.993483Z',
                 total_affected_items = 1500,
-                payload = {catalogId=2, catalogVersion=100}
+                payload = {accountId=1, catalogId=10, catalogVersion=10}
             )
         else:
             return StrikethroughTrigger(
@@ -47,7 +47,7 @@ class TestStrikethroughTrigger(unittest.TestCase):
                 type = 'CATALOG_SYNC',
                 triggered_at = '2020-06-10T09:05:27.993483Z',
                 total_affected_items = 1500,
-                payload = {catalogId=2, catalogVersion=100},
+                payload = {accountId=1, catalogId=10, catalogVersion=10},
         )
         """
 

@@ -3121,7 +3121,7 @@ class ManagementApi:
     ) -> Campaign:
         """Create campaign
 
-        Create a campaign. A campaign is part of an Application and contains a set of rules. 
+        Create a campaign. A campaign is part of an Application and contains a set of rules.  You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset). 
 
         :param application_id: The ID of the Application. It is displayed in your Talon.One deployment URL. (required)
         :type application_id: int
@@ -3192,7 +3192,7 @@ class ManagementApi:
     ) -> ApiResponse[Campaign]:
         """Create campaign
 
-        Create a campaign. A campaign is part of an Application and contains a set of rules. 
+        Create a campaign. A campaign is part of an Application and contains a set of rules.  You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset). 
 
         :param application_id: The ID of the Application. It is displayed in your Talon.One deployment URL. (required)
         :type application_id: int
@@ -3263,7 +3263,7 @@ class ManagementApi:
     ) -> RESTResponseType:
         """Create campaign
 
-        Create a campaign. A campaign is part of an Application and contains a set of rules. 
+        Create a campaign. A campaign is part of an Application and contains a set of rules.  You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset). 
 
         :param application_id: The ID of the Application. It is displayed in your Talon.One deployment URL. (required)
         :type application_id: int
@@ -6412,7 +6412,7 @@ class ManagementApi:
     ) -> RulesetV2:
         """Create ruleset (V2)
 
-        Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.  Only the first block of a rule can be a condition. Every other block must be an effect.
+        Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign. Only the first block of a rule can be a condition. Every other block must be an effect.  You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
 
         :param application_id: The ID of the Application. It is displayed in your Talon.One deployment URL. (required)
         :type application_id: int
@@ -6488,7 +6488,7 @@ class ManagementApi:
     ) -> ApiResponse[RulesetV2]:
         """Create ruleset (V2)
 
-        Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.  Only the first block of a rule can be a condition. Every other block must be an effect.
+        Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign. Only the first block of a rule can be a condition. Every other block must be an effect.  You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
 
         :param application_id: The ID of the Application. It is displayed in your Talon.One deployment URL. (required)
         :type application_id: int
@@ -6564,7 +6564,7 @@ class ManagementApi:
     ) -> RESTResponseType:
         """Create ruleset (V2)
 
-        Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.  Only the first block of a rule can be a condition. Every other block must be an effect.
+        Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign. Only the first block of a rule can be a condition. Every other block must be an effect.  You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
 
         :param application_id: The ID of the Application. It is displayed in your Talon.One deployment URL. (required)
         :type application_id: int

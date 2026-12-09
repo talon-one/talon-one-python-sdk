@@ -21,6 +21,7 @@ from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,8 +38,9 @@ class ExpiringPointsData(BaseModel):
     created: Optional[datetime] = Field(default=None, description="The timestamp when the loyalty transaction occurred.", alias="Created", json_schema_extra={"examples": ["2023-01-24T14:15:22Z"]})
     awaits_activation: Optional[StrictBool] = Field(default=None, description="Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.", alias="AwaitsActivation", json_schema_extra={"examples": [False]})
     validity_duration: Optional[StrictStr] = Field(default=None, description="The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set. ", alias="ValidityDuration", json_schema_extra={"examples": ["30D"]})
+    transaction_uuid: Optional[UUID] = Field(default=None, description="The identifier of the points addition transaction in the loyalty ledger  that the expiring points come from. Each entry in `Data` refers to the  points of one addition transaction.  You can use this property to match the expiring points with deductions  in the loyalty ledger. This shows whether the points expired unused or  were redeemed before they expired. ", alias="TransactionUUID", json_schema_extra={"examples": ["9f3e4781-7fb6-5f0f-c6d7-f8f8c5b21222"]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["ExpiryDate", "LoyaltyProgramID", "CustomerProfileID", "AmountOfExpiringPoints", "SubledgerID", "Created", "AwaitsActivation", "ValidityDuration"]
+    __properties: ClassVar[List[str]] = ["ExpiryDate", "LoyaltyProgramID", "CustomerProfileID", "AmountOfExpiringPoints", "SubledgerID", "Created", "AwaitsActivation", "ValidityDuration", "TransactionUUID"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -105,7 +107,8 @@ class ExpiringPointsData(BaseModel):
             "SubledgerID": obj.get("SubledgerID"),
             "Created": obj.get("Created"),
             "AwaitsActivation": obj.get("AwaitsActivation"),
-            "ValidityDuration": obj.get("ValidityDuration")
+            "ValidityDuration": obj.get("ValidityDuration"),
+            "TransactionUUID": obj.get("TransactionUUID")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

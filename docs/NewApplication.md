@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **attributes_settings** | [**AttributesSettings**](AttributesSettings.md) |  | [optional] 
 **sandbox** | **bool** | Indicates if this is a live or sandbox Application. | [optional] 
 **enable_partial_discounts** | **bool** | Indicates if this Application supports partial discounts. | [optional] 
+**enable_partial_discounts_for_cascading_discounts** | **bool** | Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;.  | [optional] 
 **default_discount_additional_cost_per_item_scope** | **str** | The default scope to apply &#x60;setDiscountPerItem&#x60; effects on if no scope was provided with the effect.  | [optional] 
 **key** | **str** | Hex key for HMAC-signing API calls as coming from this application (16 hex digits). | [optional] 
 **enable_campaign_state_management** | **bool** | Indicates whether the campaign staging and revisions feature is enabled for the Application.  **Important:** After this feature is enabled, it cannot be disabled.  | [optional] 

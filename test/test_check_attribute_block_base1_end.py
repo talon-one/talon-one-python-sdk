@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.update_loyalty_program_membership_block1_program import UpdateLoyaltyProgramMembershipBlock1Program
+from talon_one.models.check_attribute_block_base1_end import CheckAttributeBlockBase1End
 
-class TestUpdateLoyaltyProgramMembershipBlock1Program(unittest.TestCase):
-    """UpdateLoyaltyProgramMembershipBlock1Program unit test stubs"""
+class TestCheckAttributeBlockBase1End(unittest.TestCase):
+    """CheckAttributeBlockBase1End unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,28 +25,28 @@ class TestUpdateLoyaltyProgramMembershipBlock1Program(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> UpdateLoyaltyProgramMembershipBlock1Program:
-        """Test UpdateLoyaltyProgramMembershipBlock1Program
+    def make_instance(self, include_optional) -> CheckAttributeBlockBase1End:
+        """Test CheckAttributeBlockBase1End
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `UpdateLoyaltyProgramMembershipBlock1Program`
+        # uncomment below to create an instance of `CheckAttributeBlockBase1End`
         """
-        model = UpdateLoyaltyProgramMembershipBlock1Program()
+        model = CheckAttributeBlockBase1End()
         if include_optional:
-            return UpdateLoyaltyProgramMembershipBlock1Program(
-                id = 10,
-                name = 'MainProgram',
-                title = 'Main Loyalty Program'
+            return CheckAttributeBlockBase1End(
+                time = 2024-05-01T00:00:00Z,
+                components = [year, month, day]
             )
         else:
-            return UpdateLoyaltyProgramMembershipBlock1Program(
-                id = 10,
+            return CheckAttributeBlockBase1End(
+                time = 2024-05-01T00:00:00Z,
+                components = [year, month, day],
         )
         """
 
-    def testUpdateLoyaltyProgramMembershipBlock1Program(self):
-        """Test UpdateLoyaltyProgramMembershipBlock1Program"""
+    def testCheckAttributeBlockBase1End(self):
+        """Test CheckAttributeBlockBase1End"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

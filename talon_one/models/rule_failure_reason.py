@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -43,8 +43,24 @@ class RuleFailureReason(BaseModel):
     details: Optional[StrictStr] = Field(default=None, description="More details about the failure.")
     evaluation_group_id: Optional[StrictInt] = Field(default=None, description="The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).", alias="evaluationGroupID", json_schema_extra={"examples": [3]})
     evaluation_group_mode: Optional[StrictStr] = Field(default=None, description="The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).", alias="evaluationGroupMode", json_schema_extra={"examples": ["stackable"]})
+    budget_action: Optional[StrictStr] = Field(default=None, description="The limitable action of the budget limit that was reached.", alias="budgetAction", json_schema_extra={"examples": ["setDiscount"]})
+    budget_limit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The configured budget limit that was reached.", alias="budgetLimit", json_schema_extra={"examples": [10000]})
+    budget_counter: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The value of the budget counter at the time the limit was reached.", alias="budgetCounter", json_schema_extra={"examples": [9000]})
+    budget_delta: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to `budgetCounter` will exceed `budgetLimit`.", alias="budgetDelta", json_schema_extra={"examples": [2000]})
+    budget_entities: Optional[List[StrictStr]] = Field(default=None, description="The entities that the reached budget limit applies to.", alias="budgetEntities", json_schema_extra={"examples": [["Campaign", "Profile"]]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["campaignID", "campaignName", "rulesetID", "couponID", "couponValue", "referralID", "referralValue", "rewardId", "rewardIntegrationId", "ruleIndex", "ruleName", "conditionIndex", "effectIndex", "details", "evaluationGroupID", "evaluationGroupMode"]
+    __properties: ClassVar[List[str]] = ["campaignID", "campaignName", "rulesetID", "couponID", "couponValue", "referralID", "referralValue", "rewardId", "rewardIntegrationId", "ruleIndex", "ruleName", "conditionIndex", "effectIndex", "details", "evaluationGroupID", "evaluationGroupMode", "budgetAction", "budgetLimit", "budgetCounter", "budgetDelta", "budgetEntities"]
+
+    @field_validator('budget_entities')
+    def budget_entities_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        for i in value:
+            if i not in set(['Campaign', 'Coupon', 'Referral', 'Profile', 'Identifier', 'Store', 'Session']):
+                raise ValueError("each list item must be one of ('Campaign', 'Coupon', 'Referral', 'Profile', 'Identifier', 'Store', 'Session')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -119,7 +135,12 @@ class RuleFailureReason(BaseModel):
             "effectIndex": obj.get("effectIndex"),
             "details": obj.get("details"),
             "evaluationGroupID": obj.get("evaluationGroupID"),
-            "evaluationGroupMode": obj.get("evaluationGroupMode")
+            "evaluationGroupMode": obj.get("evaluationGroupMode"),
+            "budgetAction": obj.get("budgetAction"),
+            "budgetLimit": obj.get("budgetLimit"),
+            "budgetCounter": obj.get("budgetCounter"),
+            "budgetDelta": obj.get("budgetDelta"),
+            "budgetEntities": obj.get("budgetEntities")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from talon_one.models.update_loyalty_program_membership_block1_program import UpdateLoyaltyProgramMembershipBlock1Program
+from talon_one.models.loyalty_program_block_reference import LoyaltyProgramBlockReference
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +32,7 @@ class UpdateLoyaltyProgramMembershipBlock(BaseModel):
     type: StrictStr = Field(description="Identifies the block variant and determines which additional properties are present in it.")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
     operator: StrictStr = Field(description="The action to perform. `join` adds the customer to the loyalty program.", json_schema_extra={"examples": ["join"]})
-    program: UpdateLoyaltyProgramMembershipBlock1Program
+    program: LoyaltyProgramBlockReference = Field(description="The loyalty program the customer joins.")
     join_date: Optional[Any] = Field(description="The date and time the customer joins the program. Cannot be in the future. Accepts one of: - An absolute timestamp in RFC 3339 format (e.g. `2026-01-15T10:00:00Z`). - A reference to a value, such as `{{$Now}}` or an attribute. - A relative time: an object with a `baseline` time, a `duration`, and an `operator`   that is `laterBy` or `earlierBy`. - A rounded time: an object with a `baseline` time, a `unit` (such as `day`, `hour` or   `month`), and a `direction` that is `start` or `end`. The baseline must be a relative   time whose duration uses the same unit.  See the examples for each form.", alias="joinDate", json_schema_extra={"examples": ["{{$Now}}"]})
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "type", "tags", "operator", "program", "joinDate"]
@@ -118,7 +118,7 @@ class UpdateLoyaltyProgramMembershipBlock(BaseModel):
             "type": obj.get("type"),
             "tags": obj.get("tags"),
             "operator": obj.get("operator"),
-            "program": UpdateLoyaltyProgramMembershipBlock1Program.from_dict(obj["program"]) if obj.get("program") is not None else None,
+            "program": LoyaltyProgramBlockReference.from_dict(obj["program"]) if obj.get("program") is not None else None,
             "joinDate": obj.get("joinDate")
         })
         # store additional fields in additional_properties

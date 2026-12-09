@@ -61,6 +61,7 @@ class TestUpdateApplication(unittest.TestCase):
                             ], ), ),
                 sandbox = True,
                 enable_partial_discounts = False,
+                enable_partial_discounts_for_cascading_discounts = False,
                 default_discount_additional_cost_per_item_scope = 'price',
                 default_evaluation_group_id = 3,
                 default_cart_item_filter_id = 3,

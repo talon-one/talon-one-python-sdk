@@ -17,21 +17,33 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from talon_one.models.block import Block
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AwardLoyaltyPointsBlock1Program(BaseModel):
+class CheckEventBlockBase(BaseModel):
     """
-    The loyalty program points are added to.
+    CheckEventBlockBase
     """ # noqa: E501
-    id: StrictInt = Field(description="The ID of the loyalty program.", json_schema_extra={"examples": [10]})
-    name: Optional[StrictStr] = Field(default=None, description="The internal name of the loyalty program.", json_schema_extra={"examples": ["MainProgram"]})
-    title: Optional[StrictStr] = Field(default=None, description="The display name of the loyalty program.", json_schema_extra={"examples": ["Main Loyalty Program"]})
+    id: Optional[StrictStr] = Field(default=None, description="Unique identifier for this block.", json_schema_extra={"examples": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]})
+    type: StrictStr = Field(description="Identifies the block variant and determines which additional properties are present in it.")
+    tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
+    operator: StrictStr = Field(description="The operator applied to the event.", json_schema_extra={"examples": ["ofType"]})
+    event_type: Optional[StrictStr] = Field(default=None, description="The event type to check against. Required for `ofType` and not allowed for `connectedToSession`.", alias="eventType", json_schema_extra={"examples": ["profileCreated"]})
+    matchers: Optional[List[Block]] = Field(default=None, description="Conditions on the event's attributes. All must pass. A bare `attribute` name refers to an event attribute. Not allowed for `connectedToSession`. In requests, each must be a `checkAttribute` block without `onFailure`.")
+    on_failure: Optional[List[Block]] = Field(default=None, description="Promotion blocks evaluated when this block fails or returns false.", alias="onFailure")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "title"]
+    __properties: ClassVar[List[str]] = ["id", "type", "tags", "operator", "eventType", "matchers", "onFailure"]
+
+    @field_validator('operator')
+    def operator_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['ofType', 'connectedToSession']):
+            raise ValueError("must be one of enum values ('ofType', 'connectedToSession')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -51,7 +63,7 @@ class AwardLoyaltyPointsBlock1Program(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AwardLoyaltyPointsBlock1Program from a JSON string"""
+        """Create an instance of CheckEventBlockBase from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -68,8 +80,8 @@ class AwardLoyaltyPointsBlock1Program(BaseModel):
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
-            "name",
-            "title",
+            "id",
+            "tags",
             "additional_properties",
         ])
 
@@ -78,6 +90,18 @@ class AwardLoyaltyPointsBlock1Program(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in matchers (list)
+        _items = []
+        if self.matchers:
+            for _item_matchers in self.matchers:
+                _items.append(_item_matchers.to_dict() if _item_matchers is not None else None)
+            _dict['matchers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in on_failure (list)
+        _items = []
+        if self.on_failure:
+            for _item_on_failure in self.on_failure:
+                _items.append(_item_on_failure.to_dict() if _item_on_failure is not None else None)
+            _dict['onFailure'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -87,7 +111,7 @@ class AwardLoyaltyPointsBlock1Program(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AwardLoyaltyPointsBlock1Program from a dict"""
+        """Create an instance of CheckEventBlockBase from a dict"""
         if obj is None:
             return None
 
@@ -96,8 +120,12 @@ class AwardLoyaltyPointsBlock1Program(BaseModel):
 
         _obj = cls.model_validate({
             "id": obj.get("id"),
-            "name": obj.get("name"),
-            "title": obj.get("title")
+            "type": obj.get("type"),
+            "tags": obj.get("tags"),
+            "operator": obj.get("operator"),
+            "eventType": obj.get("eventType"),
+            "matchers": [Block.from_dict(_item) for _item in obj["matchers"]] if obj.get("matchers") is not None else None,
+            "onFailure": [Block.from_dict(_item) for _item in obj["onFailure"]] if obj.get("onFailure") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

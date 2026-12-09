@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from talon_one.models.export_job_destination import ExportJobDestination
@@ -37,19 +37,8 @@ class NewExportJob(BaseModel):
     timezone: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=32)]] = Field(default='UTC', description="A string containing an IANA timezone descriptor.", json_schema_extra={"examples": ["Europe/Berlin"]})
     enabled: Optional[StrictBool] = Field(default=False, description="Whether the export job is enabled.", json_schema_extra={"examples": [True]})
     allow_concurrent_runs: Optional[StrictBool] = Field(default=False, description="Whether to allow concurrent runs of the job.", alias="allowConcurrentRuns")
-    override_filename: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Filename that replaces the generated export filename, without extension.", alias="overrideFilename", json_schema_extra={"examples": ["acme-exports"]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["type", "args", "destination", "cronSchedule", "timezone", "enabled", "allowConcurrentRuns", "overrideFilename"]
-
-    @field_validator('override_filename', mode="before")
-    def override_filename_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if isinstance(value, str) and not re.match(r"^\/?[A-Za-z0-9_-][A-Za-z0-9._\/-]*$", value):
-            raise ValueError(r"must validate the regular expression /^\/?[A-Za-z0-9_-][A-Za-z0-9._\/-]*$/")
-        return value
+    __properties: ClassVar[List[str]] = ["type", "args", "destination", "cronSchedule", "timezone", "enabled", "allowConcurrentRuns"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -121,8 +110,7 @@ class NewExportJob(BaseModel):
             "cronSchedule": obj.get("cronSchedule"),
             "timezone": obj.get("timezone") if obj.get("timezone") is not None else 'UTC',
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else False,
-            "allowConcurrentRuns": obj.get("allowConcurrentRuns") if obj.get("allowConcurrentRuns") is not None else False,
-            "overrideFilename": obj.get("overrideFilename")
+            "allowConcurrentRuns": obj.get("allowConcurrentRuns") if obj.get("allowConcurrentRuns") is not None else False
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

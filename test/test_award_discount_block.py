@@ -43,6 +43,7 @@ class TestAwardDiscountBlock(unittest.TestCase):
                 name = '10% Off',
                 value = None,
                 partial = False,
+                scope = 'cart',
                 target = None,
                 excluded_from_price_history = False
             )

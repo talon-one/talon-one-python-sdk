@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from talon_one.models.loyalty_program_block_reference import LoyaltyProgramBlockReference
 from talon_one.models.tier_block_reference import TierBlockReference
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,9 +35,10 @@ class CheckTierBlock(BaseModel):
     operator: StrictStr = Field(description="An indicator of how the block compares its elements.", json_schema_extra={"examples": ["member"]})
     subledger: StrictStr = Field(description="The name of the subledger to check a customer's tier in. Can be empty if this block checks the loyalty program's main ledger instead of a subledger. A subledger can only be used when the loyalty program that the tier is in has subledgers enabled. To specify the main ledger, provide an empty string (\"\").", json_schema_extra={"examples": [""]})
     tier: TierBlockReference = Field(description="The tier to check for.")
+    program: Optional[LoyaltyProgramBlockReference] = Field(default=None, description="The loyalty program to which the the tier belongs.")
     on_failure: Optional[List[Block]] = Field(default=None, description="Promotion blocks evaluated when this block fails or returns false.", alias="onFailure")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "type", "tags", "operator", "subledger", "tier", "onFailure"]
+    __properties: ClassVar[List[str]] = ["id", "type", "tags", "operator", "subledger", "tier", "program", "onFailure"]
 
     @field_validator('operator')
     def operator_validate_enum(cls, value):
@@ -77,11 +79,13 @@ class CheckTierBlock(BaseModel):
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
             "id",
             "tags",
+            "program",
             "additional_properties",
         ])
 
@@ -93,6 +97,9 @@ class CheckTierBlock(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of tier
         if self.tier:
             _dict['tier'] = self.tier.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of program
+        if self.program:
+            _dict['program'] = self.program.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in on_failure (list)
         _items = []
         if self.on_failure:
@@ -122,6 +129,7 @@ class CheckTierBlock(BaseModel):
             "operator": obj.get("operator"),
             "subledger": obj.get("subledger"),
             "tier": TierBlockReference.from_dict(obj["tier"]) if obj.get("tier") is not None else None,
+            "program": LoyaltyProgramBlockReference.from_dict(obj["program"]) if obj.get("program") is not None else None,
             "onFailure": [Block.from_dict(_item) for _item in obj["onFailure"]] if obj.get("onFailure") is not None else None
         })
         # store additional fields in additional_properties
