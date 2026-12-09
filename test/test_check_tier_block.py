@@ -43,7 +43,6 @@ class TestCheckTierBlock(unittest.TestCase):
                 operator = 'member',
                 subledger = '',
                 tier = None,
-                program = None,
                 on_failure = [
                     null
                     ]

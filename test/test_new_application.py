@@ -61,7 +61,6 @@ class TestNewApplication(unittest.TestCase):
                             ], ), ),
                 sandbox = True,
                 enable_partial_discounts = False,
-                enable_partial_discounts_for_cascading_discounts = False,
                 default_discount_additional_cost_per_item_scope = 'price',
                 key = '62ECB020842930cc',
                 enable_campaign_state_management = False,

@@ -41,7 +41,10 @@ class TestCheckLoyaltyBalanceBlock(unittest.TestCase):
                     ''
                     ],
                 operator = 'greaterThanOrEqual',
-                program = None,
+                program = talon_one.models.check_loyalty_balance_block1_program.CheckLoyaltyBalanceBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 subledger = '',
                 balance = 'current',
                 value = 500,
@@ -53,7 +56,10 @@ class TestCheckLoyaltyBalanceBlock(unittest.TestCase):
             return CheckLoyaltyBalanceBlock(
                 type = '',
                 operator = 'greaterThanOrEqual',
-                program = None,
+                program = talon_one.models.check_loyalty_balance_block1_program.CheckLoyaltyBalanceBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 subledger = '',
                 balance = 'current',
                 value = 500,

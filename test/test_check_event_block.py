@@ -36,11 +36,10 @@ class TestCheckEventBlock(unittest.TestCase):
         if include_optional:
             return CheckEventBlock(
                 id = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-                type = 'checkEvent',
+                type = '',
                 tags = [
                     ''
                     ],
-                operator = 'ofType',
                 event_type = 'profileCreated',
                 matchers = [
                     null
@@ -51,8 +50,8 @@ class TestCheckEventBlock(unittest.TestCase):
             )
         else:
             return CheckEventBlock(
-                type = 'checkEvent',
-                operator = 'ofType',
+                type = '',
+                event_type = 'profileCreated',
         )
         """
 

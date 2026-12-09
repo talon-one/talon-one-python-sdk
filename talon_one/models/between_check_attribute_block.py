@@ -19,8 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from talon_one.models.check_attribute_block_base1_end import CheckAttributeBlockBase1End
-from talon_one.models.check_attribute_block_base1_start import CheckAttributeBlockBase1Start
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,16 +31,16 @@ class BetweenCheckAttributeBlock(BaseModel):
     type: StrictStr = Field(description="A block discriminator of type `checkAttribute`.", json_schema_extra={"examples": ["checkAttribute"]})
     tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
     operator: StrictStr = Field(description="The range comparison operator. Must be `between`.")
-    attribute: Optional[Any] = Field(description="The attribute path identifier (e.g. \"$Session.Total\"), or a `MaskedTime` object for a day-of-week check.", json_schema_extra={"examples": ["$Session.Total"]})
-    value: Optional[Any] = Field(default=None, description="The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.", json_schema_extra={"examples": [100]})
+    attribute: Optional[Any] = Field(description="The attribute path identifier (e.g. \"$Session.Total\").", json_schema_extra={"examples": ["$Session.Total"]})
+    value: Optional[Any] = Field(default=None, description="The comparison value for scalar operators.", json_schema_extra={"examples": [100]})
     min: Optional[Any] = Field(description="The minimum value allowed for the `between` operator.", json_schema_extra={"examples": [10]})
     max: Optional[Any] = Field(description="The maximum value allowed for the `between` operator.", json_schema_extra={"examples": [100]})
-    start: Optional[CheckAttributeBlockBase1Start] = None
-    end: Optional[CheckAttributeBlockBase1End] = None
-    start_inclusive: Optional[StrictBool] = Field(default=None, description="Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.", alias="startInclusive", json_schema_extra={"examples": [True]})
-    end_inclusive: Optional[StrictBool] = Field(default=None, description="Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.", alias="endInclusive", json_schema_extra={"examples": [True]})
-    timezone_insensitive: Optional[StrictBool] = Field(default=None, description="Whether to compare times without converting them to the time zone of the Application. Applies to `equals` and `not(equals)` with a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects ignore this property and do not convert time zones. Must be `false` or omitted for `within` and `not(within)`.", alias="timezoneInsensitive", json_schema_extra={"examples": [False]})
-    values: Optional[Any] = Field(default=None, description="The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.", json_schema_extra={"examples": [[{"name": "Berlin district", "geometry": {"type": "Point", "coordinates": [13.405, 52.52]}}]]})
+    start: Optional[Any] = Field(default=None, description="The start value for the `within` operator.", json_schema_extra={"examples": ["2021-09-22T22:00:00Z"]})
+    end: Optional[Any] = Field(default=None, description="The end value for the `within` operator.", json_schema_extra={"examples": ["2021-09-22T22:00:00Z"]})
+    start_inclusive: Optional[StrictBool] = Field(default=None, description="When `true`, the `start` value is included in the range for the `within` operator.", alias="startInclusive", json_schema_extra={"examples": [True]})
+    end_inclusive: Optional[StrictBool] = Field(default=None, description="When `true`, the `end` value is included in the range for the `within` operator.", alias="endInclusive", json_schema_extra={"examples": [True]})
+    timezone_insensitive: Optional[StrictBool] = Field(default=None, description="Indicates whether the `within` operator ignores time zones and compares the wall-clock time only. When `false`, time zones are taken into account.", alias="timezoneInsensitive", json_schema_extra={"examples": [False]})
+    values: Optional[Any] = Field(default=None, description="The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute.", json_schema_extra={"examples": [[{"name": "Berlin district", "geometry": {"type": "Point", "coordinates": [13.405, 52.52]}}]]})
     count: Optional[Any] = Field(default=None, description="The count threshold for `containsAtLeast` and `containsExactly` operators.", json_schema_extra={"examples": [2]})
     on_failure: Optional[List[Block]] = Field(default=None, description="Promotion blocks evaluated when this block fails or returns false.", alias="onFailure")
     additional_properties: Dict[str, Any] = {}
@@ -107,12 +105,6 @@ class BetweenCheckAttributeBlock(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of start
-        if self.start:
-            _dict['start'] = self.start.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of end
-        if self.end:
-            _dict['end'] = self.end.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in on_failure (list)
         _items = []
         if self.on_failure:
@@ -144,6 +136,16 @@ class BetweenCheckAttributeBlock(BaseModel):
         if self.max is None and "max" in self.model_fields_set:
             _dict['max'] = None
 
+        # set to None if start (nullable) is None
+        # and model_fields_set contains the field
+        if self.start is None and "start" in self.model_fields_set:
+            _dict['start'] = None
+
+        # set to None if end (nullable) is None
+        # and model_fields_set contains the field
+        if self.end is None and "end" in self.model_fields_set:
+            _dict['end'] = None
+
         # set to None if values (nullable) is None
         # and model_fields_set contains the field
         if self.values is None and "values" in self.model_fields_set:
@@ -174,8 +176,8 @@ class BetweenCheckAttributeBlock(BaseModel):
             "value": obj.get("value"),
             "min": obj.get("min"),
             "max": obj.get("max"),
-            "start": CheckAttributeBlockBase1Start.from_dict(obj["start"]) if obj.get("start") is not None else None,
-            "end": CheckAttributeBlockBase1End.from_dict(obj["end"]) if obj.get("end") is not None else None,
+            "start": obj.get("start"),
+            "end": obj.get("end"),
             "startInclusive": obj.get("startInclusive"),
             "endInclusive": obj.get("endInclusive"),
             "timezoneInsensitive": obj.get("timezoneInsensitive"),

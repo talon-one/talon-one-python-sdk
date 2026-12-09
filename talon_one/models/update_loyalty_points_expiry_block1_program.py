@@ -17,20 +17,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class MaskedTime(BaseModel):
+class UpdateLoyaltyPointsExpiryBlock1Program(BaseModel):
     """
-    A time and the parts of it to compare. Use it as the `value` of `equals` or `not(equals)`, as list items with the same components for `oneOf` or `not(oneOf)`, or as both bounds of `within` or `not(within)`. For a day-of-week check, use it as the `attribute` of `oneOf` or `not(oneOf)`.
+    The loyalty program whose points' expiry is changed.
     """ # noqa: E501
-    time: Optional[Any] = Field(description="The time to compare.", json_schema_extra={"examples": ["2024-05-01T00:00:00Z"]})
-    components: List[StrictStr] = Field(description="The parts of `time` to compare: `year`, `month`, `day`, `hour` or `minute`. `equals` and `not(equals)` also accept `second` unless `timezoneInsensitive` is `true`. A day-of-week `attribute` uses `dayOfWeek`.", json_schema_extra={"examples": [["year", "month", "day"]]})
+    id: StrictInt = Field(description="The ID of the loyalty program.", json_schema_extra={"examples": [10]})
+    name: Optional[StrictStr] = Field(default=None, description="The internal name of the loyalty program.", json_schema_extra={"examples": ["MainProgram"]})
+    title: Optional[StrictStr] = Field(default=None, description="The display name of the loyalty program.", json_schema_extra={"examples": ["Main Loyalty Program"]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["time", "components"]
+    __properties: ClassVar[List[str]] = ["id", "name", "title"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -50,7 +51,7 @@ class MaskedTime(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of MaskedTime from a JSON string"""
+        """Create an instance of UpdateLoyaltyPointsExpiryBlock1Program from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -62,9 +63,13 @@ class MaskedTime(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "name",
+            "title",
             "additional_properties",
         ])
 
@@ -78,16 +83,11 @@ class MaskedTime(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
-        # set to None if time (nullable) is None
-        # and model_fields_set contains the field
-        if self.time is None and "time" in self.model_fields_set:
-            _dict['time'] = None
-
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of MaskedTime from a dict"""
+        """Create an instance of UpdateLoyaltyPointsExpiryBlock1Program from a dict"""
         if obj is None:
             return None
 
@@ -95,8 +95,9 @@ class MaskedTime(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "time": obj.get("time"),
-            "components": obj.get("components")
+            "id": obj.get("id"),
+            "name": obj.get("name"),
+            "title": obj.get("title")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

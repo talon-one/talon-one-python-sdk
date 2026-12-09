@@ -77,12 +77,7 @@ class TestIntegrationEventV3Response(unittest.TestCase):
                         effect_index = 56, 
                         details = '', 
                         evaluation_group_id = 3, 
-                        evaluation_group_mode = 'stackable', 
-                        budget_action = 'setDiscount', 
-                        budget_limit = 10000, 
-                        budget_counter = 9000, 
-                        budget_delta = 2000, 
-                        budget_entities = [Campaign, Profile], )
+                        evaluation_group_mode = 'stackable', )
                     ],
                 created_coupons = [
                     null

@@ -35,33 +35,10 @@ class TestEffectRollbackAddedLoyaltyPoints(unittest.TestCase):
         model = EffectRollbackAddedLoyaltyPoints()
         if include_optional:
             return EffectRollbackAddedLoyaltyPoints(
-                experiment_id = 12,
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'rollbackAddedLoyaltyPoints',
-                triggered_by_coupon = 4928,
-                triggered_for_catalog_item = 786,
-                condition_index = 786,
-                evaluation_group_id = 3,
-                evaluation_group_mode = 'stackable',
-                campaign_revision_id = 1,
-                campaign_revision_version_id = 5,
-                selected_price_type = 'member',
-                selected_price = 100,
-                adjustment_reference_id = '68851723-e6fa-488f-ace9-112581e6c19b',
-                reward_id = 7,
-                reward_integration_id = 'reward-unlock-123',
                 props = {programId=5, subLedgerId=main, value=100, recipientIntegrationId=URNGV8294NV, transactionUUID=8c2d3670-6ea5-4e9e-b5c6-e7e7b4a10111, cartItemPosition=1, cartItemSubPosition=1, cardIdentifier=loyalty-card-001}
             )
         else:
             return EffectRollbackAddedLoyaltyPoints(
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'rollbackAddedLoyaltyPoints',
                 props = {programId=5, subLedgerId=main, value=100, recipientIntegrationId=URNGV8294NV, transactionUUID=8c2d3670-6ea5-4e9e-b5c6-e7e7b4a10111, cartItemPosition=1, cartItemSubPosition=1, cardIdentifier=loyalty-card-001},
         )
         """

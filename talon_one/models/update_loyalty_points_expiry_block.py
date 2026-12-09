@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from talon_one.models.loyalty_program_block_reference import LoyaltyProgramBlockReference
+from talon_one.models.update_loyalty_points_expiry_block1_program import UpdateLoyaltyPointsExpiryBlock1Program
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +32,7 @@ class UpdateLoyaltyPointsExpiryBlock(BaseModel):
     type: StrictStr = Field(description="Identifies the block variant and determines which additional properties are present in it.")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
     operator: StrictStr = Field(description="`setTo` sets the expiry to an exact date; `laterBy` extends the current expiry by a relative duration.", json_schema_extra={"examples": ["setTo"]})
-    program: LoyaltyProgramBlockReference = Field(description="The loyalty program whose points' expiry is changed.")
+    program: UpdateLoyaltyPointsExpiryBlock1Program
     recipient: StrictStr = Field(description="The customer profile whose points are affected. `Current` targets the customer in the current session; `Advocate` targets the person who invited their friend via referral program.", json_schema_extra={"examples": ["Current"]})
     subledger: StrictStr = Field(description="The name of the subledger whose points' expiry is changed. Can be empty if this block targets the loyalty program's main ledger instead of a subledger.", json_schema_extra={"examples": ["main"]})
     value: Optional[Any] = Field(description="An absolute expiry date (ISO 8601) when `operator` is `setTo`, or a relative duration (e.g. `30D`) when `operator` is `laterBy`.", json_schema_extra={"examples": ["2026-12-31T00:00:00Z"]})
@@ -134,7 +134,7 @@ class UpdateLoyaltyPointsExpiryBlock(BaseModel):
             "type": obj.get("type"),
             "tags": obj.get("tags"),
             "operator": obj.get("operator"),
-            "program": LoyaltyProgramBlockReference.from_dict(obj["program"]) if obj.get("program") is not None else None,
+            "program": UpdateLoyaltyPointsExpiryBlock1Program.from_dict(obj["program"]) if obj.get("program") is not None else None,
             "recipient": obj.get("recipient"),
             "subledger": obj.get("subledger"),
             "value": obj.get("value"),

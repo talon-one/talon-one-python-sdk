@@ -45,7 +45,7 @@ class TestStrikethroughPriceNotification(unittest.TestCase):
                     type = 'CATALOG_SYNC', 
                     triggered_at = '2020-06-10T09:05:27.993483Z', 
                     total_affected_items = 1500, 
-                    payload = {accountId=1, catalogId=10, catalogVersion=10}, ),
+                    payload = {catalogId=2, catalogVersion=100}, ),
                 changed_items = [
                     talon_one.models.strikethrough_changed_item.StrikethroughChangedItem(
                         id = 1, 
@@ -86,7 +86,7 @@ class TestStrikethroughPriceNotification(unittest.TestCase):
                     type = 'CATALOG_SYNC', 
                     triggered_at = '2020-06-10T09:05:27.993483Z', 
                     total_affected_items = 1500, 
-                    payload = {accountId=1, catalogId=10, catalogVersion=10}, ),
+                    payload = {catalogId=2, catalogVersion=100}, ),
                 changed_items = [
                     talon_one.models.strikethrough_changed_item.StrikethroughChangedItem(
                         id = 1, 

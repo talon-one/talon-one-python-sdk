@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.within_check_attribute_block1_start import WithinCheckAttributeBlock1Start
+from talon_one.models.check_loyalty_balance_block1_program import CheckLoyaltyBalanceBlock1Program
 
-class TestWithinCheckAttributeBlock1Start(unittest.TestCase):
-    """WithinCheckAttributeBlock1Start unit test stubs"""
+class TestCheckLoyaltyBalanceBlock1Program(unittest.TestCase):
+    """CheckLoyaltyBalanceBlock1Program unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,28 +25,28 @@ class TestWithinCheckAttributeBlock1Start(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> WithinCheckAttributeBlock1Start:
-        """Test WithinCheckAttributeBlock1Start
+    def make_instance(self, include_optional) -> CheckLoyaltyBalanceBlock1Program:
+        """Test CheckLoyaltyBalanceBlock1Program
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `WithinCheckAttributeBlock1Start`
+        # uncomment below to create an instance of `CheckLoyaltyBalanceBlock1Program`
         """
-        model = WithinCheckAttributeBlock1Start()
+        model = CheckLoyaltyBalanceBlock1Program()
         if include_optional:
-            return WithinCheckAttributeBlock1Start(
-                time = 2024-05-01T00:00:00Z,
-                components = [year, month, day]
+            return CheckLoyaltyBalanceBlock1Program(
+                id = 10,
+                name = 'MainProgram',
+                title = 'Main Loyalty Program'
             )
         else:
-            return WithinCheckAttributeBlock1Start(
-                time = 2024-05-01T00:00:00Z,
-                components = [year, month, day],
+            return CheckLoyaltyBalanceBlock1Program(
+                id = 10,
         )
         """
 
-    def testWithinCheckAttributeBlock1Start(self):
-        """Test WithinCheckAttributeBlock1Start"""
+    def testCheckLoyaltyBalanceBlock1Program(self):
+        """Test CheckLoyaltyBalanceBlock1Program"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 
