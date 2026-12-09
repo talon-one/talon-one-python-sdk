@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | The ID of the tier. | 
 **name** | **str** | The display name of the tier. | 
-**min_points** | **float** | The minimum amount of points required to enter the tier. | 
-**upper_limit** | **float** |  | [optional] 
+**min_points** | **float** | The minimum amount of points required to enter the tier. | [readonly] 
+**upper_limit** | **float** |  | [optional] [readonly] 
 
 ## Example
 

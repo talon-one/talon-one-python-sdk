@@ -42,7 +42,6 @@ class TestExportJob(unittest.TestCase):
                 timezone = 'UTC',
                 enabled = True,
                 allow_concurrent_runs = True,
-                override_filename = 'acme-exports',
                 id = 6,
                 account_id = 3886,
                 status = 'idle',

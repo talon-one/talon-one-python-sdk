@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "26.24.0"
+__version__ = "26.25.0"
 
 # Define package exports
 __all__ = [
@@ -126,7 +126,6 @@ __all__ = [
     "AwardItemBlock",
     "AwardLoyaltyPointsAllItemsTarget",
     "AwardLoyaltyPointsBlock",
-    "AwardLoyaltyPointsBlock1Program",
     "AwardLoyaltyPointsBlock1Value",
     "AwardLoyaltyPointsBundleTarget",
     "AwardLoyaltyPointsCartTarget",
@@ -231,12 +230,14 @@ __all__ = [
     "CheckAchievementBlock",
     "CheckAttributeBlock",
     "CheckAttributeBlockBase",
+    "CheckAttributeBlockBase1End",
+    "CheckAttributeBlockBase1Start",
     "CheckAudienceBlock",
     "CheckBudgetBlock",
     "CheckCouponBlock",
     "CheckEventBlock",
+    "CheckEventBlockBase",
     "CheckLoyaltyBalanceBlock",
-    "CheckLoyaltyBalanceBlock1Program",
     "CheckLoyaltyCardBlock",
     "CheckReferralBlock",
     "CheckTierBlock",
@@ -245,6 +246,7 @@ __all__ = [
     "CollectionItem",
     "CollectionWithoutPayload",
     "ConfirmRisksRequest",
+    "ConnectedToSessionCheckEventBlock",
     "Coupon",
     "CouponCodeExpiringNotification",
     "CouponCodeExpiringNotificationData",
@@ -571,6 +573,8 @@ __all__ = [
     "ListCatalogItems200Response",
     "ListCheckAttributeBlock",
     "ListExperiments200Response",
+    "ListExportJobLogs",
+    "ListExportJobs",
     "ListGiveawaysPool200Response",
     "ListStores200Response",
     "ListWithCountCheckAttributeBlock",
@@ -615,6 +619,7 @@ __all__ = [
     "LoyaltyPointsPendingToActiveNotificationPolicy",
     "LoyaltyProgram",
     "LoyaltyProgramBalance",
+    "LoyaltyProgramBlockReference",
     "LoyaltyProgramEntity",
     "LoyaltyProgramLedgers",
     "LoyaltyProgramTransaction",
@@ -635,6 +640,7 @@ __all__ = [
     "ManagementKey",
     "ManagerConfig",
     "MapSelectorStep",
+    "MaskedTime",
     "MessageLogEntries",
     "MessageLogEntry",
     "MessageLogRequest",
@@ -732,6 +738,7 @@ __all__ = [
     "Notification",
     "NotificationActivation",
     "NotificationListItem",
+    "OfTypeCheckEventBlock",
     "OktaEvent",
     "OktaEventPayload",
     "OktaEventPayloadData",
@@ -786,7 +793,6 @@ __all__ = [
     "ProjectedTier",
     "PromoteExperiment",
     "RedeemLoyaltyPointsBlock",
-    "RedeemLoyaltyPointsBlock1Program",
     "RedeemLoyaltyPointsBlock1Value",
     "RedeemReferralEffectProps",
     "RedeemableCoupon",
@@ -985,10 +991,8 @@ __all__ = [
     "UpdateLoyaltyCard",
     "UpdateLoyaltyCardRequest",
     "UpdateLoyaltyPointsExpiryBlock",
-    "UpdateLoyaltyPointsExpiryBlock1Program",
     "UpdateLoyaltyProgram",
     "UpdateLoyaltyProgramMembershipBlock",
-    "UpdateLoyaltyProgramMembershipBlock1Program",
     "UpdateLoyaltyProgramTier",
     "UpdatePicklist",
     "UpdatePriceType",
@@ -1020,6 +1024,8 @@ __all__ = [
     "WebhookWithOutgoingIntegrationDetails",
     "WillAwardGiveawayEffectProps",
     "WithinCheckAttributeBlock",
+    "WithinCheckAttributeBlock1End",
+    "WithinCheckAttributeBlock1Start",
 ]
 
 # import apis into sdk package
@@ -1135,7 +1141,6 @@ from talon_one.models.award_giveaway_effect_props import AwardGiveawayEffectProp
 from talon_one.models.award_item_block import AwardItemBlock as AwardItemBlock
 from talon_one.models.award_loyalty_points_all_items_target import AwardLoyaltyPointsAllItemsTarget as AwardLoyaltyPointsAllItemsTarget
 from talon_one.models.award_loyalty_points_block import AwardLoyaltyPointsBlock as AwardLoyaltyPointsBlock
-from talon_one.models.award_loyalty_points_block1_program import AwardLoyaltyPointsBlock1Program as AwardLoyaltyPointsBlock1Program
 from talon_one.models.award_loyalty_points_block1_value import AwardLoyaltyPointsBlock1Value as AwardLoyaltyPointsBlock1Value
 from talon_one.models.award_loyalty_points_bundle_target import AwardLoyaltyPointsBundleTarget as AwardLoyaltyPointsBundleTarget
 from talon_one.models.award_loyalty_points_cart_target import AwardLoyaltyPointsCartTarget as AwardLoyaltyPointsCartTarget
@@ -1240,12 +1245,14 @@ from talon_one.models.change_profile_password import ChangeProfilePassword as Ch
 from talon_one.models.check_achievement_block import CheckAchievementBlock as CheckAchievementBlock
 from talon_one.models.check_attribute_block import CheckAttributeBlock as CheckAttributeBlock
 from talon_one.models.check_attribute_block_base import CheckAttributeBlockBase as CheckAttributeBlockBase
+from talon_one.models.check_attribute_block_base1_end import CheckAttributeBlockBase1End as CheckAttributeBlockBase1End
+from talon_one.models.check_attribute_block_base1_start import CheckAttributeBlockBase1Start as CheckAttributeBlockBase1Start
 from talon_one.models.check_audience_block import CheckAudienceBlock as CheckAudienceBlock
 from talon_one.models.check_budget_block import CheckBudgetBlock as CheckBudgetBlock
 from talon_one.models.check_coupon_block import CheckCouponBlock as CheckCouponBlock
 from talon_one.models.check_event_block import CheckEventBlock as CheckEventBlock
+from talon_one.models.check_event_block_base import CheckEventBlockBase as CheckEventBlockBase
 from talon_one.models.check_loyalty_balance_block import CheckLoyaltyBalanceBlock as CheckLoyaltyBalanceBlock
-from talon_one.models.check_loyalty_balance_block1_program import CheckLoyaltyBalanceBlock1Program as CheckLoyaltyBalanceBlock1Program
 from talon_one.models.check_loyalty_card_block import CheckLoyaltyCardBlock as CheckLoyaltyCardBlock
 from talon_one.models.check_referral_block import CheckReferralBlock as CheckReferralBlock
 from talon_one.models.check_tier_block import CheckTierBlock as CheckTierBlock
@@ -1254,6 +1261,7 @@ from talon_one.models.collection import Collection as Collection
 from talon_one.models.collection_item import CollectionItem as CollectionItem
 from talon_one.models.collection_without_payload import CollectionWithoutPayload as CollectionWithoutPayload
 from talon_one.models.confirm_risks_request import ConfirmRisksRequest as ConfirmRisksRequest
+from talon_one.models.connected_to_session_check_event_block import ConnectedToSessionCheckEventBlock as ConnectedToSessionCheckEventBlock
 from talon_one.models.coupon import Coupon as Coupon
 from talon_one.models.coupon_code_expiring_notification import CouponCodeExpiringNotification as CouponCodeExpiringNotification
 from talon_one.models.coupon_code_expiring_notification_data import CouponCodeExpiringNotificationData as CouponCodeExpiringNotificationData
@@ -1580,6 +1588,8 @@ from talon_one.models.list_campaign_store_budgets_store import ListCampaignStore
 from talon_one.models.list_catalog_items200_response import ListCatalogItems200Response as ListCatalogItems200Response
 from talon_one.models.list_check_attribute_block import ListCheckAttributeBlock as ListCheckAttributeBlock
 from talon_one.models.list_experiments200_response import ListExperiments200Response as ListExperiments200Response
+from talon_one.models.list_export_job_logs import ListExportJobLogs as ListExportJobLogs
+from talon_one.models.list_export_jobs import ListExportJobs as ListExportJobs
 from talon_one.models.list_giveaways_pool200_response import ListGiveawaysPool200Response as ListGiveawaysPool200Response
 from talon_one.models.list_stores200_response import ListStores200Response as ListStores200Response
 from talon_one.models.list_with_count_check_attribute_block import ListWithCountCheckAttributeBlock as ListWithCountCheckAttributeBlock
@@ -1624,6 +1634,7 @@ from talon_one.models.loyalty_points_pending_to_active_notification import Loyal
 from talon_one.models.loyalty_points_pending_to_active_notification_policy import LoyaltyPointsPendingToActiveNotificationPolicy as LoyaltyPointsPendingToActiveNotificationPolicy
 from talon_one.models.loyalty_program import LoyaltyProgram as LoyaltyProgram
 from talon_one.models.loyalty_program_balance import LoyaltyProgramBalance as LoyaltyProgramBalance
+from talon_one.models.loyalty_program_block_reference import LoyaltyProgramBlockReference as LoyaltyProgramBlockReference
 from talon_one.models.loyalty_program_entity import LoyaltyProgramEntity as LoyaltyProgramEntity
 from talon_one.models.loyalty_program_ledgers import LoyaltyProgramLedgers as LoyaltyProgramLedgers
 from talon_one.models.loyalty_program_transaction import LoyaltyProgramTransaction as LoyaltyProgramTransaction
@@ -1644,6 +1655,7 @@ from talon_one.models.mcpo_auth_token_request import MCPOAuthTokenRequest as MCP
 from talon_one.models.management_key import ManagementKey as ManagementKey
 from talon_one.models.manager_config import ManagerConfig as ManagerConfig
 from talon_one.models.map_selector_step import MapSelectorStep as MapSelectorStep
+from talon_one.models.masked_time import MaskedTime as MaskedTime
 from talon_one.models.message_log_entries import MessageLogEntries as MessageLogEntries
 from talon_one.models.message_log_entry import MessageLogEntry as MessageLogEntry
 from talon_one.models.message_log_request import MessageLogRequest as MessageLogRequest
@@ -1741,6 +1753,7 @@ from talon_one.models.new_webhook import NewWebhook as NewWebhook
 from talon_one.models.notification import Notification as Notification
 from talon_one.models.notification_activation import NotificationActivation as NotificationActivation
 from talon_one.models.notification_list_item import NotificationListItem as NotificationListItem
+from talon_one.models.of_type_check_event_block import OfTypeCheckEventBlock as OfTypeCheckEventBlock
 from talon_one.models.okta_event import OktaEvent as OktaEvent
 from talon_one.models.okta_event_payload import OktaEventPayload as OktaEventPayload
 from talon_one.models.okta_event_payload_data import OktaEventPayloadData as OktaEventPayloadData
@@ -1795,7 +1808,6 @@ from talon_one.models.profile_audiences_changes import ProfileAudiencesChanges a
 from talon_one.models.projected_tier import ProjectedTier as ProjectedTier
 from talon_one.models.promote_experiment import PromoteExperiment as PromoteExperiment
 from talon_one.models.redeem_loyalty_points_block import RedeemLoyaltyPointsBlock as RedeemLoyaltyPointsBlock
-from talon_one.models.redeem_loyalty_points_block1_program import RedeemLoyaltyPointsBlock1Program as RedeemLoyaltyPointsBlock1Program
 from talon_one.models.redeem_loyalty_points_block1_value import RedeemLoyaltyPointsBlock1Value as RedeemLoyaltyPointsBlock1Value
 from talon_one.models.redeem_referral_effect_props import RedeemReferralEffectProps as RedeemReferralEffectProps
 from talon_one.models.redeemable_coupon import RedeemableCoupon as RedeemableCoupon
@@ -1994,10 +2006,8 @@ from talon_one.models.update_export_job import UpdateExportJob as UpdateExportJo
 from talon_one.models.update_loyalty_card import UpdateLoyaltyCard as UpdateLoyaltyCard
 from talon_one.models.update_loyalty_card_request import UpdateLoyaltyCardRequest as UpdateLoyaltyCardRequest
 from talon_one.models.update_loyalty_points_expiry_block import UpdateLoyaltyPointsExpiryBlock as UpdateLoyaltyPointsExpiryBlock
-from talon_one.models.update_loyalty_points_expiry_block1_program import UpdateLoyaltyPointsExpiryBlock1Program as UpdateLoyaltyPointsExpiryBlock1Program
 from talon_one.models.update_loyalty_program import UpdateLoyaltyProgram as UpdateLoyaltyProgram
 from talon_one.models.update_loyalty_program_membership_block import UpdateLoyaltyProgramMembershipBlock as UpdateLoyaltyProgramMembershipBlock
-from talon_one.models.update_loyalty_program_membership_block1_program import UpdateLoyaltyProgramMembershipBlock1Program as UpdateLoyaltyProgramMembershipBlock1Program
 from talon_one.models.update_loyalty_program_tier import UpdateLoyaltyProgramTier as UpdateLoyaltyProgramTier
 from talon_one.models.update_picklist import UpdatePicklist as UpdatePicklist
 from talon_one.models.update_price_type import UpdatePriceType as UpdatePriceType
@@ -2029,4 +2039,6 @@ from talon_one.models.webhook_block_reference import WebhookBlockReference as We
 from talon_one.models.webhook_with_outgoing_integration_details import WebhookWithOutgoingIntegrationDetails as WebhookWithOutgoingIntegrationDetails
 from talon_one.models.will_award_giveaway_effect_props import WillAwardGiveawayEffectProps as WillAwardGiveawayEffectProps
 from talon_one.models.within_check_attribute_block import WithinCheckAttributeBlock as WithinCheckAttributeBlock
+from talon_one.models.within_check_attribute_block1_end import WithinCheckAttributeBlock1End as WithinCheckAttributeBlock1End
+from talon_one.models.within_check_attribute_block1_start import WithinCheckAttributeBlock1Start as WithinCheckAttributeBlock1Start
 

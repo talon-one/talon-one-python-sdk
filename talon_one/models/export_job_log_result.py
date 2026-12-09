@@ -20,12 +20,13 @@ from typing_extensions import Self
 
 class ExportJobLogResult(str, Enum):
     """
-    Result of an export job run.
+    Result of an export job run. A run that has not finished yet has the result `running`.
     """
 
     """
     allowed enum values
     """
+    RUNNING = 'running'
     SUCCESS = 'success'
     FAILED = 'failed'
 

@@ -42,7 +42,8 @@ class TestExpiringPointsData(unittest.TestCase):
                 subledger_id = 'sub-123',
                 created = '2023-01-24T14:15:22Z',
                 awaits_activation = False,
-                validity_duration = '30D'
+                validity_duration = '30D',
+                transaction_uuid = '9f3e4781-7fb6-5f0f-c6d7-f8f8c5b21222'
             )
         else:
             return ExpiringPointsData(

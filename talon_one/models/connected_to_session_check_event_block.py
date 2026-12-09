@@ -17,21 +17,29 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class CheckLoyaltyBalanceBlock1Program(BaseModel):
+class ConnectedToSessionCheckEventBlock(BaseModel):
     """
-    The loyalty program whose ledger balance is checked.
+    A variant of `CheckEventBlock` for the `connectedToSession` operator, which checks whether the event has a connected session.
     """ # noqa: E501
-    id: StrictInt = Field(description="The ID of the loyalty program.", json_schema_extra={"examples": [10]})
-    name: Optional[StrictStr] = Field(default=None, description="The internal name of the loyalty program.", json_schema_extra={"examples": ["MainProgram"]})
-    title: Optional[StrictStr] = Field(default=None, description="The display name of the loyalty program.", json_schema_extra={"examples": ["Main Loyalty Program"]})
+    operator: Optional[StrictStr] = Field(default=None, description="The operator applied to the event. Must be `connectedToSession`.", json_schema_extra={"examples": ["connectedToSession"]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "title"]
+    __properties: ClassVar[List[str]] = ["operator"]
+
+    @field_validator('operator')
+    def operator_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['connectedToSession']):
+            raise ValueError("must be one of enum values ('connectedToSession')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -51,7 +59,7 @@ class CheckLoyaltyBalanceBlock1Program(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of CheckLoyaltyBalanceBlock1Program from a JSON string"""
+        """Create an instance of ConnectedToSessionCheckEventBlock from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -63,13 +71,9 @@ class CheckLoyaltyBalanceBlock1Program(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
-            "name",
-            "title",
             "additional_properties",
         ])
 
@@ -87,7 +91,7 @@ class CheckLoyaltyBalanceBlock1Program(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of CheckLoyaltyBalanceBlock1Program from a dict"""
+        """Create an instance of ConnectedToSessionCheckEventBlock from a dict"""
         if obj is None:
             return None
 
@@ -95,9 +99,7 @@ class CheckLoyaltyBalanceBlock1Program(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id"),
-            "name": obj.get("name"),
-            "title": obj.get("title")
+            "operator": obj.get("operator")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

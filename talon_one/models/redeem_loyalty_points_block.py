@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from talon_one.models.redeem_loyalty_points_block1_program import RedeemLoyaltyPointsBlock1Program
+from talon_one.models.loyalty_program_block_reference import LoyaltyProgramBlockReference
 from talon_one.models.redeem_loyalty_points_block1_value import RedeemLoyaltyPointsBlock1Value
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,7 +32,7 @@ class RedeemLoyaltyPointsBlock(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="Unique identifier for this block.", json_schema_extra={"examples": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]})
     type: StrictStr = Field(description="Identifies the block variant and determines which additional properties are present in it.")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
-    program: RedeemLoyaltyPointsBlock1Program
+    program: LoyaltyProgramBlockReference = Field(description="The loyalty program whose balance points are deducted from.")
     subledger: StrictStr = Field(description="The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program's main ledger instead of a subledger.", json_schema_extra={"examples": ["main"]})
     value: RedeemLoyaltyPointsBlock1Value
     name: Optional[StrictStr] = Field(default=None, description="A custom description recorded as the reason for the point deduction.", json_schema_extra={"examples": ["Purchase Deduction"]})
@@ -110,7 +110,7 @@ class RedeemLoyaltyPointsBlock(BaseModel):
             "id": obj.get("id"),
             "type": obj.get("type"),
             "tags": obj.get("tags"),
-            "program": RedeemLoyaltyPointsBlock1Program.from_dict(obj["program"]) if obj.get("program") is not None else None,
+            "program": LoyaltyProgramBlockReference.from_dict(obj["program"]) if obj.get("program") is not None else None,
             "subledger": obj.get("subledger"),
             "value": RedeemLoyaltyPointsBlock1Value.from_dict(obj["value"]) if obj.get("value") is not None else None,
             "name": obj.get("name")

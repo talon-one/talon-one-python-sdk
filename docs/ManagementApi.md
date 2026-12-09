@@ -1068,6 +1068,8 @@ Create campaign
 
 Create a campaign. A campaign is part of an Application and contains a set of rules.
 
+You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
+
 
 ### Example
 
@@ -2004,9 +2006,10 @@ Name | Type | Description  | Notes
 
 Create ruleset (V2)
 
-Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.
-
+Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign.
 Only the first block of a rule can be a condition. Every other block must be an effect.
+
+You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
 
 ### Example
 
@@ -2041,7 +2044,7 @@ with talon_one.ApiClient(configuration) as api_client:
     api_instance = talon_one.ManagementApi(api_client)
     application_id = 56 # int | The ID of the Application. It is displayed in your Talon.One deployment URL.
     campaign_id = 56 # int | The ID of the campaign. It is displayed in your Talon.One deployment URL.
-    ruleset_v2 = talon_one.RulesetV2() # RulesetV2 | body
+    ruleset_v2 = {promotionRules=[{title=Gold plan sign-up, blocks=[{type=checkEvent, operator=ofType, eventType=signup_completed, matchers=[{type=checkAttribute, attribute=plan, operator=equals, value=gold}]}]}]} # RulesetV2 | body
 
     try:
         # Create ruleset (V2)

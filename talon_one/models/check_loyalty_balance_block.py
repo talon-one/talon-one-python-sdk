@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from talon_one.models.check_loyalty_balance_block1_program import CheckLoyaltyBalanceBlock1Program
+from talon_one.models.loyalty_program_block_reference import LoyaltyProgramBlockReference
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +32,7 @@ class CheckLoyaltyBalanceBlock(BaseModel):
     type: StrictStr = Field(description="Identifies the block variant and determines which additional properties are present in it.")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
     operator: StrictStr = Field(description="An indicator of how the block compares the balance to the value.", json_schema_extra={"examples": ["greaterThanOrEqual"]})
-    program: CheckLoyaltyBalanceBlock1Program
+    program: LoyaltyProgramBlockReference = Field(description="The loyalty program whose ledger balance is checked.")
     subledger: StrictStr = Field(description="The name of the subledger to check the balance of. Can be empty if this block checks the loyalty program's main ledger balance instead of a subledger. A subledger can only be used when the loyalty program has subledgers enabled.", json_schema_extra={"examples": [""]})
     balance: StrictStr = Field(description="The type of balance to check:  - `current` is the sum of currently active points  - `pending` is the sum of pending points.  - `negative` is the sum of negative points. It cannot be used with a subledger.  - `tentativeCurrent` is the tentative points balance within the current open customer session.", json_schema_extra={"examples": ["current"]})
     value: Union[StrictFloat, StrictInt] = Field(description="The numeric value to compare the balance against.", json_schema_extra={"examples": [500]})
@@ -129,7 +129,7 @@ class CheckLoyaltyBalanceBlock(BaseModel):
             "type": obj.get("type"),
             "tags": obj.get("tags"),
             "operator": obj.get("operator"),
-            "program": CheckLoyaltyBalanceBlock1Program.from_dict(obj["program"]) if obj.get("program") is not None else None,
+            "program": LoyaltyProgramBlockReference.from_dict(obj["program"]) if obj.get("program") is not None else None,
             "subledger": obj.get("subledger"),
             "balance": obj.get("balance"),
             "value": obj.get("value"),

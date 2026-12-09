@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.update_loyalty_points_expiry_block1_program import UpdateLoyaltyPointsExpiryBlock1Program
+from talon_one.models.list_export_jobs import ListExportJobs
 
-class TestUpdateLoyaltyPointsExpiryBlock1Program(unittest.TestCase):
-    """UpdateLoyaltyPointsExpiryBlock1Program unit test stubs"""
+class TestListExportJobs(unittest.TestCase):
+    """ListExportJobs unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,28 +25,32 @@ class TestUpdateLoyaltyPointsExpiryBlock1Program(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> UpdateLoyaltyPointsExpiryBlock1Program:
-        """Test UpdateLoyaltyPointsExpiryBlock1Program
+    def make_instance(self, include_optional) -> ListExportJobs:
+        """Test ListExportJobs
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `UpdateLoyaltyPointsExpiryBlock1Program`
+        # uncomment below to create an instance of `ListExportJobs`
         """
-        model = UpdateLoyaltyPointsExpiryBlock1Program()
+        model = ListExportJobs()
         if include_optional:
-            return UpdateLoyaltyPointsExpiryBlock1Program(
-                id = 10,
-                name = 'MainProgram',
-                title = 'Main Loyalty Program'
+            return ListExportJobs(
+                total_result_size = 1,
+                has_more = True,
+                data = [
+                    null
+                    ]
             )
         else:
-            return UpdateLoyaltyPointsExpiryBlock1Program(
-                id = 10,
+            return ListExportJobs(
+                data = [
+                    null
+                    ],
         )
         """
 
-    def testUpdateLoyaltyPointsExpiryBlock1Program(self):
-        """Test UpdateLoyaltyPointsExpiryBlock1Program"""
+    def testListExportJobs(self):
+        """Test ListExportJobs"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

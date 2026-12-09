@@ -44,12 +44,13 @@ class NewApplication(BaseModel):
     attributes_settings: Optional[AttributesSettings] = Field(default=None, alias="attributesSettings")
     sandbox: Optional[StrictBool] = Field(default=None, description="Indicates if this is a live or sandbox Application.")
     enable_partial_discounts: Optional[StrictBool] = Field(default=None, description="Indicates if this Application supports partial discounts.", alias="enablePartialDiscounts", json_schema_extra={"examples": [False]})
+    enable_partial_discounts_for_cascading_discounts: Optional[StrictBool] = Field(default=None, description="Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both `enablePartialDiscounts` and `enableCascadingDiscounts` are set to `true`. ", alias="enablePartialDiscountsForCascadingDiscounts", json_schema_extra={"examples": [False]})
     default_discount_additional_cost_per_item_scope: Optional[StrictStr] = Field(default=None, description="The default scope to apply `setDiscountPerItem` effects on if no scope was provided with the effect. ", alias="defaultDiscountAdditionalCostPerItemScope")
     key: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Hex key for HMAC-signing API calls as coming from this application (16 hex digits).")
     enable_campaign_state_management: Optional[StrictBool] = Field(default=None, description="Indicates whether the campaign staging and revisions feature is enabled for the Application.  **Important:** After this feature is enabled, it cannot be disabled. ", alias="enableCampaignStateManagement", json_schema_extra={"examples": [False]})
     best_prior_price_settings: Optional[BestPriorPriceSettings] = Field(default=None, alias="bestPriorPriceSettings")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "timezone", "currency", "caseSensitivity", "attributes", "limits", "defaultDiscountScope", "enableCascadingDiscounts", "enableFlattenedCartItems", "attributesSettings", "sandbox", "enablePartialDiscounts", "defaultDiscountAdditionalCostPerItemScope", "key", "enableCampaignStateManagement", "bestPriorPriceSettings"]
+    __properties: ClassVar[List[str]] = ["name", "description", "timezone", "currency", "caseSensitivity", "attributes", "limits", "defaultDiscountScope", "enableCascadingDiscounts", "enableFlattenedCartItems", "attributesSettings", "sandbox", "enablePartialDiscounts", "enablePartialDiscountsForCascadingDiscounts", "defaultDiscountAdditionalCostPerItemScope", "key", "enableCampaignStateManagement", "bestPriorPriceSettings"]
 
     @field_validator('case_sensitivity')
     def case_sensitivity_validate_enum(cls, value):
@@ -174,6 +175,7 @@ class NewApplication(BaseModel):
             "attributesSettings": AttributesSettings.from_dict(obj["attributesSettings"]) if obj.get("attributesSettings") is not None else None,
             "sandbox": obj.get("sandbox"),
             "enablePartialDiscounts": obj.get("enablePartialDiscounts"),
+            "enablePartialDiscountsForCascadingDiscounts": obj.get("enablePartialDiscountsForCascadingDiscounts"),
             "defaultDiscountAdditionalCostPerItemScope": obj.get("defaultDiscountAdditionalCostPerItemScope"),
             "key": obj.get("key"),
             "enableCampaignStateManagement": obj.get("enableCampaignStateManagement"),
