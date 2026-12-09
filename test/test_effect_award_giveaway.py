@@ -35,33 +35,10 @@ class TestEffectAwardGiveaway(unittest.TestCase):
         model = EffectAwardGiveaway()
         if include_optional:
             return EffectAwardGiveaway(
-                experiment_id = 12,
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'awardGiveaway',
-                triggered_by_coupon = 4928,
-                triggered_for_catalog_item = 786,
-                condition_index = 786,
-                evaluation_group_id = 3,
-                evaluation_group_mode = 'stackable',
-                campaign_revision_id = 1,
-                campaign_revision_version_id = 5,
-                selected_price_type = 'member',
-                selected_price = 100,
-                adjustment_reference_id = '68851723-e6fa-488f-ace9-112581e6c19b',
-                reward_id = 7,
-                reward_integration_id = 'reward-unlock-123',
                 props = {poolId=2, poolName=My pool, recipientIntegrationId=URNGV8294NV, giveawayId=5, code=57638t-67439hty}
             )
         else:
             return EffectAwardGiveaway(
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'awardGiveaway',
                 props = {poolId=2, poolName=My pool, recipientIntegrationId=URNGV8294NV, giveawayId=5, code=57638t-67439hty},
         )
         """

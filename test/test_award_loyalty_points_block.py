@@ -41,7 +41,10 @@ class TestAwardLoyaltyPointsBlock(unittest.TestCase):
                     ''
                     ],
                 name = 'Bonus',
-                program = None,
+                program = talon_one.models.award_loyalty_points_block1_program.AwardLoyaltyPointsBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 recipient = 'Current',
                 subledger = 'main',
                 target = None,
@@ -57,7 +60,10 @@ class TestAwardLoyaltyPointsBlock(unittest.TestCase):
             return AwardLoyaltyPointsBlock(
                 type = '',
                 name = 'Bonus',
-                program = None,
+                program = talon_one.models.award_loyalty_points_block1_program.AwardLoyaltyPointsBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 recipient = 'Current',
                 subledger = 'main',
                 target = None,

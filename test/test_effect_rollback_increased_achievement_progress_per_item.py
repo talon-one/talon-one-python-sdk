@@ -35,33 +35,10 @@ class TestEffectRollbackIncreasedAchievementProgressPerItem(unittest.TestCase):
         model = EffectRollbackIncreasedAchievementProgressPerItem()
         if include_optional:
             return EffectRollbackIncreasedAchievementProgressPerItem(
-                experiment_id = 12,
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'rollbackIncreasedAchievementProgressPerItem',
-                triggered_by_coupon = 4928,
-                triggered_for_catalog_item = 786,
-                condition_index = 786,
-                evaluation_group_id = 3,
-                evaluation_group_mode = 'stackable',
-                campaign_revision_id = 1,
-                campaign_revision_version_id = 5,
-                selected_price_type = 'member',
-                selected_price = 100,
-                adjustment_reference_id = '68851723-e6fa-488f-ace9-112581e6c19b',
-                reward_id = 7,
-                reward_integration_id = 'reward-unlock-123',
                 props = {achievementId=10, achievementName=FreeCoffee10Orders, progressTrackerId=42, decreaseProgressBy=1, currentProgress=6, target=10, cartItemPosition=1, cartItemSubPosition=1, bundleIndex=1, bundleName=my_bundle}
             )
         else:
             return EffectRollbackIncreasedAchievementProgressPerItem(
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'rollbackIncreasedAchievementProgressPerItem',
                 props = {achievementId=10, achievementName=FreeCoffee10Orders, progressTrackerId=42, decreaseProgressBy=1, currentProgress=6, target=10, cartItemPosition=1, cartItemSubPosition=1, bundleIndex=1, bundleName=my_bundle},
         )
         """

@@ -44,14 +44,13 @@ class UpdateApplication(BaseModel):
     attributes_settings: Optional[AttributesSettings] = Field(default=None, alias="attributesSettings")
     sandbox: Optional[StrictBool] = Field(default=None, description="Indicates if this is a live or sandbox Application.", json_schema_extra={"examples": [True]})
     enable_partial_discounts: Optional[StrictBool] = Field(default=None, description="Indicates if this Application supports partial discounts.", alias="enablePartialDiscounts", json_schema_extra={"examples": [False]})
-    enable_partial_discounts_for_cascading_discounts: Optional[StrictBool] = Field(default=None, description="Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both `enablePartialDiscounts` and `enableCascadingDiscounts` are set to `true`. ", alias="enablePartialDiscountsForCascadingDiscounts", json_schema_extra={"examples": [False]})
     default_discount_additional_cost_per_item_scope: Optional[StrictStr] = Field(default=None, description="The default scope to apply `setDiscountPerItem` effects on if no scope was provided with the effect. ", alias="defaultDiscountAdditionalCostPerItemScope", json_schema_extra={"examples": ["price"]})
     default_evaluation_group_id: Optional[StrictInt] = Field(default=None, description="The ID of the default campaign evaluation group to which new campaigns will be added unless a different group is selected when creating the campaign.", alias="defaultEvaluationGroupId", json_schema_extra={"examples": [3]})
     default_cart_item_filter_id: Optional[StrictInt] = Field(default=None, description="The ID of the default Cart-Item-Filter for this application.", alias="defaultCartItemFilterId", json_schema_extra={"examples": [3]})
     enable_campaign_state_management: Optional[StrictBool] = Field(default=None, description="Indicates whether the campaign staging and revisions feature is enabled for the Application.  **Important:** After this feature is enabled, it cannot be disabled. ", alias="enableCampaignStateManagement", json_schema_extra={"examples": [False]})
     best_prior_price_settings: Optional[BestPriorPriceSettings] = Field(default=None, alias="bestPriorPriceSettings")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "timezone", "currency", "caseSensitivity", "attributes", "limits", "defaultDiscountScope", "enableCascadingDiscounts", "enableFlattenedCartItems", "attributesSettings", "sandbox", "enablePartialDiscounts", "enablePartialDiscountsForCascadingDiscounts", "defaultDiscountAdditionalCostPerItemScope", "defaultEvaluationGroupId", "defaultCartItemFilterId", "enableCampaignStateManagement", "bestPriorPriceSettings"]
+    __properties: ClassVar[List[str]] = ["name", "description", "timezone", "currency", "caseSensitivity", "attributes", "limits", "defaultDiscountScope", "enableCascadingDiscounts", "enableFlattenedCartItems", "attributesSettings", "sandbox", "enablePartialDiscounts", "defaultDiscountAdditionalCostPerItemScope", "defaultEvaluationGroupId", "defaultCartItemFilterId", "enableCampaignStateManagement", "bestPriorPriceSettings"]
 
     @field_validator('case_sensitivity')
     def case_sensitivity_validate_enum(cls, value):
@@ -166,7 +165,6 @@ class UpdateApplication(BaseModel):
             "attributesSettings": AttributesSettings.from_dict(obj["attributesSettings"]) if obj.get("attributesSettings") is not None else None,
             "sandbox": obj.get("sandbox"),
             "enablePartialDiscounts": obj.get("enablePartialDiscounts"),
-            "enablePartialDiscountsForCascadingDiscounts": obj.get("enablePartialDiscountsForCascadingDiscounts"),
             "defaultDiscountAdditionalCostPerItemScope": obj.get("defaultDiscountAdditionalCostPerItemScope"),
             "defaultEvaluationGroupId": obj.get("defaultEvaluationGroupId"),
             "defaultCartItemFilterId": obj.get("defaultCartItemFilterId"),

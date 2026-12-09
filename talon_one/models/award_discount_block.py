@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from talon_one.models.award_discount_block1_value import AwardDiscountBlock1Value
 from talon_one.models.award_discount_target import AwardDiscountTarget
@@ -35,21 +35,10 @@ class AwardDiscountBlock(BaseModel):
     name: StrictStr = Field(description="The human-readable label attached to the discount.", json_schema_extra={"examples": ["10% Off"]})
     value: AwardDiscountBlock1Value
     partial: StrictBool = Field(description="Whether to apply a partial discount when the requested value exceeds the configured budget.", json_schema_extra={"examples": [False]})
-    scope: Optional[StrictStr] = Field(default=None, description="The scope the discount applies to. Determined by the `target`.   For a `cart` target, the discount applies to the whole session: - `item` applies to the cart items only. - `additionalCost` applies to the additional costs only. - `cart` applies to both cart items and additional costs.  For per-item targets (`allItems`, `selector`, `globalFilter`, and `bundle`), the discount applies to each matched item: - `item` applies to the item's price, excluding its additional costs. - `additionalCost` applies to the item's additional costs only. - `cart` applies to the item's price and its additional costs.   If omitted, the Application's default discount scope is used. Not supported for prorated targets or for the `additionalCost` target.", json_schema_extra={"examples": ["cart"]})
     target: AwardDiscountTarget
     excluded_from_price_history: Optional[StrictBool] = Field(default=None, description="When set to `true`, the applied discount is excluded from the item's [price history](https://docs.talon.one/docs/dev/integration-guides/best-prior-price#price-history).", alias="excludedFromPriceHistory", json_schema_extra={"examples": [False]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "type", "tags", "name", "value", "partial", "scope", "target", "excludedFromPriceHistory"]
-
-    @field_validator('scope')
-    def scope_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['item', 'cart', 'additionalCost']):
-            raise ValueError("must be one of enum values ('item', 'cart', 'additionalCost')")
-        return value
+    __properties: ClassVar[List[str]] = ["id", "type", "tags", "name", "value", "partial", "target", "excludedFromPriceHistory"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,7 +114,6 @@ class AwardDiscountBlock(BaseModel):
             "name": obj.get("name"),
             "value": AwardDiscountBlock1Value.from_dict(obj["value"]) if obj.get("value") is not None else None,
             "partial": obj.get("partial"),
-            "scope": obj.get("scope"),
             "target": AwardDiscountTarget.from_dict(obj["target"]) if obj.get("target") is not None else None,
             "excludedFromPriceHistory": obj.get("excludedFromPriceHistory")
         })

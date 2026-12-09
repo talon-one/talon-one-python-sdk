@@ -35,33 +35,10 @@ class TestEffectBoostLoyaltyTier(unittest.TestCase):
         model = EffectBoostLoyaltyTier()
         if include_optional:
             return EffectBoostLoyaltyTier(
-                experiment_id = 12,
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'boostLoyaltyTier',
-                triggered_by_coupon = 4928,
-                triggered_for_catalog_item = 786,
-                condition_index = 786,
-                evaluation_group_id = 3,
-                evaluation_group_mode = 'stackable',
-                campaign_revision_id = 1,
-                campaign_revision_version_id = 5,
-                selected_price_type = 'member',
-                selected_price = 100,
-                adjustment_reference_id = '68851723-e6fa-488f-ace9-112581e6c19b',
-                reward_id = 7,
-                reward_integration_id = 'reward-unlock-123',
                 props = {programId=5, subLedgerId=main, tierName=Gold, reason=Summer promotion, expiryDate=2025-01-01T00:00:00Z, boostUuid=27b16dbb-fbc7-4c02-99b1-b21b8a94c186}
             )
         else:
             return EffectBoostLoyaltyTier(
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'boostLoyaltyTier',
                 props = {programId=5, subLedgerId=main, tierName=Gold, reason=Summer promotion, expiryDate=2025-01-01T00:00:00Z, boostUuid=27b16dbb-fbc7-4c02-99b1-b21b8a94c186},
         )
         """

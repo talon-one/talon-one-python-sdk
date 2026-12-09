@@ -41,7 +41,8 @@ class TestUpdateExportJob(unittest.TestCase):
                 cron_schedule = '0 3 * * *',
                 timezone = 'UTC',
                 enabled = True,
-                allow_concurrent_runs = True
+                allow_concurrent_runs = True,
+                override_filename = 'acme-exports'
             )
         else:
             return UpdateExportJob(

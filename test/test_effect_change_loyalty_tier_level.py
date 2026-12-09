@@ -35,33 +35,10 @@ class TestEffectChangeLoyaltyTierLevel(unittest.TestCase):
         model = EffectChangeLoyaltyTierLevel()
         if include_optional:
             return EffectChangeLoyaltyTierLevel(
-                experiment_id = 12,
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'changeLoyaltyTierLevel',
-                triggered_by_coupon = 4928,
-                triggered_for_catalog_item = 786,
-                condition_index = 786,
-                evaluation_group_id = 3,
-                evaluation_group_mode = 'stackable',
-                campaign_revision_id = 1,
-                campaign_revision_version_id = 5,
-                selected_price_type = 'member',
-                selected_price = 100,
-                adjustment_reference_id = '68851723-e6fa-488f-ace9-112581e6c19b',
-                reward_id = 7,
-                reward_integration_id = 'reward-unlock-123',
                 props = {ruleTitle=Tier upgrade on purchase, programId=5, subLedgerId=main, previousTierName=Silver, newTierName=Gold, expiryDate=2025-12-31T23:59:59Z}
             )
         else:
             return EffectChangeLoyaltyTierLevel(
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'changeLoyaltyTierLevel',
                 props = {ruleTitle=Tier upgrade on purchase, programId=5, subLedgerId=main, previousTierName=Silver, newTierName=Gold, expiryDate=2025-12-31T23:59:59Z},
         )
         """

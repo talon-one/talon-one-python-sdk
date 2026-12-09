@@ -41,7 +41,10 @@ class TestUpdateLoyaltyPointsExpiryBlock(unittest.TestCase):
                     ''
                     ],
                 operator = 'setTo',
-                program = None,
+                program = talon_one.models.update_loyalty_points_expiry_block1_program.UpdateLoyaltyPointsExpiryBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 recipient = 'Current',
                 subledger = 'main',
                 value = 2026-12-31T00:00:00Z,
@@ -53,7 +56,10 @@ class TestUpdateLoyaltyPointsExpiryBlock(unittest.TestCase):
             return UpdateLoyaltyPointsExpiryBlock(
                 type = '',
                 operator = 'setTo',
-                program = None,
+                program = talon_one.models.update_loyalty_points_expiry_block1_program.UpdateLoyaltyPointsExpiryBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 recipient = 'Current',
                 subledger = 'main',
                 value = 2026-12-31T00:00:00Z,

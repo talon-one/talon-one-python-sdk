@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.list_export_jobs import ListExportJobs
+from talon_one.models.update_loyalty_points_expiry_block1_program import UpdateLoyaltyPointsExpiryBlock1Program
 
-class TestListExportJobs(unittest.TestCase):
-    """ListExportJobs unit test stubs"""
+class TestUpdateLoyaltyPointsExpiryBlock1Program(unittest.TestCase):
+    """UpdateLoyaltyPointsExpiryBlock1Program unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,32 +25,28 @@ class TestListExportJobs(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> ListExportJobs:
-        """Test ListExportJobs
+    def make_instance(self, include_optional) -> UpdateLoyaltyPointsExpiryBlock1Program:
+        """Test UpdateLoyaltyPointsExpiryBlock1Program
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `ListExportJobs`
+        # uncomment below to create an instance of `UpdateLoyaltyPointsExpiryBlock1Program`
         """
-        model = ListExportJobs()
+        model = UpdateLoyaltyPointsExpiryBlock1Program()
         if include_optional:
-            return ListExportJobs(
-                total_result_size = 1,
-                has_more = True,
-                data = [
-                    null
-                    ]
+            return UpdateLoyaltyPointsExpiryBlock1Program(
+                id = 10,
+                name = 'MainProgram',
+                title = 'Main Loyalty Program'
             )
         else:
-            return ListExportJobs(
-                data = [
-                    null
-                    ],
+            return UpdateLoyaltyPointsExpiryBlock1Program(
+                id = 10,
         )
         """
 
-    def testListExportJobs(self):
-        """Test ListExportJobs"""
+    def testUpdateLoyaltyPointsExpiryBlock1Program(self):
+        """Test UpdateLoyaltyPointsExpiryBlock1Program"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

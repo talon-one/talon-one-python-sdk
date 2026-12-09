@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.check_event_block_base import CheckEventBlockBase
+from talon_one.models.redeem_loyalty_points_block1_program import RedeemLoyaltyPointsBlock1Program
 
-class TestCheckEventBlockBase(unittest.TestCase):
-    """CheckEventBlockBase unit test stubs"""
+class TestRedeemLoyaltyPointsBlock1Program(unittest.TestCase):
+    """RedeemLoyaltyPointsBlock1Program unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,39 +25,28 @@ class TestCheckEventBlockBase(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> CheckEventBlockBase:
-        """Test CheckEventBlockBase
+    def make_instance(self, include_optional) -> RedeemLoyaltyPointsBlock1Program:
+        """Test RedeemLoyaltyPointsBlock1Program
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `CheckEventBlockBase`
+        # uncomment below to create an instance of `RedeemLoyaltyPointsBlock1Program`
         """
-        model = CheckEventBlockBase()
+        model = RedeemLoyaltyPointsBlock1Program()
         if include_optional:
-            return CheckEventBlockBase(
-                id = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-                type = '',
-                tags = [
-                    ''
-                    ],
-                operator = 'ofType',
-                event_type = 'profileCreated',
-                matchers = [
-                    null
-                    ],
-                on_failure = [
-                    null
-                    ]
+            return RedeemLoyaltyPointsBlock1Program(
+                id = 10,
+                name = 'MainProgram',
+                title = 'Main Loyalty Program'
             )
         else:
-            return CheckEventBlockBase(
-                type = '',
-                operator = 'ofType',
+            return RedeemLoyaltyPointsBlock1Program(
+                id = 10,
         )
         """
 
-    def testCheckEventBlockBase(self):
-        """Test CheckEventBlockBase"""
+    def testRedeemLoyaltyPointsBlock1Program(self):
+        """Test RedeemLoyaltyPointsBlock1Program"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

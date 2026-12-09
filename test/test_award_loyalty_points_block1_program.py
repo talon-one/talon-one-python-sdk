@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.connected_to_session_check_event_block import ConnectedToSessionCheckEventBlock
+from talon_one.models.award_loyalty_points_block1_program import AwardLoyaltyPointsBlock1Program
 
-class TestConnectedToSessionCheckEventBlock(unittest.TestCase):
-    """ConnectedToSessionCheckEventBlock unit test stubs"""
+class TestAwardLoyaltyPointsBlock1Program(unittest.TestCase):
+    """AwardLoyaltyPointsBlock1Program unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,25 +25,28 @@ class TestConnectedToSessionCheckEventBlock(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> ConnectedToSessionCheckEventBlock:
-        """Test ConnectedToSessionCheckEventBlock
+    def make_instance(self, include_optional) -> AwardLoyaltyPointsBlock1Program:
+        """Test AwardLoyaltyPointsBlock1Program
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `ConnectedToSessionCheckEventBlock`
+        # uncomment below to create an instance of `AwardLoyaltyPointsBlock1Program`
         """
-        model = ConnectedToSessionCheckEventBlock()
+        model = AwardLoyaltyPointsBlock1Program()
         if include_optional:
-            return ConnectedToSessionCheckEventBlock(
-                operator = 'connectedToSession'
+            return AwardLoyaltyPointsBlock1Program(
+                id = 10,
+                name = 'MainProgram',
+                title = 'Main Loyalty Program'
             )
         else:
-            return ConnectedToSessionCheckEventBlock(
+            return AwardLoyaltyPointsBlock1Program(
+                id = 10,
         )
         """
 
-    def testConnectedToSessionCheckEventBlock(self):
-        """Test ConnectedToSessionCheckEventBlock"""
+    def testAwardLoyaltyPointsBlock1Program(self):
+        """Test AwardLoyaltyPointsBlock1Program"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

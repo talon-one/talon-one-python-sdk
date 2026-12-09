@@ -41,14 +41,20 @@ class TestUpdateLoyaltyProgramMembershipBlock(unittest.TestCase):
                     ''
                     ],
                 operator = 'join',
-                program = None,
+                program = talon_one.models.update_loyalty_program_membership_block1_program.UpdateLoyaltyProgramMembershipBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 join_date = {{$Now}}
             )
         else:
             return UpdateLoyaltyProgramMembershipBlock(
                 type = '',
                 operator = 'join',
-                program = None,
+                program = talon_one.models.update_loyalty_program_membership_block1_program.UpdateLoyaltyProgramMembershipBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 join_date = {{$Now}},
         )
         """

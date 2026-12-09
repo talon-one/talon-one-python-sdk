@@ -17,46 +17,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional, Union
-from uuid import UUID
+from pydantic import ConfigDict
+from typing import Any, ClassVar, Dict, List
 from talon_one.models.change_loyalty_tier_level_effect_props import ChangeLoyaltyTierLevelEffectProps
+from talon_one.models.effect import Effect
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class EffectChangeLoyaltyTierLevel(BaseModel):
+class EffectChangeLoyaltyTierLevel(Effect):
     """
     EffectChangeLoyaltyTierLevel
     """ # noqa: E501
-    experiment_id: Optional[StrictInt] = Field(default=None, description="The ID of the experiment that campaign belongs to.", alias="experimentId", json_schema_extra={"examples": [12]})
-    campaign_id: StrictInt = Field(description="The ID of the campaign that triggered this effect.", alias="campaignId", json_schema_extra={"examples": [244]})
-    ruleset_id: StrictInt = Field(description="The ID of the ruleset that was active in the campaign when this effect was triggered.", alias="rulesetId", json_schema_extra={"examples": [73]})
-    rule_index: StrictInt = Field(description="The position of the rule that triggered this effect within the ruleset.", alias="ruleIndex", json_schema_extra={"examples": [2]})
-    rule_name: StrictStr = Field(description="The name of the rule that triggered this effect.", alias="ruleName", json_schema_extra={"examples": ["Give 20% discount"]})
-    effect_type: StrictStr = Field(description="An effect discriminator of type `changeLoyaltyTierLevel`.", alias="effectType")
-    triggered_by_coupon: Optional[StrictInt] = Field(default=None, description="The ID of the coupon that was being evaluated when this effect was triggered.", alias="triggeredByCoupon", json_schema_extra={"examples": [4928]})
-    triggered_for_catalog_item: Optional[StrictInt] = Field(default=None, description="The ID of the catalog item that was being evaluated when this effect was triggered.", alias="triggeredForCatalogItem", json_schema_extra={"examples": [786]})
-    condition_index: Optional[StrictInt] = Field(default=None, description="The index of the condition that was triggered.", alias="conditionIndex", json_schema_extra={"examples": [786]})
-    evaluation_group_id: Optional[StrictInt] = Field(default=None, description="The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).", alias="evaluationGroupID", json_schema_extra={"examples": [3]})
-    evaluation_group_mode: Optional[StrictStr] = Field(default=None, description="The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).", alias="evaluationGroupMode", json_schema_extra={"examples": ["stackable"]})
-    campaign_revision_id: Optional[StrictInt] = Field(default=None, description="The revision ID of the campaign that was used when triggering the effect.", alias="campaignRevisionId", json_schema_extra={"examples": [1]})
-    campaign_revision_version_id: Optional[StrictInt] = Field(default=None, description="The revision version ID of the campaign that was used when triggering the effect.", alias="campaignRevisionVersionId", json_schema_extra={"examples": [5]})
-    selected_price_type: Optional[StrictStr] = Field(default=None, description="The selected price type for the SKU targeted by this effect.", alias="selectedPriceType", json_schema_extra={"examples": ["member"]})
-    selected_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The value of the selected price type to apply to the SKU targeted by this effect, before any discounts are applied.", alias="selectedPrice", json_schema_extra={"examples": [100]})
-    adjustment_reference_id: Optional[UUID] = Field(default=None, description="The reference identifier of the selected price adjustment for this SKU. This is only returned if the `selectedPrice` resulted from a price adjustment.", alias="adjustmentReferenceId", json_schema_extra={"examples": ["68851723-e6fa-488f-ace9-112581e6c19b"]})
-    reward_id: Optional[StrictInt] = Field(default=None, description="The ID of the reward that was being evaluated when this effect was triggered.", alias="rewardId", json_schema_extra={"examples": [7]})
-    reward_integration_id: Optional[StrictStr] = Field(default=None, description="The integration ID of the specific customer reward whose usage produced this effect.", alias="rewardIntegrationId", json_schema_extra={"examples": ["reward-unlock-123"]})
     props: ChangeLoyaltyTierLevelEffectProps
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["experimentId", "campaignId", "rulesetId", "ruleIndex", "ruleName", "effectType", "triggeredByCoupon", "triggeredForCatalogItem", "conditionIndex", "evaluationGroupID", "evaluationGroupMode", "campaignRevisionId", "campaignRevisionVersionId", "selectedPriceType", "selectedPrice", "adjustmentReferenceId", "rewardId", "rewardIntegrationId", "props"]
-
-    @field_validator('effect_type')
-    def effect_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['changeLoyaltyTierLevel']):
-            raise ValueError("must be one of enum values ('changeLoyaltyTierLevel')")
-        return value
 
     model_config = ConfigDict(
         validate_by_name=True,

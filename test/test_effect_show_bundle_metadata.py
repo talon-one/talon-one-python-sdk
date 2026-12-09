@@ -35,33 +35,10 @@ class TestEffectShowBundleMetadata(unittest.TestCase):
         model = EffectShowBundleMetadata()
         if include_optional:
             return EffectShowBundleMetadata(
-                experiment_id = 12,
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'showBundleMetadata',
-                triggered_by_coupon = 4928,
-                triggered_for_catalog_item = 786,
-                condition_index = 786,
-                evaluation_group_id = 3,
-                evaluation_group_mode = 'stackable',
-                campaign_revision_id = 1,
-                campaign_revision_version_id = 5,
-                selected_price_type = 'member',
-                selected_price = 100,
-                adjustment_reference_id = '68851723-e6fa-488f-ace9-112581e6c19b',
-                reward_id = 7,
-                reward_integration_id = 'reward-unlock-123',
                 props = {description=Buy 2 get 1 free bundle, bundleAttributes=[category, brand], itemsIndices=[0, 1, 2]}
             )
         else:
             return EffectShowBundleMetadata(
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'showBundleMetadata',
                 props = {description=Buy 2 get 1 free bundle, bundleAttributes=[category, brand], itemsIndices=[0, 1, 2]},
         )
         """

@@ -37,7 +37,7 @@ class StrikethroughPriceNotification(BaseModel):
     total_batches: StrictInt = Field(description="The total number of batches for the notification.", alias="totalBatches", json_schema_extra={"examples": [10]})
     trigger: StrikethroughTrigger
     changed_items: List[StrikethroughChangedItem] = Field(alias="changedItems")
-    notification_type: StrictStr = Field(description="The type of notification.", alias="NotificationType", json_schema_extra={"examples": ["StrikethroughPrice"]})
+    notification_type: StrictStr = Field(description="The type of notification.", alias="NotificationType")
     sent_at: datetime = Field(description="Timestamp when the notification was sent by Talon.One. There may be a delay before the notification is delivered to the user.", alias="sentAt")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["version", "validFrom", "applicationId", "currentBatch", "totalBatches", "trigger", "changedItems", "NotificationType", "sentAt"]
@@ -55,8 +55,8 @@ class StrikethroughPriceNotification(BaseModel):
     @field_validator('notification_type')
     def notification_type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['StrikethroughPrice', 'PriceAdjustment']):
-            raise ValueError("must be one of enum values ('StrikethroughPrice', 'PriceAdjustment')")
+        if value not in set(['StrikethroughPrice']):
+            raise ValueError("must be one of enum values ('StrikethroughPrice')")
         return value
 
     model_config = ConfigDict(

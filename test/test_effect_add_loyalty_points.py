@@ -35,33 +35,10 @@ class TestEffectAddLoyaltyPoints(unittest.TestCase):
         model = EffectAddLoyaltyPoints()
         if include_optional:
             return EffectAddLoyaltyPoints(
-                experiment_id = 12,
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'addLoyaltyPoints',
-                triggered_by_coupon = 4928,
-                triggered_for_catalog_item = 786,
-                condition_index = 786,
-                evaluation_group_id = 3,
-                evaluation_group_mode = 'stackable',
-                campaign_revision_id = 1,
-                campaign_revision_version_id = 5,
-                selected_price_type = 'member',
-                selected_price = 100,
-                adjustment_reference_id = '68851723-e6fa-488f-ace9-112581e6c19b',
-                reward_id = 7,
-                reward_integration_id = 'reward-unlock-123',
                 props = {name=Points for purchase, programId=5, subLedgerId=main, value=100, desiredValue=100, recipientIntegrationId=URNGV8294NV, startDate=2024-01-01T00:00:00Z, expiryDate=2025-01-01T00:00:00Z, transactionUUID=8c2d3670-6ea5-4e9e-b5c6-e7e7b4a10111, cartItemPosition=1, cartItemSubPosition=1, cardIdentifier=loyalty-card-001, bundleIndex=1, bundleName=my_bundle, awaitsActivation=false, validityDuration=12M}
             )
         else:
             return EffectAddLoyaltyPoints(
-                campaign_id = 244,
-                ruleset_id = 73,
-                rule_index = 2,
-                rule_name = 'Give 20% discount',
-                effect_type = 'addLoyaltyPoints',
                 props = {name=Points for purchase, programId=5, subLedgerId=main, value=100, desiredValue=100, recipientIntegrationId=URNGV8294NV, startDate=2024-01-01T00:00:00Z, expiryDate=2025-01-01T00:00:00Z, transactionUUID=8c2d3670-6ea5-4e9e-b5c6-e7e7b4a10111, cartItemPosition=1, cartItemSubPosition=1, cardIdentifier=loyalty-card-001, bundleIndex=1, bundleName=my_bundle, awaitsActivation=false, validityDuration=12M},
         )
         """

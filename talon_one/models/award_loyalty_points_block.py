@@ -19,9 +19,9 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from talon_one.models.award_loyalty_points_block1_program import AwardLoyaltyPointsBlock1Program
 from talon_one.models.award_loyalty_points_block1_value import AwardLoyaltyPointsBlock1Value
 from talon_one.models.award_loyalty_points_target import AwardLoyaltyPointsTarget
-from talon_one.models.loyalty_program_block_reference import LoyaltyProgramBlockReference
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,7 +34,7 @@ class AwardLoyaltyPointsBlock(BaseModel):
     type: StrictStr = Field(description="Identifies the block variant and determines which additional properties are present in it.")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
     name: StrictStr = Field(description="The human-readable label attached to the awarded points.", json_schema_extra={"examples": ["Bonus"]})
-    program: LoyaltyProgramBlockReference = Field(description="The loyalty program points are added to.")
+    program: AwardLoyaltyPointsBlock1Program
     recipient: StrictStr = Field(description="The customer profile that receives the points. `Current` targets the customer in the current session; `Advocate` targets the person who invited their friend via referral program.", json_schema_extra={"examples": ["Current"]})
     subledger: StrictStr = Field(description="The name of the subledger to add points to. Can be empty if this block adds points to the loyalty program's main ledger instead of a subledger.", json_schema_extra={"examples": ["main"]})
     target: AwardLoyaltyPointsTarget
@@ -140,7 +140,7 @@ class AwardLoyaltyPointsBlock(BaseModel):
             "type": obj.get("type"),
             "tags": obj.get("tags"),
             "name": obj.get("name"),
-            "program": LoyaltyProgramBlockReference.from_dict(obj["program"]) if obj.get("program") is not None else None,
+            "program": AwardLoyaltyPointsBlock1Program.from_dict(obj["program"]) if obj.get("program") is not None else None,
             "recipient": obj.get("recipient"),
             "subledger": obj.get("subledger"),
             "target": AwardLoyaltyPointsTarget.from_dict(obj["target"]) if obj.get("target") is not None else None,
