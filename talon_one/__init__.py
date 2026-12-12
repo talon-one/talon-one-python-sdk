@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "26.25.0"
+__version__ = "97.97.186"
 
 # Define package exports
 __all__ = [
@@ -407,6 +407,7 @@ __all__ = [
     "ExperimentSegmentInsights",
     "ExperimentVariant",
     "ExperimentVariantAllocation",
+    "ExperimentVariantConfidence",
     "ExperimentVariantResult",
     "ExperimentVariantResultConfidence",
     "ExperimentVerdict",
@@ -1422,6 +1423,7 @@ from talon_one.models.experiment_segment_insight_variant import ExperimentSegmen
 from talon_one.models.experiment_segment_insights import ExperimentSegmentInsights as ExperimentSegmentInsights
 from talon_one.models.experiment_variant import ExperimentVariant as ExperimentVariant
 from talon_one.models.experiment_variant_allocation import ExperimentVariantAllocation as ExperimentVariantAllocation
+from talon_one.models.experiment_variant_confidence import ExperimentVariantConfidence as ExperimentVariantConfidence
 from talon_one.models.experiment_variant_result import ExperimentVariantResult as ExperimentVariantResult
 from talon_one.models.experiment_variant_result_confidence import ExperimentVariantResultConfidence as ExperimentVariantResultConfidence
 from talon_one.models.experiment_verdict import ExperimentVerdict as ExperimentVerdict

@@ -35,10 +35,24 @@ class TestConnectedToSessionCheckEventBlock(unittest.TestCase):
         model = ConnectedToSessionCheckEventBlock()
         if include_optional:
             return ConnectedToSessionCheckEventBlock(
-                operator = 'connectedToSession'
+                id = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+                type = 'checkEvent',
+                tags = [
+                    ''
+                    ],
+                operator = 'connectedToSession',
+                event_type = 'profileCreated',
+                matchers = [
+                    null
+                    ],
+                on_failure = [
+                    null
+                    ]
             )
         else:
             return ConnectedToSessionCheckEventBlock(
+                type = 'checkEvent',
+                operator = 'connectedToSession',
         )
         """
 

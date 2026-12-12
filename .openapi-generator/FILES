@@ -389,6 +389,7 @@ docs/ExperimentSegmentInsightVariant.md
 docs/ExperimentSegmentInsights.md
 docs/ExperimentVariant.md
 docs/ExperimentVariantAllocation.md
+docs/ExperimentVariantConfidence.md
 docs/ExperimentVariantResult.md
 docs/ExperimentVariantResultConfidence.md
 docs/ExperimentVerdict.md
@@ -1403,6 +1404,7 @@ talon_one/models/experiment_segment_insight_variant.py
 talon_one/models/experiment_segment_insights.py
 talon_one/models/experiment_variant.py
 talon_one/models/experiment_variant_allocation.py
+talon_one/models/experiment_variant_confidence.py
 talon_one/models/experiment_variant_result.py
 talon_one/models/experiment_variant_result_confidence.py
 talon_one/models/experiment_verdict.py
@@ -2404,6 +2406,7 @@ test/test_experiment_segment_insight_variant.py
 test/test_experiment_segment_insights.py
 test/test_experiment_variant.py
 test/test_experiment_variant_allocation.py
+test/test_experiment_variant_confidence.py
 test/test_experiment_variant_result.py
 test/test_experiment_variant_result_confidence.py
 test/test_experiment_verdict.py
