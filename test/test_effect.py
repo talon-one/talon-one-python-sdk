@@ -40,7 +40,7 @@ class TestEffect(unittest.TestCase):
                 ruleset_id = 73,
                 rule_index = 2,
                 rule_name = 'Give 20% discount',
-                effect_type = 'willAwardGiveaway',
+                effect_type = 'rejectCoupon',
                 triggered_by_coupon = 4928,
                 triggered_for_catalog_item = 786,
                 condition_index = 786,
@@ -61,7 +61,7 @@ class TestEffect(unittest.TestCase):
                 ruleset_id = 73,
                 rule_index = 2,
                 rule_name = 'Give 20% discount',
-                effect_type = 'willAwardGiveaway',
+                effect_type = 'rejectCoupon',
                 props = {poolId=2, poolName=My pool, recipientIntegrationId=URNGV8294NV},
         )
         """

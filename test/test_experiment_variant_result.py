@@ -38,7 +38,12 @@ class TestExperimentVariantResult(unittest.TestCase):
                 variant_id = 1,
                 variant_name = 'Variant A',
                 variant_weight = 50,
+                order = 0,
                 is_winner = True,
+                confidence = talon_one.models.experiment_variant_result_confidence.ExperimentVariantResultConfidence(
+                    avg_session_value = 100, 
+                    avg_discounted_session_value = 100, 
+                    avg_items_per_session = 100, ),
                 total_revenue = 100,
                 sessions_count = 100,
                 avg_items_per_session = 100,

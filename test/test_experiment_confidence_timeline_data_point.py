@@ -39,7 +39,13 @@ class TestExperimentConfidenceTimelineDataPoint(unittest.TestCase):
                 confidence = talon_one.models.experiment_variant_result_confidence.ExperimentVariantResultConfidence(
                     avg_session_value = 100, 
                     avg_discounted_session_value = 100, 
-                    avg_items_per_session = 100, )
+                    avg_items_per_session = 100, ),
+                variant_confidences = [
+                    talon_one.models.experiment_variant_confidence.ExperimentVariantConfidence(
+                        variant_id = 2, 
+                        order = 1, 
+                        confidence = null, )
+                    ]
             )
         else:
             return ExperimentConfidenceTimelineDataPoint(

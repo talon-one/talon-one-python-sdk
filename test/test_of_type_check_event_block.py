@@ -35,14 +35,24 @@ class TestOfTypeCheckEventBlock(unittest.TestCase):
         model = OfTypeCheckEventBlock()
         if include_optional:
             return OfTypeCheckEventBlock(
+                id = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+                type = 'checkEvent',
+                tags = [
+                    ''
+                    ],
                 operator = 'ofType',
                 event_type = 'profileCreated',
                 matchers = [
+                    null
+                    ],
+                on_failure = [
                     null
                     ]
             )
         else:
             return OfTypeCheckEventBlock(
+                type = 'checkEvent',
+                operator = 'ofType',
                 event_type = 'profileCreated',
         )
         """

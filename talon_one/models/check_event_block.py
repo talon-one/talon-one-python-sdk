@@ -17,12 +17,11 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from talon_one.models.connected_to_session_check_event_block import ConnectedToSessionCheckEventBlock
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-CHECKEVENTBLOCK_ONE_OF_SCHEMAS = ["CheckEventBlockBase", "object"]
+CHECKEVENTBLOCK_ONE_OF_SCHEMAS = ["ConnectedToSessionCheckEventBlock", "OfTypeCheckEventBlock"]
 
 class CheckEventBlock(BaseModel):
     """
@@ -32,8 +31,8 @@ class CheckEventBlock(BaseModel):
     oneof_schema_1_validator: Optional[OfTypeCheckEventBlock] = None
     # data type: ConnectedToSessionCheckEventBlock
     oneof_schema_2_validator: Optional[ConnectedToSessionCheckEventBlock] = None
-    actual_instance: Optional[Union[CheckEventBlockBase, object]] = None
-    one_of_schemas: Set[str] = { "CheckEventBlockBase", "object" }
+    actual_instance: Optional[Union[ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock]] = None
+    one_of_schemas: Set[str] = { "ConnectedToSessionCheckEventBlock", "OfTypeCheckEventBlock" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -71,10 +70,10 @@ class CheckEventBlock(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in CheckEventBlock with oneOf schemas: CheckEventBlockBase, object. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in CheckEventBlock with oneOf schemas: ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in CheckEventBlock with oneOf schemas: CheckEventBlockBase, object. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in CheckEventBlock with oneOf schemas: ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -120,10 +119,10 @@ class CheckEventBlock(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into CheckEventBlock with oneOf schemas: CheckEventBlockBase, object. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into CheckEventBlock with oneOf schemas: ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into CheckEventBlock with oneOf schemas: CheckEventBlockBase, object. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into CheckEventBlock with oneOf schemas: ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -137,7 +136,7 @@ class CheckEventBlock(BaseModel):
         else:
             return json.dumps(self.to_dict())
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], CheckEventBlockBase, object]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None
@@ -154,6 +153,7 @@ class CheckEventBlock(BaseModel):
         """Returns the string representation of the actual instance"""
         return pprint.pformat(self.model_dump())
 
+from talon_one.models.connected_to_session_check_event_block import ConnectedToSessionCheckEventBlock
 from talon_one.models.of_type_check_event_block import OfTypeCheckEventBlock
 # TODO: Rewrite to not use raise_errors
 CheckEventBlock.model_rebuild(raise_errors=False)

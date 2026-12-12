@@ -30,7 +30,7 @@ class ExperimentResult(BaseModel):
     ExperimentResult
     """ # noqa: E501
     variants: List[ExperimentVariantResult]
-    confidence: ExperimentVariantResultConfidence
+    confidence: ExperimentVariantResultConfidence = Field(description="**Deprecated.** Use the `confidence` property of each `ExperimentVariantResult` instead. Still returned for backwards compatibility, but only contains the confidence of the variant with `order: 1` relative to the baseline variant (`order: 0`). Confidence for any other variants is not included.")
     experiment_id: StrictInt = Field(alias="experimentId", json_schema_extra={"examples": [1]})
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["variants", "confidence", "experimentId"]

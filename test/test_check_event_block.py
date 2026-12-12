@@ -40,7 +40,7 @@ class TestCheckEventBlock(unittest.TestCase):
                 tags = [
                     ''
                     ],
-                operator = 'ofType',
+                operator = 'connectedToSession',
                 event_type = 'profileCreated',
                 matchers = [
                     null
@@ -52,7 +52,8 @@ class TestCheckEventBlock(unittest.TestCase):
         else:
             return CheckEventBlock(
                 type = 'checkEvent',
-                operator = 'ofType',
+                operator = 'connectedToSession',
+                event_type = 'profileCreated',
         )
         """
 

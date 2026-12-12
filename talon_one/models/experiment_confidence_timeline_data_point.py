@@ -19,7 +19,8 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from talon_one.models.experiment_variant_confidence import ExperimentVariantConfidence
 from talon_one.models.experiment_variant_result_confidence import ExperimentVariantResultConfidence
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,9 +31,10 @@ class ExperimentConfidenceTimelineDataPoint(BaseModel):
     ExperimentConfidenceTimelineDataPoint
     """ # noqa: E501
     var_date: datetime = Field(description="The date-time this data point represents.", alias="date", json_schema_extra={"examples": ["2024-01-15T00:00:00+07:00"]})
-    confidence: ExperimentVariantResultConfidence
+    confidence: ExperimentVariantResultConfidence = Field(description="**Deprecated.** Use `variantConfidences` instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.")
+    variant_confidences: Optional[List[ExperimentVariantConfidence]] = Field(default=None, description="Per-variant confidence relative to the baseline variant (`order: 0`), with one entry per test variant. Empty until there is sufficient data for all test variants.", alias="variantConfidences")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["date", "confidence"]
+    __properties: ClassVar[List[str]] = ["date", "confidence", "variantConfidences"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +80,12 @@ class ExperimentConfidenceTimelineDataPoint(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of confidence
         if self.confidence:
             _dict['confidence'] = self.confidence.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in variant_confidences (list)
+        _items = []
+        if self.variant_confidences:
+            for _item_variant_confidences in self.variant_confidences:
+                _items.append(_item_variant_confidences.to_dict() if _item_variant_confidences is not None else None)
+            _dict['variantConfidences'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -96,7 +104,8 @@ class ExperimentConfidenceTimelineDataPoint(BaseModel):
 
         _obj = cls.model_validate({
             "date": obj.get("date"),
-            "confidence": ExperimentVariantResultConfidence.from_dict(obj["confidence"]) if obj.get("confidence") is not None else None
+            "confidence": ExperimentVariantResultConfidence.from_dict(obj["confidence"]) if obj.get("confidence") is not None else None,
+            "variantConfidences": [ExperimentVariantConfidence.from_dict(_item) for _item in obj["variantConfidences"]] if obj.get("variantConfidences") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
