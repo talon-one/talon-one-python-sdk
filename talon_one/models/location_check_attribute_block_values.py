@@ -17,23 +17,23 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from talon_one.models.location_check_attribute_block1_values_one_of_inner import LocationCheckAttributeBlock1ValuesOneOfInner
+from talon_one.models.location_check_attribute_block_values_one_of_inner import LocationCheckAttributeBlockValuesOneOfInner
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-LOCATIONCHECKATTRIBUTEBLOCK1VALUES_ONE_OF_SCHEMAS = ["List[LocationCheckAttributeBlock1ValuesOneOfInner]", "str"]
+LOCATIONCHECKATTRIBUTEBLOCKVALUES_ONE_OF_SCHEMAS = ["List[LocationCheckAttributeBlockValuesOneOfInner]", "str"]
 
-class LocationCheckAttributeBlock1Values(BaseModel):
+class LocationCheckAttributeBlockValues(BaseModel):
     """
     The geometric areas to check the location against.
     """
-    # data type: List[LocationCheckAttributeBlock1ValuesOneOfInner]
-    oneof_schema_1_validator: Optional[List[LocationCheckAttributeBlock1ValuesOneOfInner]] = None
+    # data type: List[LocationCheckAttributeBlockValuesOneOfInner]
+    oneof_schema_1_validator: Optional[List[LocationCheckAttributeBlockValuesOneOfInner]] = None
     # data type: str
     oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, description="A reference to a list attribute that contains locations.", json_schema_extra={"examples": ["{{$Session.AllowedZones}}"]})
-    actual_instance: Optional[Union[List[LocationCheckAttributeBlock1ValuesOneOfInner], str]] = None
-    one_of_schemas: Set[str] = { "List[LocationCheckAttributeBlock1ValuesOneOfInner]", "str" }
+    actual_instance: Optional[Union[List[LocationCheckAttributeBlockValuesOneOfInner], str]] = None
+    one_of_schemas: Set[str] = { "List[LocationCheckAttributeBlockValuesOneOfInner]", "str" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -53,10 +53,10 @@ class LocationCheckAttributeBlock1Values(BaseModel):
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_oneof(cls, v):
-        instance = LocationCheckAttributeBlock1Values.model_construct()
+        instance = LocationCheckAttributeBlockValues.model_construct()
         error_messages = []
         match = 0
-        # validate data type: List[LocationCheckAttributeBlock1ValuesOneOfInner]
+        # validate data type: List[LocationCheckAttributeBlockValuesOneOfInner]
         try:
             instance.oneof_schema_1_validator = v
             match += 1
@@ -70,10 +70,10 @@ class LocationCheckAttributeBlock1Values(BaseModel):
             error_messages.append(str(e))
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in LocationCheckAttributeBlock1Values with oneOf schemas: List[LocationCheckAttributeBlock1ValuesOneOfInner], str. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in LocationCheckAttributeBlockValues with oneOf schemas: List[LocationCheckAttributeBlockValuesOneOfInner], str. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in LocationCheckAttributeBlock1Values with oneOf schemas: List[LocationCheckAttributeBlock1ValuesOneOfInner], str. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in LocationCheckAttributeBlockValues with oneOf schemas: List[LocationCheckAttributeBlockValuesOneOfInner], str. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -88,13 +88,13 @@ class LocationCheckAttributeBlock1Values(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into List[LocationCheckAttributeBlock1ValuesOneOfInner]
+        # deserialize data into List[LocationCheckAttributeBlockValuesOneOfInner]
         try:
             # validation
             data = json.loads(json_str)
             if not isinstance(data, list):
                 raise ValueError("Expected an array")
-            data = [LocationCheckAttributeBlock1ValuesOneOfInner.from_dict(item) for item in data]
+            data = [LocationCheckAttributeBlockValuesOneOfInner.from_dict(item) for item in data]
             instance.oneof_schema_1_validator = data
             # assign value to actual_instance
             instance.actual_instance = instance.oneof_schema_1_validator
@@ -113,10 +113,10 @@ class LocationCheckAttributeBlock1Values(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into LocationCheckAttributeBlock1Values with oneOf schemas: List[LocationCheckAttributeBlock1ValuesOneOfInner], str. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into LocationCheckAttributeBlockValues with oneOf schemas: List[LocationCheckAttributeBlockValuesOneOfInner], str. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into LocationCheckAttributeBlock1Values with oneOf schemas: List[LocationCheckAttributeBlock1ValuesOneOfInner], str. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into LocationCheckAttributeBlockValues with oneOf schemas: List[LocationCheckAttributeBlockValuesOneOfInner], str. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -130,7 +130,7 @@ class LocationCheckAttributeBlock1Values(BaseModel):
         else:
             return json.dumps(self.to_dict())
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], List[LocationCheckAttributeBlock1ValuesOneOfInner], str]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], List[LocationCheckAttributeBlockValuesOneOfInner], str]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

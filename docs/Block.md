@@ -30,12 +30,12 @@ Name | Type | Description | Notes
 **attribute** | [**AttributeBlockReference**](AttributeBlockReference.md) | The attribute being updated. | 
 **min** | **object** | The minimum value allowed for the &#x60;between&#x60; operator. | 
 **max** | **object** | The maximum value allowed for the &#x60;between&#x60; operator. | 
-**start** | [**WithinCheckAttributeBlock1Start**](WithinCheckAttributeBlock1Start.md) |  | 
-**end** | [**WithinCheckAttributeBlock1End**](WithinCheckAttributeBlock1End.md) |  | 
+**start** | [**WithinCheckAttributeBlockStart**](WithinCheckAttributeBlockStart.md) |  | 
+**end** | [**WithinCheckAttributeBlockEnd**](WithinCheckAttributeBlockEnd.md) |  | 
 **start_inclusive** | **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
 **end_inclusive** | **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
 **timezone_insensitive** | **bool** | Only &#x60;false&#x60; is valid for &#x60;within&#x60; and &#x60;not(within)&#x60;. Omitting it has the same effect. | [optional] 
-**values** | [**LocationCheckAttributeBlock1Values**](LocationCheckAttributeBlock1Values.md) |  | 
+**values** | [**LocationCheckAttributeBlockValues**](LocationCheckAttributeBlockValues.md) |  | 
 **count** | **object** | The count threshold for this operator. | 
 **audience** | [**AudienceBlockReference**](AudienceBlockReference.md) | The audience to add the customer to or remove them from. | 
 **program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program whose balance points are deducted from. | 

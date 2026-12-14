@@ -1,4 +1,4 @@
-# WithinCheckAttributeBlock1Start
+# WithinCheckAttributeBlockStart
 
 The start of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
 
@@ -12,19 +12,19 @@ Name | Type | Description | Notes
 ## Example
 
 ```python
-from talon_one.models.within_check_attribute_block1_start import WithinCheckAttributeBlock1Start
+from talon_one.models.within_check_attribute_block_start import WithinCheckAttributeBlockStart
 
 # TODO update the JSON string below
 json = "{}"
-# create an instance of WithinCheckAttributeBlock1Start from a JSON string
-within_check_attribute_block1_start_instance = WithinCheckAttributeBlock1Start.from_json(json)
+# create an instance of WithinCheckAttributeBlockStart from a JSON string
+within_check_attribute_block_start_instance = WithinCheckAttributeBlockStart.from_json(json)
 # print the JSON string representation of the object
-print(WithinCheckAttributeBlock1Start.to_json())
+print(WithinCheckAttributeBlockStart.to_json())
 
 # convert the object into a dict
-within_check_attribute_block1_start_dict = within_check_attribute_block1_start_instance.to_dict()
-# create an instance of WithinCheckAttributeBlock1Start from a dict
-within_check_attribute_block1_start_from_dict = WithinCheckAttributeBlock1Start.from_dict(within_check_attribute_block1_start_dict)
+within_check_attribute_block_start_dict = within_check_attribute_block_start_instance.to_dict()
+# create an instance of WithinCheckAttributeBlockStart from a dict
+within_check_attribute_block_start_from_dict = WithinCheckAttributeBlockStart.from_dict(within_check_attribute_block_start_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

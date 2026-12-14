@@ -17,47 +17,27 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from talon_one.models.check_attribute_block_base1_end import CheckAttributeBlockBase1End
-from talon_one.models.check_attribute_block_base1_start import CheckAttributeBlockBase1Start
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ScalarCheckAttributeBlock(BaseModel):
     """
-    ScalarCheckAttributeBlock
+    Variant of `CheckAttributeBlock` for operators that compare an attribute against a single value.
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description="Unique identifier for this block.", json_schema_extra={"examples": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]})
-    type: StrictStr = Field(description="A block discriminator of type `checkAttribute`.", json_schema_extra={"examples": ["checkAttribute"]})
-    tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
-    operator: StrictStr = Field(description="The comparison operator applied to the attribute.")
-    attribute: Optional[Any] = Field(description="The attribute path identifier (e.g. \"$Session.Total\"), or a `MaskedTime` object for a day-of-week check.", json_schema_extra={"examples": ["$Session.Total"]})
+    operator: Optional[StrictStr] = Field(default=None, description="The comparison operator applied to the attribute.")
     value: Optional[Any] = Field(description="The comparison value for this operator. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.", json_schema_extra={"examples": [100]})
-    min: Optional[Any] = Field(default=None, description="The minimum value allowed for the `between` operator.", json_schema_extra={"examples": [10]})
-    max: Optional[Any] = Field(default=None, description="The maximum value allowed for the `between` operator.", json_schema_extra={"examples": [100]})
-    start: Optional[CheckAttributeBlockBase1Start] = None
-    end: Optional[CheckAttributeBlockBase1End] = None
-    start_inclusive: Optional[StrictBool] = Field(default=None, description="Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.", alias="startInclusive", json_schema_extra={"examples": [True]})
-    end_inclusive: Optional[StrictBool] = Field(default=None, description="Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.", alias="endInclusive", json_schema_extra={"examples": [True]})
-    timezone_insensitive: Optional[StrictBool] = Field(default=None, description="Whether to compare times without converting them to the time zone of the Application. Applies to `equals` and `not(equals)` with a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects ignore this property and do not convert time zones. Must be `false` or omitted for `within` and `not(within)`.", alias="timezoneInsensitive", json_schema_extra={"examples": [False]})
-    values: Optional[Any] = Field(default=None, description="The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.", json_schema_extra={"examples": [[{"name": "Berlin district", "geometry": {"type": "Point", "coordinates": [13.405, 52.52]}}]]})
-    count: Optional[Any] = Field(default=None, description="The count threshold for `containsAtLeast` and `containsExactly` operators.", json_schema_extra={"examples": [2]})
-    on_failure: Optional[List[Block]] = Field(default=None, description="Promotion blocks evaluated when this block fails or returns false.", alias="onFailure")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "type", "tags", "operator", "attribute", "value", "min", "max", "start", "end", "startInclusive", "endInclusive", "timezoneInsensitive", "values", "count", "onFailure"]
-
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['checkAttribute']):
-            raise ValueError("must be one of enum values ('checkAttribute')")
-        return value
+    __properties: ClassVar[List[str]] = ["operator", "value"]
 
     @field_validator('operator')
     def operator_validate_enum(cls, value):
         """Validates the enum"""
+        if value is None:
+            return value
+
         if value not in set(['equals', 'not(equals)', 'lessThan', 'lessThanOrEqual', 'greaterThan', 'greaterThanOrEqual', 'contains', 'not(contains)', 'matchesRegexp', 'startsWith', 'endsWith', 'oneOf', 'not(oneOf)', 'inCollection', 'not(inCollection)', 'after', 'before']):
             raise ValueError("must be one of enum values ('equals', 'not(equals)', 'lessThan', 'lessThanOrEqual', 'greaterThan', 'greaterThanOrEqual', 'contains', 'not(contains)', 'matchesRegexp', 'startsWith', 'endsWith', 'oneOf', 'not(oneOf)', 'inCollection', 'not(inCollection)', 'after', 'before')")
         return value
@@ -92,13 +72,9 @@ class ScalarCheckAttributeBlock(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
-            "id",
-            "tags",
             "additional_properties",
         ])
 
@@ -107,52 +83,15 @@ class ScalarCheckAttributeBlock(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of start
-        if self.start:
-            _dict['start'] = self.start.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of end
-        if self.end:
-            _dict['end'] = self.end.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in on_failure (list)
-        _items = []
-        if self.on_failure:
-            for _item_on_failure in self.on_failure:
-                _items.append(_item_on_failure.to_dict() if _item_on_failure is not None else None)
-            _dict['onFailure'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
-        # set to None if attribute (nullable) is None
-        # and model_fields_set contains the field
-        if self.attribute is None and "attribute" in self.model_fields_set:
-            _dict['attribute'] = None
-
         # set to None if value (nullable) is None
         # and model_fields_set contains the field
         if self.value is None and "value" in self.model_fields_set:
             _dict['value'] = None
-
-        # set to None if min (nullable) is None
-        # and model_fields_set contains the field
-        if self.min is None and "min" in self.model_fields_set:
-            _dict['min'] = None
-
-        # set to None if max (nullable) is None
-        # and model_fields_set contains the field
-        if self.max is None and "max" in self.model_fields_set:
-            _dict['max'] = None
-
-        # set to None if values (nullable) is None
-        # and model_fields_set contains the field
-        if self.values is None and "values" in self.model_fields_set:
-            _dict['values'] = None
-
-        # set to None if count (nullable) is None
-        # and model_fields_set contains the field
-        if self.count is None and "count" in self.model_fields_set:
-            _dict['count'] = None
 
         return _dict
 
@@ -166,22 +105,8 @@ class ScalarCheckAttributeBlock(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id"),
-            "type": obj.get("type"),
-            "tags": obj.get("tags"),
             "operator": obj.get("operator"),
-            "attribute": obj.get("attribute"),
-            "value": obj.get("value"),
-            "min": obj.get("min"),
-            "max": obj.get("max"),
-            "start": CheckAttributeBlockBase1Start.from_dict(obj["start"]) if obj.get("start") is not None else None,
-            "end": CheckAttributeBlockBase1End.from_dict(obj["end"]) if obj.get("end") is not None else None,
-            "startInclusive": obj.get("startInclusive"),
-            "endInclusive": obj.get("endInclusive"),
-            "timezoneInsensitive": obj.get("timezoneInsensitive"),
-            "values": obj.get("values"),
-            "count": obj.get("count"),
-            "onFailure": [Block.from_dict(_item) for _item in obj["onFailure"]] if obj.get("onFailure") is not None else None
+            "value": obj.get("value")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
@@ -190,7 +115,4 @@ class ScalarCheckAttributeBlock(BaseModel):
 
         return _obj
 
-from talon_one.models.block import Block
-# TODO: Rewrite to not use raise_errors
-ScalarCheckAttributeBlock.model_rebuild(raise_errors=False)
 

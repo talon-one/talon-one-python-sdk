@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, f
 from typing import Any, List, Optional
 from talon_one.models.award_discount_block import AwardDiscountBlock
 from talon_one.models.award_loyalty_points_block import AwardLoyaltyPointsBlock
+from talon_one.models.check_attribute_block import CheckAttributeBlock
 from talon_one.models.create_coupon_block import CreateCouponBlock
 from talon_one.models.create_referral_block import CreateReferralBlock
 from talon_one.models.passthrough_block import PassthroughBlock
@@ -635,7 +636,6 @@ class Block(BaseModel):
 from talon_one.models.award_giveaway_block import AwardGiveawayBlock
 from talon_one.models.award_item_block import AwardItemBlock
 from talon_one.models.check_achievement_block import CheckAchievementBlock
-from talon_one.models.check_attribute_block import CheckAttributeBlock
 from talon_one.models.check_audience_block import CheckAudienceBlock
 from talon_one.models.check_budget_block import CheckBudgetBlock
 from talon_one.models.check_coupon_block import CheckCouponBlock

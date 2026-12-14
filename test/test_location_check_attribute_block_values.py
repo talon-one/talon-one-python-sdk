@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.within_check_attribute_block1_end import WithinCheckAttributeBlock1End
+from talon_one.models.location_check_attribute_block_values import LocationCheckAttributeBlockValues
 
-class TestWithinCheckAttributeBlock1End(unittest.TestCase):
-    """WithinCheckAttributeBlock1End unit test stubs"""
+class TestLocationCheckAttributeBlockValues(unittest.TestCase):
+    """LocationCheckAttributeBlockValues unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,28 +25,24 @@ class TestWithinCheckAttributeBlock1End(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> WithinCheckAttributeBlock1End:
-        """Test WithinCheckAttributeBlock1End
+    def make_instance(self, include_optional) -> LocationCheckAttributeBlockValues:
+        """Test LocationCheckAttributeBlockValues
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `WithinCheckAttributeBlock1End`
+        # uncomment below to create an instance of `LocationCheckAttributeBlockValues`
         """
-        model = WithinCheckAttributeBlock1End()
+        model = LocationCheckAttributeBlockValues()
         if include_optional:
-            return WithinCheckAttributeBlock1End(
-                time = 2024-05-01T00:00:00Z,
-                components = [year, month, day]
+            return LocationCheckAttributeBlockValues(
             )
         else:
-            return WithinCheckAttributeBlock1End(
-                time = 2024-05-01T00:00:00Z,
-                components = [year, month, day],
+            return LocationCheckAttributeBlockValues(
         )
         """
 
-    def testWithinCheckAttributeBlock1End(self):
-        """Test WithinCheckAttributeBlock1End"""
+    def testLocationCheckAttributeBlockValues(self):
+        """Test LocationCheckAttributeBlockValues"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

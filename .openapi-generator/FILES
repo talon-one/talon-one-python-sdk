@@ -562,8 +562,8 @@ docs/ListGiveawaysPool200Response.md
 docs/ListStores200Response.md
 docs/ListWithCountCheckAttributeBlock.md
 docs/LocationCheckAttributeBlock.md
-docs/LocationCheckAttributeBlock1Values.md
-docs/LocationCheckAttributeBlock1ValuesOneOfInner.md
+docs/LocationCheckAttributeBlockValues.md
+docs/LocationCheckAttributeBlockValuesOneOfInner.md
 docs/LoginParams.md
 docs/Loyalty.md
 docs/LoyaltyAddedDeductedPointsBalancesNotification.md
@@ -1008,8 +1008,8 @@ docs/WebhookBlockReference.md
 docs/WebhookWithOutgoingIntegrationDetails.md
 docs/WillAwardGiveawayEffectProps.md
 docs/WithinCheckAttributeBlock.md
-docs/WithinCheckAttributeBlock1End.md
-docs/WithinCheckAttributeBlock1Start.md
+docs/WithinCheckAttributeBlockEnd.md
+docs/WithinCheckAttributeBlockStart.md
 example.py
 git_push.sh
 pyproject.toml
@@ -1575,8 +1575,8 @@ talon_one/models/list_giveaways_pool200_response.py
 talon_one/models/list_stores200_response.py
 talon_one/models/list_with_count_check_attribute_block.py
 talon_one/models/location_check_attribute_block.py
-talon_one/models/location_check_attribute_block1_values.py
-talon_one/models/location_check_attribute_block1_values_one_of_inner.py
+talon_one/models/location_check_attribute_block_values.py
+talon_one/models/location_check_attribute_block_values_one_of_inner.py
 talon_one/models/login_params.py
 talon_one/models/loyalty.py
 talon_one/models/loyalty_added_deducted_points_balances_notification.py
@@ -2020,8 +2020,8 @@ talon_one/models/webhook_block_reference.py
 talon_one/models/webhook_with_outgoing_integration_details.py
 talon_one/models/will_award_giveaway_effect_props.py
 talon_one/models/within_check_attribute_block.py
-talon_one/models/within_check_attribute_block1_end.py
-talon_one/models/within_check_attribute_block1_start.py
+talon_one/models/within_check_attribute_block_end.py
+talon_one/models/within_check_attribute_block_start.py
 talon_one/py.typed
 talon_one/rest.py
 test-requirements.txt
@@ -2577,8 +2577,8 @@ test/test_list_giveaways_pool200_response.py
 test/test_list_stores200_response.py
 test/test_list_with_count_check_attribute_block.py
 test/test_location_check_attribute_block.py
-test/test_location_check_attribute_block1_values.py
-test/test_location_check_attribute_block1_values_one_of_inner.py
+test/test_location_check_attribute_block_values.py
+test/test_location_check_attribute_block_values_one_of_inner.py
 test/test_login_params.py
 test/test_loyalty.py
 test/test_loyalty_added_deducted_points_balances_notification.py
@@ -3023,6 +3023,6 @@ test/test_webhook_block_reference.py
 test/test_webhook_with_outgoing_integration_details.py
 test/test_will_award_giveaway_effect_props.py
 test/test_within_check_attribute_block.py
-test/test_within_check_attribute_block1_end.py
-test/test_within_check_attribute_block1_start.py
+test/test_within_check_attribute_block_end.py
+test/test_within_check_attribute_block_start.py
 tox.ini

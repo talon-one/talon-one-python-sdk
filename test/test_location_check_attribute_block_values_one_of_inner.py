@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.location_check_attribute_block1_values import LocationCheckAttributeBlock1Values
+from talon_one.models.location_check_attribute_block_values_one_of_inner import LocationCheckAttributeBlockValuesOneOfInner
 
-class TestLocationCheckAttributeBlock1Values(unittest.TestCase):
-    """LocationCheckAttributeBlock1Values unit test stubs"""
+class TestLocationCheckAttributeBlockValuesOneOfInner(unittest.TestCase):
+    """LocationCheckAttributeBlockValuesOneOfInner unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,24 +25,27 @@ class TestLocationCheckAttributeBlock1Values(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> LocationCheckAttributeBlock1Values:
-        """Test LocationCheckAttributeBlock1Values
+    def make_instance(self, include_optional) -> LocationCheckAttributeBlockValuesOneOfInner:
+        """Test LocationCheckAttributeBlockValuesOneOfInner
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `LocationCheckAttributeBlock1Values`
+        # uncomment below to create an instance of `LocationCheckAttributeBlockValuesOneOfInner`
         """
-        model = LocationCheckAttributeBlock1Values()
+        model = LocationCheckAttributeBlockValuesOneOfInner()
         if include_optional:
-            return LocationCheckAttributeBlock1Values(
+            return LocationCheckAttributeBlockValuesOneOfInner(
+                name = 'Berlin district',
+                geometry = None
             )
         else:
-            return LocationCheckAttributeBlock1Values(
+            return LocationCheckAttributeBlockValuesOneOfInner(
+                geometry = None,
         )
         """
 
-    def testLocationCheckAttributeBlock1Values(self):
-        """Test LocationCheckAttributeBlock1Values"""
+    def testLocationCheckAttributeBlockValuesOneOfInner(self):
+        """Test LocationCheckAttributeBlockValuesOneOfInner"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

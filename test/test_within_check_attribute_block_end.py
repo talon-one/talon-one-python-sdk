@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.location_check_attribute_block1_values_one_of_inner import LocationCheckAttributeBlock1ValuesOneOfInner
+from talon_one.models.within_check_attribute_block_end import WithinCheckAttributeBlockEnd
 
-class TestLocationCheckAttributeBlock1ValuesOneOfInner(unittest.TestCase):
-    """LocationCheckAttributeBlock1ValuesOneOfInner unit test stubs"""
+class TestWithinCheckAttributeBlockEnd(unittest.TestCase):
+    """WithinCheckAttributeBlockEnd unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,27 +25,28 @@ class TestLocationCheckAttributeBlock1ValuesOneOfInner(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> LocationCheckAttributeBlock1ValuesOneOfInner:
-        """Test LocationCheckAttributeBlock1ValuesOneOfInner
+    def make_instance(self, include_optional) -> WithinCheckAttributeBlockEnd:
+        """Test WithinCheckAttributeBlockEnd
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `LocationCheckAttributeBlock1ValuesOneOfInner`
+        # uncomment below to create an instance of `WithinCheckAttributeBlockEnd`
         """
-        model = LocationCheckAttributeBlock1ValuesOneOfInner()
+        model = WithinCheckAttributeBlockEnd()
         if include_optional:
-            return LocationCheckAttributeBlock1ValuesOneOfInner(
-                name = 'Berlin district',
-                geometry = None
+            return WithinCheckAttributeBlockEnd(
+                time = 2024-05-01T00:00:00Z,
+                components = [year, month, day]
             )
         else:
-            return LocationCheckAttributeBlock1ValuesOneOfInner(
-                geometry = None,
+            return WithinCheckAttributeBlockEnd(
+                time = 2024-05-01T00:00:00Z,
+                components = [year, month, day],
         )
         """
 
-    def testLocationCheckAttributeBlock1ValuesOneOfInner(self):
-        """Test LocationCheckAttributeBlock1ValuesOneOfInner"""
+    def testWithinCheckAttributeBlockEnd(self):
+        """Test WithinCheckAttributeBlockEnd"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

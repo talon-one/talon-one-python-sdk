@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "26.25.0"
+__version__ = "97.97.186"
 
 # Define package exports
 __all__ = [
@@ -579,8 +579,8 @@ __all__ = [
     "ListStores200Response",
     "ListWithCountCheckAttributeBlock",
     "LocationCheckAttributeBlock",
-    "LocationCheckAttributeBlock1Values",
-    "LocationCheckAttributeBlock1ValuesOneOfInner",
+    "LocationCheckAttributeBlockValues",
+    "LocationCheckAttributeBlockValuesOneOfInner",
     "LoginParams",
     "Loyalty",
     "LoyaltyAddedDeductedPointsBalancesNotification",
@@ -1024,8 +1024,8 @@ __all__ = [
     "WebhookWithOutgoingIntegrationDetails",
     "WillAwardGiveawayEffectProps",
     "WithinCheckAttributeBlock",
-    "WithinCheckAttributeBlock1End",
-    "WithinCheckAttributeBlock1Start",
+    "WithinCheckAttributeBlockEnd",
+    "WithinCheckAttributeBlockStart",
 ]
 
 # import apis into sdk package
@@ -1594,8 +1594,8 @@ from talon_one.models.list_giveaways_pool200_response import ListGiveawaysPool20
 from talon_one.models.list_stores200_response import ListStores200Response as ListStores200Response
 from talon_one.models.list_with_count_check_attribute_block import ListWithCountCheckAttributeBlock as ListWithCountCheckAttributeBlock
 from talon_one.models.location_check_attribute_block import LocationCheckAttributeBlock as LocationCheckAttributeBlock
-from talon_one.models.location_check_attribute_block1_values import LocationCheckAttributeBlock1Values as LocationCheckAttributeBlock1Values
-from talon_one.models.location_check_attribute_block1_values_one_of_inner import LocationCheckAttributeBlock1ValuesOneOfInner as LocationCheckAttributeBlock1ValuesOneOfInner
+from talon_one.models.location_check_attribute_block_values import LocationCheckAttributeBlockValues as LocationCheckAttributeBlockValues
+from talon_one.models.location_check_attribute_block_values_one_of_inner import LocationCheckAttributeBlockValuesOneOfInner as LocationCheckAttributeBlockValuesOneOfInner
 from talon_one.models.login_params import LoginParams as LoginParams
 from talon_one.models.loyalty import Loyalty as Loyalty
 from talon_one.models.loyalty_added_deducted_points_balances_notification import LoyaltyAddedDeductedPointsBalancesNotification as LoyaltyAddedDeductedPointsBalancesNotification
@@ -2039,6 +2039,6 @@ from talon_one.models.webhook_block_reference import WebhookBlockReference as We
 from talon_one.models.webhook_with_outgoing_integration_details import WebhookWithOutgoingIntegrationDetails as WebhookWithOutgoingIntegrationDetails
 from talon_one.models.will_award_giveaway_effect_props import WillAwardGiveawayEffectProps as WillAwardGiveawayEffectProps
 from talon_one.models.within_check_attribute_block import WithinCheckAttributeBlock as WithinCheckAttributeBlock
-from talon_one.models.within_check_attribute_block1_end import WithinCheckAttributeBlock1End as WithinCheckAttributeBlock1End
-from talon_one.models.within_check_attribute_block1_start import WithinCheckAttributeBlock1Start as WithinCheckAttributeBlock1Start
+from talon_one.models.within_check_attribute_block_end import WithinCheckAttributeBlockEnd as WithinCheckAttributeBlockEnd
+from talon_one.models.within_check_attribute_block_start import WithinCheckAttributeBlockStart as WithinCheckAttributeBlockStart
 

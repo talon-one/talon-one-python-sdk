@@ -24,9 +24,9 @@ from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
 from pydantic import Field
 
-WITHINCHECKATTRIBUTEBLOCK1START_ANY_OF_SCHEMAS = ["MaskedTime", "object", "str"]
+WITHINCHECKATTRIBUTEBLOCKSTART_ANY_OF_SCHEMAS = ["MaskedTime", "object", "str"]
 
-class WithinCheckAttributeBlock1Start(BaseModel):
+class WithinCheckAttributeBlockStart(BaseModel):
     """
     The start of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
     """
@@ -60,7 +60,7 @@ class WithinCheckAttributeBlock1Start(BaseModel):
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_anyof(cls, v):
-        instance = WithinCheckAttributeBlock1Start.model_construct()
+        instance = WithinCheckAttributeBlockStart.model_construct()
         error_messages = []
         # validate data type: str
         try:
@@ -82,7 +82,7 @@ class WithinCheckAttributeBlock1Start(BaseModel):
 
         if error_messages:
             # no match
-            raise ValueError("No match found when setting the actual_instance in WithinCheckAttributeBlock1Start with anyOf schemas: MaskedTime, object, str. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting the actual_instance in WithinCheckAttributeBlockStart with anyOf schemas: MaskedTime, object, str. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -122,7 +122,7 @@ class WithinCheckAttributeBlock1Start(BaseModel):
 
         if error_messages:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into WithinCheckAttributeBlock1Start with anyOf schemas: MaskedTime, object, str. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into WithinCheckAttributeBlockStart with anyOf schemas: MaskedTime, object, str. Details: " + ", ".join(error_messages))
         else:
             return instance
 

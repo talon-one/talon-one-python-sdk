@@ -1,4 +1,4 @@
-# WithinCheckAttributeBlock1End
+# WithinCheckAttributeBlockEnd
 
 The end of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
 
@@ -12,19 +12,19 @@ Name | Type | Description | Notes
 ## Example
 
 ```python
-from talon_one.models.within_check_attribute_block1_end import WithinCheckAttributeBlock1End
+from talon_one.models.within_check_attribute_block_end import WithinCheckAttributeBlockEnd
 
 # TODO update the JSON string below
 json = "{}"
-# create an instance of WithinCheckAttributeBlock1End from a JSON string
-within_check_attribute_block1_end_instance = WithinCheckAttributeBlock1End.from_json(json)
+# create an instance of WithinCheckAttributeBlockEnd from a JSON string
+within_check_attribute_block_end_instance = WithinCheckAttributeBlockEnd.from_json(json)
 # print the JSON string representation of the object
-print(WithinCheckAttributeBlock1End.to_json())
+print(WithinCheckAttributeBlockEnd.to_json())
 
 # convert the object into a dict
-within_check_attribute_block1_end_dict = within_check_attribute_block1_end_instance.to_dict()
-# create an instance of WithinCheckAttributeBlock1End from a dict
-within_check_attribute_block1_end_from_dict = WithinCheckAttributeBlock1End.from_dict(within_check_attribute_block1_end_dict)
+within_check_attribute_block_end_dict = within_check_attribute_block_end_instance.to_dict()
+# create an instance of WithinCheckAttributeBlockEnd from a dict
+within_check_attribute_block_end_from_dict = WithinCheckAttributeBlockEnd.from_dict(within_check_attribute_block_end_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
