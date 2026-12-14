@@ -58,7 +58,7 @@ class TestIntegrationEventV3Response(unittest.TestCase):
                     null
                     ],
                 effects = [
-                    talon_one.models.effect.Effect()
+                    {experimentId=12, campaignId=244, rulesetId=73, ruleIndex=2, ruleName=Give 20% discount, effectType=acceptCoupon, triggeredByCoupon=4928, triggeredForCatalogItem=786, conditionIndex=786, evaluationGroupID=3, evaluationGroupMode=stackable, campaignRevisionId=1, campaignRevisionVersionId=5, selectedPriceType=member, selectedPrice=100, adjustmentReferenceId=68851723-e6fa-488f-ace9-112581e6c19b, rewardId=7, rewardIntegrationId=reward-unlock-123, props={value=COUP-XYZ789}}
                     ],
                 rule_failure_reasons = [
                     talon_one.models.rule_failure_reason.RuleFailureReason(
@@ -142,7 +142,7 @@ class TestIntegrationEventV3Response(unittest.TestCase):
         else:
             return IntegrationEventV3Response(
                 effects = [
-                    talon_one.models.effect.Effect()
+                    {experimentId=12, campaignId=244, rulesetId=73, ruleIndex=2, ruleName=Give 20% discount, effectType=acceptCoupon, triggeredByCoupon=4928, triggeredForCatalogItem=786, conditionIndex=786, evaluationGroupID=3, evaluationGroupMode=stackable, campaignRevisionId=1, campaignRevisionVersionId=5, selectedPriceType=member, selectedPrice=100, adjustmentReferenceId=68851723-e6fa-488f-ace9-112581e6c19b, rewardId=7, rewardIntegrationId=reward-unlock-123, props={value=COUP-XYZ789}}
                     ],
                 created_coupons = [
                     null
