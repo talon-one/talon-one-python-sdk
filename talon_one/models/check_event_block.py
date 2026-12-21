@@ -17,7 +17,9 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
+from talon_one.models.check_event_block_base import CheckEventBlockBase
 from talon_one.models.connected_to_session_check_event_block import ConnectedToSessionCheckEventBlock
+from talon_one.models.of_type_check_event_block import OfTypeCheckEventBlock
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
