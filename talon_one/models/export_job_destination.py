@@ -13,133 +13,165 @@
 
 
 from __future__ import annotations
-import pprint
-import re  # noqa: F401
 import json
+import pprint
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
+from typing import Any, List, Optional
+from talon_one.models.export_job_destination_file import ExportJobDestinationFile
+from talon_one.models.export_job_destination_gcs import ExportJobDestinationGCS
+from talon_one.models.export_job_destination_s3 import ExportJobDestinationS3
+from pydantic import StrictStr, Field
+from typing import Union, List, Set, Optional, Dict
+from typing_extensions import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
-from typing import Optional, Set
-from typing_extensions import Self
-from pydantic_core import to_jsonable_python
+EXPORTJOBDESTINATION_ONE_OF_SCHEMAS = ["ExportJobDestinationFile", "ExportJobDestinationGCS", "ExportJobDestinationS3"]
 
 class ExportJobDestination(BaseModel):
     """
-    ExportJobDestination
-    """ # noqa: E501
-    type: StrictStr = Field(description="Destination type can be Google Cloud Storage (gcs) or file.", json_schema_extra={"examples": ["gcs"]})
-    compression: Optional[StrictStr] = Field(default='none', description="Compression applied to the exported file.", json_schema_extra={"examples": ["gzip"]})
-    path: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs.", json_schema_extra={"examples": ["exports/loyalty"]})
-    bucket: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="GCS bucket name for storage. Absent for file.", json_schema_extra={"examples": ["acme-exports"]})
-    additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["type", "compression", "path", "bucket"]
-
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['gcs', 'file']):
-            raise ValueError("must be one of enum values ('gcs', 'file')")
-        return value
-
-    @field_validator('compression')
-    def compression_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['zip', 'gzip', 'none']):
-            raise ValueError("must be one of enum values ('zip', 'gzip', 'none')")
-        return value
-
-    @field_validator('path', mode="before")
-    def path_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if isinstance(value, str) and not re.match(r"^\/?[A-Za-z0-9_-][A-Za-z0-9._\/-]*$", value):
-            raise ValueError(r"must validate the regular expression /^\/?[A-Za-z0-9_-][A-Za-z0-9._\/-]*$/")
-        return value
-
-    @field_validator('bucket', mode="before")
-    def bucket_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if isinstance(value, str) and not re.match(r"^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$", value):
-            raise ValueError(r"must validate the regular expression /^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$/")
-        return value
+    Identifies where an export job writes its output. The `type` field selects the destination.
+    """
+    # data type: ExportJobDestinationFile
+    oneof_schema_1_validator: Optional[ExportJobDestinationFile] = None
+    # data type: ExportJobDestinationGCS
+    oneof_schema_2_validator: Optional[ExportJobDestinationGCS] = None
+    # data type: ExportJobDestinationS3
+    oneof_schema_3_validator: Optional[ExportJobDestinationS3] = None
+    actual_instance: Optional[Union[ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3]] = None
+    one_of_schemas: Set[str] = { "ExportJobDestinationFile", "ExportJobDestinationGCS", "ExportJobDestinationS3" }
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
 
 
-    def to_str(self) -> str:
-        """Returns the string representation of the model using alias"""
-        return pprint.pformat(self.model_dump(by_alias=True))
+    discriminator_value_class_map: Dict[str, str] = {
+    }
+
+    def __init__(self, *args, **kwargs) -> None:
+        if args:
+            if len(args) > 1:
+                raise ValueError("If a position argument is used, only 1 is allowed to set `actual_instance`")
+            if kwargs:
+                raise ValueError("If a position argument is used, keyword arguments cannot be used.")
+            super().__init__(actual_instance=args[0])
+        else:
+            super().__init__(**kwargs)
+
+    @field_validator('actual_instance')
+    def actual_instance_must_validate_oneof(cls, v):
+        instance = ExportJobDestination.model_construct()
+        error_messages = []
+        match = 0
+        # validate data type: ExportJobDestinationFile
+        if not isinstance(v, ExportJobDestinationFile):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ExportJobDestinationFile`")
+        else:
+            match += 1
+        # validate data type: ExportJobDestinationGCS
+        if not isinstance(v, ExportJobDestinationGCS):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ExportJobDestinationGCS`")
+        else:
+            match += 1
+        # validate data type: ExportJobDestinationS3
+        if not isinstance(v, ExportJobDestinationS3):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ExportJobDestinationS3`")
+        else:
+            match += 1
+        if match > 1:
+            # more than 1 match
+            raise ValueError("Multiple matches found when setting `actual_instance` in ExportJobDestination with oneOf schemas: ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3. Details: " + ", ".join(error_messages))
+        elif match == 0:
+            # no match
+            raise ValueError("No match found when setting `actual_instance` in ExportJobDestination with oneOf schemas: ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3. Details: " + ", ".join(error_messages))
+        else:
+            return v
+
+    @classmethod
+    def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+        return cls.from_json(json.dumps(obj))
+
+    @classmethod
+    def from_json(cls, json_str: str) -> Self:
+        """Returns the object represented by the json string"""
+        instance = cls.model_construct()
+        error_messages = []
+        match = 0
+
+        # use oneOf discriminator to lookup the data type
+        _discriminator_property = "type"
+        _data_type = json.loads(json_str).get(_discriminator_property)
+        if not _data_type:
+            raise ValueError(f"Failed to lookup data type from the field `{_discriminator_property}` in the input.")
+
+        # check if data type is `ExportJobDestinationFile`
+        if _data_type == "file":
+            instance.actual_instance = ExportJobDestinationFile.from_json(json_str)
+            return instance
+
+        # check if data type is `ExportJobDestinationGCS`
+        if _data_type == "gcs":
+            instance.actual_instance = ExportJobDestinationGCS.from_json(json_str)
+            return instance
+
+        # check if data type is `ExportJobDestinationS3`
+        if _data_type == "s3":
+            instance.actual_instance = ExportJobDestinationS3.from_json(json_str)
+            return instance
+
+        # deserialize data into ExportJobDestinationFile
+        try:
+            instance.actual_instance = ExportJobDestinationFile.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ExportJobDestinationGCS
+        try:
+            instance.actual_instance = ExportJobDestinationGCS.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ExportJobDestinationS3
+        try:
+            instance.actual_instance = ExportJobDestinationS3.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+
+        if match > 1:
+            # more than 1 match
+            raise ValueError("Multiple matches found when deserializing the JSON string into ExportJobDestination with oneOf schemas: ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3. Details: " + ", ".join(error_messages))
+        elif match == 0:
+            # no match
+            raise ValueError("No match found when deserializing the JSON string into ExportJobDestination with oneOf schemas: ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3. Details: " + ", ".join(error_messages))
+        else:
+            return instance
 
     def to_json(self) -> str:
-        """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        """Returns the JSON representation of the actual instance"""
+        if self.actual_instance is None:
+            return "null"
 
-    @classmethod
-    def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ExportJobDestination from a JSON string"""
-        return cls.from_dict(json.loads(json_str))
+        if hasattr(self.actual_instance, "to_json") and callable(self.actual_instance.to_json):
+            return self.actual_instance.to_json()
+        else:
+            return json.dumps(self.to_dict())
 
-    def to_dict(self) -> Dict[str, Any]:
-        """Return the dictionary representation of the model using alias.
-
-        This has the following differences from calling pydantic's
-        `self.model_dump(by_alias=True)`:
-
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * Fields in `self.additional_properties` are added to the output dict.
-        """
-        excluded_fields: Set[str] = set([
-            "additional_properties",
-        ])
-
-        _dict = self.model_dump(
-            by_alias=True,
-            exclude=excluded_fields,
-            exclude_none=True,
-        )
-        # puts key-value pairs in additional_properties in the top level
-        if self.additional_properties is not None:
-            for _key, _value in self.additional_properties.items():
-                _dict[_key] = _value
-
-        return _dict
-
-    @classmethod
-    def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ExportJobDestination from a dict"""
-        if obj is None:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3]]:
+        """Returns the dict representation of the actual instance"""
+        if self.actual_instance is None:
             return None
 
-        if not isinstance(obj, dict):
-            return cls.model_validate(obj)
+        if hasattr(self.actual_instance, "to_dict") and callable(self.actual_instance.to_dict):
+            return self.actual_instance.to_dict()
+        else:
+            # Arrays of models must expose wire dictionaries, not BaseModel objects.
+            if isinstance(self.actual_instance, list):
+                return [item.to_dict() if hasattr(item, "to_dict") else item for item in self.actual_instance]
+            return self.actual_instance
 
-        _obj = cls.model_validate({
-            "type": obj.get("type"),
-            "compression": obj.get("compression") if obj.get("compression") is not None else 'none',
-            "path": obj.get("path"),
-            "bucket": obj.get("bucket")
-        })
-        # store additional fields in additional_properties
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                _obj.additional_properties[_key] = obj.get(_key)
-
-        return _obj
+    def to_str(self) -> str:
+        """Returns the string representation of the actual instance"""
+        return pprint.pformat(self.model_dump())
 
 

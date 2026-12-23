@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from talon_one.models.experiment_variant_result import ExperimentVariantResult
 from talon_one.models.experiment_variant_result_confidence import ExperimentVariantResultConfidence
@@ -30,7 +30,7 @@ class ExperimentResults(BaseModel):
     ExperimentResults
     """ # noqa: E501
     variants: List[ExperimentVariantResult]
-    confidence: ExperimentVariantResultConfidence
+    confidence: ExperimentVariantResultConfidence = Field(description="**Deprecated.** Use the `confidence` property of each `ExperimentVariantResult` instead. Still returned for backwards compatibility, but only contains the confidence of the variant with `order: 1` relative to the baseline variant (`order: 0`). Confidence for any other variants is not included.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["variants", "confidence"]
 

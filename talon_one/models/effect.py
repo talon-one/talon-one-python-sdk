@@ -431,6 +431,96 @@ class Effect(BaseModel):
         else:
             return v
 
+    @property
+    def experiment_id(self) -> Optional[int]:
+        """The ID of the experiment that campaign belongs to. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "experiment_id", None)
+
+    @property
+    def campaign_id(self) -> Optional[int]:
+        """The ID of the campaign that triggered this effect. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "campaign_id", None)
+
+    @property
+    def ruleset_id(self) -> Optional[int]:
+        """The ID of the ruleset that was active in the campaign when this effect was triggered. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "ruleset_id", None)
+
+    @property
+    def rule_index(self) -> Optional[int]:
+        """The position of the rule that triggered this effect within the ruleset. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "rule_index", None)
+
+    @property
+    def rule_name(self) -> Optional[str]:
+        """The name of the rule that triggered this effect. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "rule_name", None)
+
+    @property
+    def effect_type(self) -> Optional[str]:
+        """See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects). Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "effect_type", None)
+
+    @property
+    def triggered_by_coupon(self) -> Optional[int]:
+        """The ID of the coupon that was being evaluated when this effect was triggered. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "triggered_by_coupon", None)
+
+    @property
+    def triggered_for_catalog_item(self) -> Optional[int]:
+        """The ID of the catalog item that was being evaluated when this effect was triggered. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "triggered_for_catalog_item", None)
+
+    @property
+    def condition_index(self) -> Optional[int]:
+        """The index of the condition that was triggered. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "condition_index", None)
+
+    @property
+    def evaluation_group_id(self) -> Optional[int]:
+        """The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "evaluation_group_id", None)
+
+    @property
+    def evaluation_group_mode(self) -> Optional[str]:
+        """The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "evaluation_group_mode", None)
+
+    @property
+    def campaign_revision_id(self) -> Optional[int]:
+        """The revision ID of the campaign that was used when triggering the effect. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "campaign_revision_id", None)
+
+    @property
+    def campaign_revision_version_id(self) -> Optional[int]:
+        """The revision version ID of the campaign that was used when triggering the effect. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "campaign_revision_version_id", None)
+
+    @property
+    def selected_price_type(self) -> Optional[str]:
+        """The selected price type for the SKU targeted by this effect. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "selected_price_type", None)
+
+    @property
+    def selected_price(self) -> Optional[float]:
+        """The value of the selected price type to apply to the SKU targeted by this effect, before any discounts are applied. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "selected_price", None)
+
+    @property
+    def adjustment_reference_id(self) -> Optional[UUID]:
+        """The reference identifier of the selected price adjustment for this SKU. This is only returned if the `selectedPrice` resulted from a price adjustment. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "adjustment_reference_id", None)
+
+    @property
+    def reward_id(self) -> Optional[int]:
+        """The ID of the reward that was being evaluated when this effect was triggered. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "reward_id", None)
+
+    @property
+    def reward_integration_id(self) -> Optional[str]:
+        """The integration ID of the specific customer reward whose usage produced this effect. Shared by all `oneOf` schemas, `None` if there is no actual instance."""
+        return getattr(self.actual_instance, "reward_integration_id", None)
+
     @classmethod
     def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
         return cls.from_json(json.dumps(obj))

@@ -36,13 +36,13 @@ class TestReopenSessionResponse(unittest.TestCase):
         if include_optional:
             return ReopenSessionResponse(
                 effects = [
-                    talon_one.models.effect.Effect()
+                    {experimentId=12, campaignId=244, rulesetId=73, ruleIndex=2, ruleName=Give 20% discount, effectType=acceptCoupon, triggeredByCoupon=4928, triggeredForCatalogItem=786, conditionIndex=786, evaluationGroupID=3, evaluationGroupMode=stackable, campaignRevisionId=1, campaignRevisionVersionId=5, selectedPriceType=member, selectedPrice=100, adjustmentReferenceId=68851723-e6fa-488f-ace9-112581e6c19b, rewardId=7, rewardIntegrationId=reward-unlock-123, props={value=COUP-XYZ789}}
                     ]
             )
         else:
             return ReopenSessionResponse(
                 effects = [
-                    talon_one.models.effect.Effect()
+                    {experimentId=12, campaignId=244, rulesetId=73, ruleIndex=2, ruleName=Give 20% discount, effectType=acceptCoupon, triggeredByCoupon=4928, triggeredForCatalogItem=786, conditionIndex=786, evaluationGroupID=3, evaluationGroupMode=stackable, campaignRevisionId=1, campaignRevisionVersionId=5, selectedPriceType=member, selectedPrice=100, adjustmentReferenceId=68851723-e6fa-488f-ace9-112581e6c19b, rewardId=7, rewardIntegrationId=reward-unlock-123, props={value=COUP-XYZ789}}
                     ],
         )
         """

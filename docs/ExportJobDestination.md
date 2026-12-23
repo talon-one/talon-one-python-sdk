@@ -1,14 +1,15 @@
 # ExportJobDestination
 
+Identifies where an export job writes its output. The `type` field selects the destination.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** | Destination type can be Google Cloud Storage (gcs) or file. | 
-**compression** | **str** | Compression applied to the exported file. | [optional] [default to 'none']
-**path** | **str** | Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs. | [optional] 
-**bucket** | **str** | GCS bucket name for storage. Absent for file. | [optional] 
+**type** | **str** | Identifies a local file destination. | 
+**compression** | [**ExportJobDestinationCompression**](ExportJobDestinationCompression.md) |  | [optional] [default to ExportJobDestinationCompression.NONE]
+**path** | **str** | Directory on the exporter host where the file is written. | 
+**bucket** | **str** | Amazon S3 bucket where the export is written. | 
 
 ## Example
 
