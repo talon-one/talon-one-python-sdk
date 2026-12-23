@@ -51,7 +51,15 @@ class TestLoyaltyPointsAddedDeductedNotification(unittest.TestCase):
                 transaction_uuid = '',
                 created = '2023-01-24T14:15:22Z',
                 awaits_activation = False,
-                validity_duration = '30D'
+                validity_duration = '30D',
+                reference_transactions = [
+                    talon_one.models.loyalty_transaction_reference.LoyaltyTransactionReference(
+                        transaction_uuid = '1a6a7599-2622-4489-9034-5a62da3944e0', 
+                        amount = 50, 
+                        created = '2026-01-10T09:00:00Z', 
+                        expiry_date = '2026-12-31T23:59:59Z', )
+                    ],
+                negative_amount = 50
             )
         else:
             return LoyaltyPointsAddedDeductedNotification(

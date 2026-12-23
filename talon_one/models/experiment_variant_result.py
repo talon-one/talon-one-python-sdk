@@ -19,6 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
+from talon_one.models.experiment_variant_result_confidence import ExperimentVariantResultConfidence
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,16 +32,18 @@ class ExperimentVariantResult(BaseModel):
     variant_id: Optional[StrictInt] = Field(default=None, description="The ID of the variant.", alias="variantId", json_schema_extra={"examples": [1]})
     variant_name: Optional[StrictStr] = Field(default=None, description="The name of the variant.", alias="variantName", json_schema_extra={"examples": ["Variant A"]})
     variant_weight: Optional[StrictInt] = Field(default=None, description="The weight of the variant.", alias="variantWeight", json_schema_extra={"examples": [50]})
+    order: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The position of this variant in the experiment. The variant with `order: 0` is the baseline (primary) variant.", json_schema_extra={"examples": [0]})
     is_winner: Optional[StrictBool] = Field(default=None, description="Calculated flag if the variant is the winner.", alias="isWinner", json_schema_extra={"examples": [True]})
+    confidence: Optional[ExperimentVariantResultConfidence] = Field(default=None, description="The statistical confidence of this variant's performance relative to the baseline variant (`order: 0`). Absent for the baseline variant itself.")
     total_revenue: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The total, pre-discount value of all items purchased in a customer session.", alias="totalRevenue", json_schema_extra={"examples": [100]})
     sessions_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of all closed sessions.", alias="sessionsCount", json_schema_extra={"examples": [100]})
     avg_items_per_session: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of items from sessions divided by the number of sessions.", alias="avgItemsPerSession", json_schema_extra={"examples": [100]})
-    avg_session_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The average customer session value, calculated by dividing the revenue value by the number of sessions.", alias="avgSessionValue", json_schema_extra={"examples": [100]})
-    avg_discounted_session_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The average customer session value, calculated by dividing the revenue value by the number of sessions.", alias="avgDiscountedSessionValue", json_schema_extra={"examples": [100]})
+    avg_session_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.", alias="avgSessionValue", json_schema_extra={"examples": [100]})
+    avg_discounted_session_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.", alias="avgDiscountedSessionValue", json_schema_extra={"examples": [100]})
     total_discounts: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The total value of discounts given for cart items in sessions.", alias="totalDiscounts", json_schema_extra={"examples": [10]})
     coupons_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of times a coupon was successfully redeemed in sessions.", alias="couponsCount", json_schema_extra={"examples": [12]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["variantId", "variantName", "variantWeight", "isWinner", "totalRevenue", "sessionsCount", "avgItemsPerSession", "avgSessionValue", "avgDiscountedSessionValue", "totalDiscounts", "couponsCount"]
+    __properties: ClassVar[List[str]] = ["variantId", "variantName", "variantWeight", "order", "isWinner", "confidence", "totalRevenue", "sessionsCount", "avgItemsPerSession", "avgSessionValue", "avgDiscountedSessionValue", "totalDiscounts", "couponsCount"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +86,9 @@ class ExperimentVariantResult(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of confidence
+        if self.confidence:
+            _dict['confidence'] = self.confidence.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -102,7 +109,9 @@ class ExperimentVariantResult(BaseModel):
             "variantId": obj.get("variantId"),
             "variantName": obj.get("variantName"),
             "variantWeight": obj.get("variantWeight"),
+            "order": obj.get("order"),
             "isWinner": obj.get("isWinner"),
+            "confidence": ExperimentVariantResultConfidence.from_dict(obj["confidence"]) if obj.get("confidence") is not None else None,
             "totalRevenue": obj.get("totalRevenue"),
             "sessionsCount": obj.get("sessionsCount"),
             "avgItemsPerSession": obj.get("avgItemsPerSession"),

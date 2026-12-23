@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "26.25.0"
+__version__ = "26.26.0"
 
 # Define package exports
 __all__ = [
@@ -407,6 +407,7 @@ __all__ = [
     "ExperimentSegmentInsights",
     "ExperimentVariant",
     "ExperimentVariantAllocation",
+    "ExperimentVariantConfidence",
     "ExperimentVariantResult",
     "ExperimentVariantResultConfidence",
     "ExperimentVerdict",
@@ -416,6 +417,10 @@ __all__ = [
     "Export",
     "ExportJob",
     "ExportJobDestination",
+    "ExportJobDestinationCompression",
+    "ExportJobDestinationFile",
+    "ExportJobDestinationGCS",
+    "ExportJobDestinationS3",
     "ExportJobLog",
     "ExportJobLogResult",
     "ExportJobStatus",
@@ -528,12 +533,16 @@ __all__ = [
     "IntegrationHubEventRecord",
     "IntegrationHubEventStatusUpdate",
     "IntegrationHubEventType",
+    "IntegrationHubExpiringPointsJobParams",
     "IntegrationHubFlow",
     "IntegrationHubFlowConfig",
     "IntegrationHubFlowConfigResponse",
     "IntegrationHubFlowResponse",
     "IntegrationHubFlowWithConfig",
     "IntegrationHubInstance",
+    "IntegrationHubJobCreated",
+    "IntegrationHubJobParams",
+    "IntegrationHubJobStatus",
     "IntegrationHubPaginatedEventPayload",
     "IntegrationHubPaginatedEventPayloadDataInner",
     "IntegrationProfileEntity",
@@ -625,6 +634,7 @@ __all__ = [
     "LoyaltyProgramTransaction",
     "LoyaltySubLedger",
     "LoyaltyTier",
+    "LoyaltyTransactionReference",
     "MCPCompleteOAuthSession",
     "MCPKey",
     "MCPOAuthClient",
@@ -701,6 +711,7 @@ __all__ = [
     "NewExternalInvitation",
     "NewGiveawaysPool",
     "NewIntegrationHubCoupons",
+    "NewIntegrationHubJob",
     "NewInternalAudience",
     "NewInvitation",
     "NewInviteEmail",
@@ -1004,6 +1015,8 @@ __all__ = [
     "UpdateRole",
     "UpdateStore",
     "UpdateSupportRequest",
+    "UpdateTierBlock",
+    "UpdateTierBlock1Program",
     "UpdateUser",
     "UseRewardEffectProps",
     "User",
@@ -1422,6 +1435,7 @@ from talon_one.models.experiment_segment_insight_variant import ExperimentSegmen
 from talon_one.models.experiment_segment_insights import ExperimentSegmentInsights as ExperimentSegmentInsights
 from talon_one.models.experiment_variant import ExperimentVariant as ExperimentVariant
 from talon_one.models.experiment_variant_allocation import ExperimentVariantAllocation as ExperimentVariantAllocation
+from talon_one.models.experiment_variant_confidence import ExperimentVariantConfidence as ExperimentVariantConfidence
 from talon_one.models.experiment_variant_result import ExperimentVariantResult as ExperimentVariantResult
 from talon_one.models.experiment_variant_result_confidence import ExperimentVariantResultConfidence as ExperimentVariantResultConfidence
 from talon_one.models.experiment_verdict import ExperimentVerdict as ExperimentVerdict
@@ -1431,6 +1445,10 @@ from talon_one.models.expiring_points_data import ExpiringPointsData as Expiring
 from talon_one.models.export import Export as Export
 from talon_one.models.export_job import ExportJob as ExportJob
 from talon_one.models.export_job_destination import ExportJobDestination as ExportJobDestination
+from talon_one.models.export_job_destination_compression import ExportJobDestinationCompression as ExportJobDestinationCompression
+from talon_one.models.export_job_destination_file import ExportJobDestinationFile as ExportJobDestinationFile
+from talon_one.models.export_job_destination_gcs import ExportJobDestinationGCS as ExportJobDestinationGCS
+from talon_one.models.export_job_destination_s3 import ExportJobDestinationS3 as ExportJobDestinationS3
 from talon_one.models.export_job_log import ExportJobLog as ExportJobLog
 from talon_one.models.export_job_log_result import ExportJobLogResult as ExportJobLogResult
 from talon_one.models.export_job_status import ExportJobStatus as ExportJobStatus
@@ -1543,12 +1561,16 @@ from talon_one.models.integration_hub_event_payload_loyalty_profile_based_tier_u
 from talon_one.models.integration_hub_event_record import IntegrationHubEventRecord as IntegrationHubEventRecord
 from talon_one.models.integration_hub_event_status_update import IntegrationHubEventStatusUpdate as IntegrationHubEventStatusUpdate
 from talon_one.models.integration_hub_event_type import IntegrationHubEventType as IntegrationHubEventType
+from talon_one.models.integration_hub_expiring_points_job_params import IntegrationHubExpiringPointsJobParams as IntegrationHubExpiringPointsJobParams
 from talon_one.models.integration_hub_flow import IntegrationHubFlow as IntegrationHubFlow
 from talon_one.models.integration_hub_flow_config import IntegrationHubFlowConfig as IntegrationHubFlowConfig
 from talon_one.models.integration_hub_flow_config_response import IntegrationHubFlowConfigResponse as IntegrationHubFlowConfigResponse
 from talon_one.models.integration_hub_flow_response import IntegrationHubFlowResponse as IntegrationHubFlowResponse
 from talon_one.models.integration_hub_flow_with_config import IntegrationHubFlowWithConfig as IntegrationHubFlowWithConfig
 from talon_one.models.integration_hub_instance import IntegrationHubInstance as IntegrationHubInstance
+from talon_one.models.integration_hub_job_created import IntegrationHubJobCreated as IntegrationHubJobCreated
+from talon_one.models.integration_hub_job_params import IntegrationHubJobParams as IntegrationHubJobParams
+from talon_one.models.integration_hub_job_status import IntegrationHubJobStatus as IntegrationHubJobStatus
 from talon_one.models.integration_hub_paginated_event_payload import IntegrationHubPaginatedEventPayload as IntegrationHubPaginatedEventPayload
 from talon_one.models.integration_hub_paginated_event_payload_data_inner import IntegrationHubPaginatedEventPayloadDataInner as IntegrationHubPaginatedEventPayloadDataInner
 from talon_one.models.integration_profile_entity import IntegrationProfileEntity as IntegrationProfileEntity
@@ -1640,6 +1662,7 @@ from talon_one.models.loyalty_program_ledgers import LoyaltyProgramLedgers as Lo
 from talon_one.models.loyalty_program_transaction import LoyaltyProgramTransaction as LoyaltyProgramTransaction
 from talon_one.models.loyalty_sub_ledger import LoyaltySubLedger as LoyaltySubLedger
 from talon_one.models.loyalty_tier import LoyaltyTier as LoyaltyTier
+from talon_one.models.loyalty_transaction_reference import LoyaltyTransactionReference as LoyaltyTransactionReference
 from talon_one.models.mcp_complete_o_auth_session import MCPCompleteOAuthSession as MCPCompleteOAuthSession
 from talon_one.models.mcp_key import MCPKey as MCPKey
 from talon_one.models.mcpo_auth_client import MCPOAuthClient as MCPOAuthClient
@@ -1716,6 +1739,7 @@ from talon_one.models.new_export_job import NewExportJob as NewExportJob
 from talon_one.models.new_external_invitation import NewExternalInvitation as NewExternalInvitation
 from talon_one.models.new_giveaways_pool import NewGiveawaysPool as NewGiveawaysPool
 from talon_one.models.new_integration_hub_coupons import NewIntegrationHubCoupons as NewIntegrationHubCoupons
+from talon_one.models.new_integration_hub_job import NewIntegrationHubJob as NewIntegrationHubJob
 from talon_one.models.new_internal_audience import NewInternalAudience as NewInternalAudience
 from talon_one.models.new_invitation import NewInvitation as NewInvitation
 from talon_one.models.new_invite_email import NewInviteEmail as NewInviteEmail
@@ -2019,6 +2043,8 @@ from talon_one.models.update_risk_notification import UpdateRiskNotification as 
 from talon_one.models.update_role import UpdateRole as UpdateRole
 from talon_one.models.update_store import UpdateStore as UpdateStore
 from talon_one.models.update_support_request import UpdateSupportRequest as UpdateSupportRequest
+from talon_one.models.update_tier_block import UpdateTierBlock as UpdateTierBlock
+from talon_one.models.update_tier_block1_program import UpdateTierBlock1Program as UpdateTierBlock1Program
 from talon_one.models.update_user import UpdateUser as UpdateUser
 from talon_one.models.use_reward_effect_props import UseRewardEffectProps as UseRewardEffectProps
 from talon_one.models.user import User as User

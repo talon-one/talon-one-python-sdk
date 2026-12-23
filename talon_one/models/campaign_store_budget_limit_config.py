@@ -28,7 +28,7 @@ class CampaignStoreBudgetLimitConfig(BaseModel):
     """
     CampaignStoreBudgetLimitConfig
     """ # noqa: E501
-    action: StrictStr = Field(description="The limitable action to which this limit applies. For example: - `setDiscount` - `setDiscountEffect` - `redeemCoupon` - `createCoupon` ", json_schema_extra={"examples": ["createCoupon"]})
+    action: StrictStr = Field(description="The limitable action to which this [budget limit](https://docs.talon.one/docs/product/campaigns/settings/manage-campaign-budgets) applies. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect` ", json_schema_extra={"examples": ["createCoupon"]})
     limit: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="The value to set for the limit.", json_schema_extra={"examples": [1000]})
     period: Optional[StrictStr] = Field(default=None, description="The period on which the budget limit recurs.", json_schema_extra={"examples": ["yearly"]})
     entities: List[StrictStr] = Field(description="The entity that this limit applies to.", json_schema_extra={"examples": [["Coupon"]]})

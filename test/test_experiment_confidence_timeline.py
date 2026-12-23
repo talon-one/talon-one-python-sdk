@@ -38,10 +38,13 @@ class TestExperimentConfidenceTimeline(unittest.TestCase):
                 data = [
                     talon_one.models.experiment_confidence_timeline_data_point.ExperimentConfidenceTimelineDataPoint(
                         date = '2024-01-15T00:00:00+07:00', 
-                        confidence = talon_one.models.experiment_variant_result_confidence.ExperimentVariantResultConfidence(
-                            avg_session_value = 100, 
-                            avg_discounted_session_value = 100, 
-                            avg_items_per_session = 100, ), )
+                        confidence = null, 
+                        variant_confidences = [
+                            talon_one.models.experiment_variant_confidence.ExperimentVariantConfidence(
+                                variant_id = 2, 
+                                order = 1, 
+                                confidence = null, )
+                            ], )
                     ]
             )
         else:
@@ -49,10 +52,13 @@ class TestExperimentConfidenceTimeline(unittest.TestCase):
                 data = [
                     talon_one.models.experiment_confidence_timeline_data_point.ExperimentConfidenceTimelineDataPoint(
                         date = '2024-01-15T00:00:00+07:00', 
-                        confidence = talon_one.models.experiment_variant_result_confidence.ExperimentVariantResultConfidence(
-                            avg_session_value = 100, 
-                            avg_discounted_session_value = 100, 
-                            avg_items_per_session = 100, ), )
+                        confidence = null, 
+                        variant_confidences = [
+                            talon_one.models.experiment_variant_confidence.ExperimentVariantConfidence(
+                                variant_id = 2, 
+                                order = 1, 
+                                confidence = null, )
+                            ], )
                     ],
         )
         """

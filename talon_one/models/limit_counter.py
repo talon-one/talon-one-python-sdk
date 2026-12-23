@@ -32,7 +32,7 @@ class LimitCounter(BaseModel):
     application_id: StrictInt = Field(description="The ID of the Application that owns this entity.", alias="applicationId", json_schema_extra={"examples": [322]})
     account_id: StrictInt = Field(description="The ID of the account that owns this entity.", alias="accountId", json_schema_extra={"examples": [3886]})
     id: StrictInt = Field(description="Unique ID for this entity.", json_schema_extra={"examples": [6]})
-    action: StrictStr = Field(description="The limitable action of the limit counter.", json_schema_extra={"examples": ["setDiscount"]})
+    action: StrictStr = Field(description="The limitable action of the limit counter. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect` ", json_schema_extra={"examples": ["setDiscount"]})
     profile_id: Optional[StrictInt] = Field(default=None, description="The profile ID for which this limit counter is used.", alias="profileId", json_schema_extra={"examples": [335]})
     profile_integration_id: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = Field(default=None, description="The profile integration ID for which this limit counter is used.", alias="profileIntegrationId", json_schema_extra={"examples": ["URNGV8294NV"]})
     coupon_id: Optional[StrictInt] = Field(default=None, description="The internal coupon ID for which this limit counter is used.", alias="couponId", json_schema_extra={"examples": [34]})

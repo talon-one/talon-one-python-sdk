@@ -40,7 +40,7 @@ class TestBlock(unittest.TestCase):
                 tags = [
                     ''
                     ],
-                operator = 'member',
+                operator = 'boost',
                 blocks = [
                     null
                     ],
@@ -79,7 +79,10 @@ class TestBlock(unittest.TestCase):
                 values = None,
                 count = 2,
                 audience = None,
-                program = None,
+                program = talon_one.models.update_tier_block1_program.UpdateTierBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 subledger = 'main',
                 balance = 'current',
                 redeem = True,
@@ -108,12 +111,13 @@ class TestBlock(unittest.TestCase):
                 tier = None,
                 awaits_activation = False,
                 validity_duration = '30D',
-                pending_duration = '3D'
+                pending_duration = '3D',
+                reason = 'Subscription to newsletter'
             )
         else:
             return Block(
                 type = '',
-                operator = 'member',
+                operator = 'boost',
                 blocks = [
                     null
                     ],
@@ -139,7 +143,10 @@ class TestBlock(unittest.TestCase):
                 values = None,
                 count = 2,
                 audience = None,
-                program = None,
+                program = talon_one.models.update_tier_block1_program.UpdateTierBlock1Program(
+                    id = 10, 
+                    name = 'MainProgram', 
+                    title = 'Main Loyalty Program', ),
                 subledger = 'main',
                 balance = 'current',
                 redeem = True,
@@ -151,10 +158,12 @@ class TestBlock(unittest.TestCase):
                 campaign_id = None,
                 recipient_id = '{{$Profile.IntegrationId}}',
                 store_in_session = True,
+                expiry_date = 2026-12-31T00:00:00Z,
                 friend_id = '{{$Profile.IntegrationId}}',
                 recipient = 'Current',
                 join_date = {{$Now}},
                 tier = None,
+                reason = 'Subscription to newsletter',
         )
         """
 

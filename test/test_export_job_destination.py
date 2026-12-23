@@ -35,14 +35,16 @@ class TestExportJobDestination(unittest.TestCase):
         model = ExportJobDestination()
         if include_optional:
             return ExportJobDestination(
-                type = 'gcs',
+                type = 'file',
                 compression = 'none',
                 path = 'exports/loyalty',
-                bucket = 'acme-exports'
+                bucket = 'client-exports'
             )
         else:
             return ExportJobDestination(
-                type = 'gcs',
+                type = 'file',
+                path = 'exports/loyalty',
+                bucket = 'client-exports',
         )
         """
 

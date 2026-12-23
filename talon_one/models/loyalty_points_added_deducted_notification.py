@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from uuid import UUID
+from talon_one.models.loyalty_transaction_reference import LoyaltyTransactionReference
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -47,8 +48,10 @@ class LoyaltyPointsAddedDeductedNotification(BaseModel):
     created: Optional[datetime] = Field(default=None, description="The timestamp when the loyalty transaction occurred.", alias="Created", json_schema_extra={"examples": ["2023-01-24T14:15:22Z"]})
     awaits_activation: Optional[StrictBool] = Field(default=None, description="Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.", alias="AwaitsActivation", json_schema_extra={"examples": [False]})
     validity_duration: Optional[StrictStr] = Field(default=None, description="The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set. ", alias="ValidityDuration", json_schema_extra={"examples": ["30D"]})
+    reference_transactions: Optional[List[LoyaltyTransactionReference]] = Field(default=None, description="The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. ", alias="ReferenceTransactions")
+    negative_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of deducted points that exceeded the active points balance  and were recorded as negative points. This property is returned only when  negative points are enabled and the deduction created negative points. ", alias="NegativeAmount", json_schema_extra={"examples": [50]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["EmployeeName", "LoyaltyProgramID", "NotificationType", "ProfileIntegrationID", "SessionIntegrationID", "SubledgerID", "TypeOfChange", "UserID", "Amount", "ExpiryDate", "Operation", "Reason", "StartDate", "TransactionUUID", "Created", "AwaitsActivation", "ValidityDuration"]
+    __properties: ClassVar[List[str]] = ["EmployeeName", "LoyaltyProgramID", "NotificationType", "ProfileIntegrationID", "SessionIntegrationID", "SubledgerID", "TypeOfChange", "UserID", "Amount", "ExpiryDate", "Operation", "Reason", "StartDate", "TransactionUUID", "Created", "AwaitsActivation", "ValidityDuration", "ReferenceTransactions", "NegativeAmount"]
 
     @field_validator('notification_type')
     def notification_type_validate_enum(cls, value):
@@ -112,6 +115,12 @@ class LoyaltyPointsAddedDeductedNotification(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in reference_transactions (list)
+        _items = []
+        if self.reference_transactions:
+            for _item_reference_transactions in self.reference_transactions:
+                _items.append(_item_reference_transactions.to_dict() if _item_reference_transactions is not None else None)
+            _dict['ReferenceTransactions'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -145,7 +154,9 @@ class LoyaltyPointsAddedDeductedNotification(BaseModel):
             "TransactionUUID": obj.get("TransactionUUID"),
             "Created": obj.get("Created"),
             "AwaitsActivation": obj.get("AwaitsActivation"),
-            "ValidityDuration": obj.get("ValidityDuration")
+            "ValidityDuration": obj.get("ValidityDuration"),
+            "ReferenceTransactions": [LoyaltyTransactionReference.from_dict(_item) for _item in obj["ReferenceTransactions"]] if obj.get("ReferenceTransactions") is not None else None,
+            "NegativeAmount": obj.get("NegativeAmount")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

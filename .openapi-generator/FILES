@@ -389,6 +389,7 @@ docs/ExperimentSegmentInsightVariant.md
 docs/ExperimentSegmentInsights.md
 docs/ExperimentVariant.md
 docs/ExperimentVariantAllocation.md
+docs/ExperimentVariantConfidence.md
 docs/ExperimentVariantResult.md
 docs/ExperimentVariantResultConfidence.md
 docs/ExperimentVerdict.md
@@ -398,6 +399,10 @@ docs/ExpiringPointsData.md
 docs/Export.md
 docs/ExportJob.md
 docs/ExportJobDestination.md
+docs/ExportJobDestinationCompression.md
+docs/ExportJobDestinationFile.md
+docs/ExportJobDestinationGCS.md
+docs/ExportJobDestinationS3.md
 docs/ExportJobLog.md
 docs/ExportJobLogResult.md
 docs/ExportJobStatus.md
@@ -511,12 +516,16 @@ docs/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.md
 docs/IntegrationHubEventRecord.md
 docs/IntegrationHubEventStatusUpdate.md
 docs/IntegrationHubEventType.md
+docs/IntegrationHubExpiringPointsJobParams.md
 docs/IntegrationHubFlow.md
 docs/IntegrationHubFlowConfig.md
 docs/IntegrationHubFlowConfigResponse.md
 docs/IntegrationHubFlowResponse.md
 docs/IntegrationHubFlowWithConfig.md
 docs/IntegrationHubInstance.md
+docs/IntegrationHubJobCreated.md
+docs/IntegrationHubJobParams.md
+docs/IntegrationHubJobStatus.md
 docs/IntegrationHubPaginatedEventPayload.md
 docs/IntegrationHubPaginatedEventPayloadDataInner.md
 docs/IntegrationProfileEntity.md
@@ -608,6 +617,7 @@ docs/LoyaltyProgramLedgers.md
 docs/LoyaltyProgramTransaction.md
 docs/LoyaltySubLedger.md
 docs/LoyaltyTier.md
+docs/LoyaltyTransactionReference.md
 docs/MCPCompleteOAuthSession.md
 docs/MCPKey.md
 docs/MCPOAuthClient.md
@@ -685,6 +695,7 @@ docs/NewExportJob.md
 docs/NewExternalInvitation.md
 docs/NewGiveawaysPool.md
 docs/NewIntegrationHubCoupons.md
+docs/NewIntegrationHubJob.md
 docs/NewInternalAudience.md
 docs/NewInvitation.md
 docs/NewInviteEmail.md
@@ -988,6 +999,8 @@ docs/UpdateRiskNotification.md
 docs/UpdateRole.md
 docs/UpdateStore.md
 docs/UpdateSupportRequest.md
+docs/UpdateTierBlock.md
+docs/UpdateTierBlock1Program.md
 docs/UpdateUser.md
 docs/UseRewardEffectProps.md
 docs/User.md
@@ -1403,6 +1416,7 @@ talon_one/models/experiment_segment_insight_variant.py
 talon_one/models/experiment_segment_insights.py
 talon_one/models/experiment_variant.py
 talon_one/models/experiment_variant_allocation.py
+talon_one/models/experiment_variant_confidence.py
 talon_one/models/experiment_variant_result.py
 talon_one/models/experiment_variant_result_confidence.py
 talon_one/models/experiment_verdict.py
@@ -1412,6 +1426,10 @@ talon_one/models/expiring_points_data.py
 talon_one/models/export.py
 talon_one/models/export_job.py
 talon_one/models/export_job_destination.py
+talon_one/models/export_job_destination_compression.py
+talon_one/models/export_job_destination_file.py
+talon_one/models/export_job_destination_gcs.py
+talon_one/models/export_job_destination_s3.py
 talon_one/models/export_job_log.py
 talon_one/models/export_job_log_result.py
 talon_one/models/export_job_status.py
@@ -1524,12 +1542,16 @@ talon_one/models/integration_hub_event_payload_loyalty_profile_based_tier_upgrad
 talon_one/models/integration_hub_event_record.py
 talon_one/models/integration_hub_event_status_update.py
 talon_one/models/integration_hub_event_type.py
+talon_one/models/integration_hub_expiring_points_job_params.py
 talon_one/models/integration_hub_flow.py
 talon_one/models/integration_hub_flow_config.py
 talon_one/models/integration_hub_flow_config_response.py
 talon_one/models/integration_hub_flow_response.py
 talon_one/models/integration_hub_flow_with_config.py
 talon_one/models/integration_hub_instance.py
+talon_one/models/integration_hub_job_created.py
+talon_one/models/integration_hub_job_params.py
+talon_one/models/integration_hub_job_status.py
 talon_one/models/integration_hub_paginated_event_payload.py
 talon_one/models/integration_hub_paginated_event_payload_data_inner.py
 talon_one/models/integration_profile_entity.py
@@ -1621,6 +1643,7 @@ talon_one/models/loyalty_program_ledgers.py
 talon_one/models/loyalty_program_transaction.py
 talon_one/models/loyalty_sub_ledger.py
 talon_one/models/loyalty_tier.py
+talon_one/models/loyalty_transaction_reference.py
 talon_one/models/management_key.py
 talon_one/models/manager_config.py
 talon_one/models/map_selector_step.py
@@ -1697,6 +1720,7 @@ talon_one/models/new_export_job.py
 talon_one/models/new_external_invitation.py
 talon_one/models/new_giveaways_pool.py
 talon_one/models/new_integration_hub_coupons.py
+talon_one/models/new_integration_hub_job.py
 talon_one/models/new_internal_audience.py
 talon_one/models/new_invitation.py
 talon_one/models/new_invite_email.py
@@ -2000,6 +2024,8 @@ talon_one/models/update_risk_notification.py
 talon_one/models/update_role.py
 talon_one/models/update_store.py
 talon_one/models/update_support_request.py
+talon_one/models/update_tier_block.py
+talon_one/models/update_tier_block1_program.py
 talon_one/models/update_user.py
 talon_one/models/use_reward_effect_props.py
 talon_one/models/user.py
@@ -2404,6 +2430,7 @@ test/test_experiment_segment_insight_variant.py
 test/test_experiment_segment_insights.py
 test/test_experiment_variant.py
 test/test_experiment_variant_allocation.py
+test/test_experiment_variant_confidence.py
 test/test_experiment_variant_result.py
 test/test_experiment_variant_result_confidence.py
 test/test_experiment_verdict.py
@@ -2413,6 +2440,10 @@ test/test_expiring_points_data.py
 test/test_export.py
 test/test_export_job.py
 test/test_export_job_destination.py
+test/test_export_job_destination_compression.py
+test/test_export_job_destination_file.py
+test/test_export_job_destination_gcs.py
+test/test_export_job_destination_s3.py
 test/test_export_job_log.py
 test/test_export_job_log_result.py
 test/test_export_job_status.py
@@ -2526,12 +2557,16 @@ test/test_integration_hub_event_payload_loyalty_profile_based_tier_upgrade_notif
 test/test_integration_hub_event_record.py
 test/test_integration_hub_event_status_update.py
 test/test_integration_hub_event_type.py
+test/test_integration_hub_expiring_points_job_params.py
 test/test_integration_hub_flow.py
 test/test_integration_hub_flow_config.py
 test/test_integration_hub_flow_config_response.py
 test/test_integration_hub_flow_response.py
 test/test_integration_hub_flow_with_config.py
 test/test_integration_hub_instance.py
+test/test_integration_hub_job_created.py
+test/test_integration_hub_job_params.py
+test/test_integration_hub_job_status.py
 test/test_integration_hub_paginated_event_payload.py
 test/test_integration_hub_paginated_event_payload_data_inner.py
 test/test_integration_profile_entity.py
@@ -2623,6 +2658,7 @@ test/test_loyalty_program_ledgers.py
 test/test_loyalty_program_transaction.py
 test/test_loyalty_sub_ledger.py
 test/test_loyalty_tier.py
+test/test_loyalty_transaction_reference.py
 test/test_management_api.py
 test/test_management_key.py
 test/test_manager_config.py
@@ -2700,6 +2736,7 @@ test/test_new_export_job.py
 test/test_new_external_invitation.py
 test/test_new_giveaways_pool.py
 test/test_new_integration_hub_coupons.py
+test/test_new_integration_hub_job.py
 test/test_new_internal_audience.py
 test/test_new_invitation.py
 test/test_new_invite_email.py
@@ -3003,6 +3040,8 @@ test/test_update_risk_notification.py
 test/test_update_role.py
 test/test_update_store.py
 test/test_update_support_request.py
+test/test_update_tier_block.py
+test/test_update_tier_block1_program.py
 test/test_update_user.py
 test/test_use_reward_effect_props.py
 test/test_user.py

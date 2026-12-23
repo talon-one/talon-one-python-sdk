@@ -25,18 +25,28 @@ from pydantic_core import to_jsonable_python
 
 class ConnectedToSessionCheckEventBlock(BaseModel):
     """
-    A variant of `CheckEventBlock` for the `connectedToSession` operator, which checks whether the event has a connected session.
+    ConnectedToSessionCheckEventBlock
     """ # noqa: E501
-    operator: Optional[StrictStr] = Field(default=None, description="The operator applied to the event. Must be `connectedToSession`.", json_schema_extra={"examples": ["connectedToSession"]})
+    id: Optional[StrictStr] = Field(default=None, description="Unique identifier for this block.", json_schema_extra={"examples": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]})
+    type: StrictStr = Field(description="A block discriminator of type `checkEvent`.", json_schema_extra={"examples": ["checkEvent"]})
+    tags: Optional[List[StrictStr]] = Field(default=None, description="Semantic labels attached to this block.")
+    operator: StrictStr = Field(description="The operator applied to the event. Must be `connectedToSession`.", json_schema_extra={"examples": ["connectedToSession"]})
+    event_type: Optional[StrictStr] = Field(default=None, description="The event type to check against. Required for `ofType` and not allowed for `connectedToSession`.", alias="eventType", json_schema_extra={"examples": ["profileCreated"]})
+    matchers: Optional[List[Block]] = Field(default=None, description="Conditions on the event's attributes. All must pass. A bare `attribute` name refers to an event attribute. Not allowed for `connectedToSession`. In requests, each must be a `checkAttribute` block without `onFailure`.")
+    on_failure: Optional[List[Block]] = Field(default=None, description="Promotion blocks evaluated when this block fails or returns false.", alias="onFailure")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["operator"]
+    __properties: ClassVar[List[str]] = ["id", "type", "tags", "operator", "eventType", "matchers", "onFailure"]
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['checkEvent']):
+            raise ValueError("must be one of enum values ('checkEvent')")
+        return value
 
     @field_validator('operator')
     def operator_validate_enum(cls, value):
         """Validates the enum"""
-        if value is None:
-            return value
-
         if value not in set(['connectedToSession']):
             raise ValueError("must be one of enum values ('connectedToSession')")
         return value
@@ -71,9 +81,13 @@ class ConnectedToSessionCheckEventBlock(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "id",
+            "tags",
             "additional_properties",
         ])
 
@@ -82,6 +96,18 @@ class ConnectedToSessionCheckEventBlock(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in matchers (list)
+        _items = []
+        if self.matchers:
+            for _item_matchers in self.matchers:
+                _items.append(_item_matchers.to_dict() if _item_matchers is not None else None)
+            _dict['matchers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in on_failure (list)
+        _items = []
+        if self.on_failure:
+            for _item_on_failure in self.on_failure:
+                _items.append(_item_on_failure.to_dict() if _item_on_failure is not None else None)
+            _dict['onFailure'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -99,7 +125,13 @@ class ConnectedToSessionCheckEventBlock(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "operator": obj.get("operator")
+            "id": obj.get("id"),
+            "type": obj.get("type"),
+            "tags": obj.get("tags"),
+            "operator": obj.get("operator"),
+            "eventType": obj.get("eventType"),
+            "matchers": [Block.from_dict(_item) for _item in obj["matchers"]] if obj.get("matchers") is not None else None,
+            "onFailure": [Block.from_dict(_item) for _item in obj["onFailure"]] if obj.get("onFailure") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
@@ -108,4 +140,7 @@ class ConnectedToSessionCheckEventBlock(BaseModel):
 
         return _obj
 
+from talon_one.models.block import Block
+# TODO: Rewrite to not use raise_errors
+ConnectedToSessionCheckEventBlock.model_rebuild(raise_errors=False)
 

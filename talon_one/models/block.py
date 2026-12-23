@@ -28,11 +28,12 @@ from talon_one.models.update_achievement_progress_block import UpdateAchievement
 from talon_one.models.update_attribute_value_block import UpdateAttributeValueBlock
 from talon_one.models.update_audience_membership_block import UpdateAudienceMembershipBlock
 from talon_one.models.update_loyalty_program_membership_block import UpdateLoyaltyProgramMembershipBlock
+from talon_one.models.update_tier_block import UpdateTierBlock
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-BLOCK_ONE_OF_SCHEMAS = ["AwardDiscountBlock", "AwardGiveawayBlock", "AwardItemBlock", "AwardLoyaltyPointsBlock", "CheckAchievementBlock", "CheckAttributeBlock", "CheckAudienceBlock", "CheckBudgetBlock", "CheckCouponBlock", "CheckEventBlock", "CheckLoyaltyBalanceBlock", "CheckLoyaltyCardBlock", "CheckReferralBlock", "CheckTierBlock", "CreateCouponBlock", "CreateReferralBlock", "GroupBlock", "PassthroughBlock", "RedeemLoyaltyPointsBlock", "ReserveCouponBlock", "ShowNotificationBlock", "TriggerCustomEffectBlock", "TriggerWebhookBlock", "UpdateAchievementProgressBlock", "UpdateAttributeValueBlock", "UpdateAudienceMembershipBlock", "UpdateLoyaltyPointsExpiryBlock", "UpdateLoyaltyProgramMembershipBlock"]
+BLOCK_ONE_OF_SCHEMAS = ["AwardDiscountBlock", "AwardGiveawayBlock", "AwardItemBlock", "AwardLoyaltyPointsBlock", "CheckAchievementBlock", "CheckAttributeBlock", "CheckAudienceBlock", "CheckBudgetBlock", "CheckCouponBlock", "CheckEventBlock", "CheckLoyaltyBalanceBlock", "CheckLoyaltyCardBlock", "CheckReferralBlock", "CheckTierBlock", "CreateCouponBlock", "CreateReferralBlock", "GroupBlock", "PassthroughBlock", "RedeemLoyaltyPointsBlock", "ReserveCouponBlock", "ShowNotificationBlock", "TriggerCustomEffectBlock", "TriggerWebhookBlock", "UpdateAchievementProgressBlock", "UpdateAttributeValueBlock", "UpdateAudienceMembershipBlock", "UpdateLoyaltyPointsExpiryBlock", "UpdateLoyaltyProgramMembershipBlock", "UpdateTierBlock"]
 
 class Block(BaseModel):
     """
@@ -94,8 +95,10 @@ class Block(BaseModel):
     oneof_schema_27_validator: Optional[AwardLoyaltyPointsBlock] = None
     # data type: RedeemLoyaltyPointsBlock
     oneof_schema_28_validator: Optional[RedeemLoyaltyPointsBlock] = None
-    actual_instance: Optional[Union[AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock]] = None
-    one_of_schemas: Set[str] = { "AwardDiscountBlock", "AwardGiveawayBlock", "AwardItemBlock", "AwardLoyaltyPointsBlock", "CheckAchievementBlock", "CheckAttributeBlock", "CheckAudienceBlock", "CheckBudgetBlock", "CheckCouponBlock", "CheckEventBlock", "CheckLoyaltyBalanceBlock", "CheckLoyaltyCardBlock", "CheckReferralBlock", "CheckTierBlock", "CreateCouponBlock", "CreateReferralBlock", "GroupBlock", "PassthroughBlock", "RedeemLoyaltyPointsBlock", "ReserveCouponBlock", "ShowNotificationBlock", "TriggerCustomEffectBlock", "TriggerWebhookBlock", "UpdateAchievementProgressBlock", "UpdateAttributeValueBlock", "UpdateAudienceMembershipBlock", "UpdateLoyaltyPointsExpiryBlock", "UpdateLoyaltyProgramMembershipBlock" }
+    # data type: UpdateTierBlock
+    oneof_schema_29_validator: Optional[UpdateTierBlock] = None
+    actual_instance: Optional[Union[AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock]] = None
+    one_of_schemas: Set[str] = { "AwardDiscountBlock", "AwardGiveawayBlock", "AwardItemBlock", "AwardLoyaltyPointsBlock", "CheckAchievementBlock", "CheckAttributeBlock", "CheckAudienceBlock", "CheckBudgetBlock", "CheckCouponBlock", "CheckEventBlock", "CheckLoyaltyBalanceBlock", "CheckLoyaltyCardBlock", "CheckReferralBlock", "CheckTierBlock", "CreateCouponBlock", "CreateReferralBlock", "GroupBlock", "PassthroughBlock", "RedeemLoyaltyPointsBlock", "ReserveCouponBlock", "ShowNotificationBlock", "TriggerCustomEffectBlock", "TriggerWebhookBlock", "UpdateAchievementProgressBlock", "UpdateAttributeValueBlock", "UpdateAudienceMembershipBlock", "UpdateLoyaltyPointsExpiryBlock", "UpdateLoyaltyProgramMembershipBlock", "UpdateTierBlock" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -261,12 +264,17 @@ class Block(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `RedeemLoyaltyPointsBlock`")
         else:
             match += 1
+        # validate data type: UpdateTierBlock
+        if not isinstance(v, UpdateTierBlock):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UpdateTierBlock`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -425,6 +433,11 @@ class Block(BaseModel):
         # check if data type is `UpdateLoyaltyProgramMembershipBlock`
         if _data_type == "updateLoyaltyProgramMembership":
             instance.actual_instance = UpdateLoyaltyProgramMembershipBlock.from_json(json_str)
+            return instance
+
+        # check if data type is `UpdateTierBlock`
+        if _data_type == "updateTier":
+            instance.actual_instance = UpdateTierBlock.from_json(json_str)
             return instance
 
         # deserialize data into GroupBlock
@@ -595,13 +608,19 @@ class Block(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into UpdateTierBlock
+        try:
+            instance.actual_instance = UpdateTierBlock.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -615,7 +634,7 @@ class Block(BaseModel):
         else:
             return json.dumps(self.to_dict())
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None
