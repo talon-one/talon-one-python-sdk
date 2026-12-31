@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "26.26.0"
+__version__ = "99.99.99"
 
 # Define package exports
 __all__ = [
@@ -29,6 +29,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "APIError",
     "AcceptCouponEffectProps",
     "AcceptReferralEffectProps",
@@ -94,6 +101,7 @@ __all__ = [
     "ApplicationSession",
     "ApplicationSessionEntity",
     "ApplicationStoreEntity",
+    "ArchiveDigitalPassTemplateResponse",
     "AsyncCouponCreationResponse",
     "AsyncCouponDeletionJobResponse",
     "AsyncCouponsCreatedNotification",
@@ -316,6 +324,8 @@ __all__ = [
     "DeleteLoyaltyTransactionsRequest",
     "DeleteUserRequest",
     "DigitalPass",
+    "DigitalPassTemplate",
+    "DigitalPassTemplateId",
     "DiscardRisksRequest",
     "Effect",
     "EffectAcceptCoupon",
@@ -541,8 +551,20 @@ __all__ = [
     "IntegrationHubFlowWithConfig",
     "IntegrationHubInstance",
     "IntegrationHubJobCreated",
-    "IntegrationHubJobParams",
     "IntegrationHubJobStatus",
+    "IntegrationHubMarketplaceConfigPage",
+    "IntegrationHubMarketplaceConfigPageElement",
+    "IntegrationHubMarketplaceConfigVariable",
+    "IntegrationHubMarketplaceConfigVariableValue",
+    "IntegrationHubMarketplaceConfiguration",
+    "IntegrationHubMarketplaceConnection",
+    "IntegrationHubMarketplaceConnectionInput",
+    "IntegrationHubMarketplaceConnectionStatus",
+    "IntegrationHubMarketplaceContent",
+    "IntegrationHubMarketplaceCustomerConnection",
+    "IntegrationHubMarketplaceInput",
+    "IntegrationHubMarketplaceInstance",
+    "IntegrationHubMarketplaceIntegration",
     "IntegrationHubPaginatedEventPayload",
     "IntegrationHubPaginatedEventPayloadDataInner",
     "IntegrationProfileEntity",
@@ -700,6 +722,7 @@ __all__ = [
     "NewCustomerSession",
     "NewCustomerSessionV2",
     "NewDigitalPass",
+    "NewDigitalPassTemplate",
     "NewEvent",
     "NewEventType",
     "NewEventV3Entity",
@@ -712,6 +735,8 @@ __all__ = [
     "NewGiveawaysPool",
     "NewIntegrationHubCoupons",
     "NewIntegrationHubJob",
+    "NewIntegrationHubMarketplaceCustomerConnection",
+    "NewIntegrationHubMarketplaceInstance",
     "NewInternalAudience",
     "NewInvitation",
     "NewInviteEmail",
@@ -847,6 +872,7 @@ __all__ = [
     "RiskCriticalityUpdate",
     "RiskDetail",
     "RiskNotification",
+    "RisksConfig",
     "Role",
     "RoleAssign",
     "RoleMembership",
@@ -993,12 +1019,14 @@ __all__ = [
     "UpdateCustomEffect",
     "UpdateCustomerProfileV2409Response",
     "UpdateCustomerSessionV2409Response",
+    "UpdateDigitalPassTemplate",
     "UpdateExperiment",
     "UpdateExperimentBlueprint",
     "UpdateExperimentVariant",
     "UpdateExperimentVariantArray",
     "UpdateExperimentVariantName",
     "UpdateExportJob",
+    "UpdateIntegrationHubMarketplaceConfiguration",
     "UpdateLoyaltyCard",
     "UpdateLoyaltyCardRequest",
     "UpdateLoyaltyPointsExpiryBlock",
@@ -1055,6 +1083,13 @@ from talon_one.exceptions import ApiValueError as ApiValueError
 from talon_one.exceptions import ApiKeyError as ApiKeyError
 from talon_one.exceptions import ApiAttributeError as ApiAttributeError
 from talon_one.exceptions import ApiException as ApiException
+from talon_one.exceptions import BadRequestException as BadRequestException
+from talon_one.exceptions import NotFoundException as NotFoundException
+from talon_one.exceptions import UnauthorizedException as UnauthorizedException
+from talon_one.exceptions import ForbiddenException as ForbiddenException
+from talon_one.exceptions import ServiceException as ServiceException
+from talon_one.exceptions import ConflictException as ConflictException
+from talon_one.exceptions import UnprocessableEntityException as UnprocessableEntityException
 
 # import models into sdk package
 from talon_one.models.api_error import APIError as APIError
@@ -1122,6 +1157,7 @@ from talon_one.models.application_referee import ApplicationReferee as Applicati
 from talon_one.models.application_session import ApplicationSession as ApplicationSession
 from talon_one.models.application_session_entity import ApplicationSessionEntity as ApplicationSessionEntity
 from talon_one.models.application_store_entity import ApplicationStoreEntity as ApplicationStoreEntity
+from talon_one.models.archive_digital_pass_template_response import ArchiveDigitalPassTemplateResponse as ArchiveDigitalPassTemplateResponse
 from talon_one.models.async_coupon_creation_response import AsyncCouponCreationResponse as AsyncCouponCreationResponse
 from talon_one.models.async_coupon_deletion_job_response import AsyncCouponDeletionJobResponse as AsyncCouponDeletionJobResponse
 from talon_one.models.async_coupons_created_notification import AsyncCouponsCreatedNotification as AsyncCouponsCreatedNotification
@@ -1344,6 +1380,8 @@ from talon_one.models.deduct_loyalty_points_effect_props import DeductLoyaltyPoi
 from talon_one.models.delete_loyalty_transactions_request import DeleteLoyaltyTransactionsRequest as DeleteLoyaltyTransactionsRequest
 from talon_one.models.delete_user_request import DeleteUserRequest as DeleteUserRequest
 from talon_one.models.digital_pass import DigitalPass as DigitalPass
+from talon_one.models.digital_pass_template import DigitalPassTemplate as DigitalPassTemplate
+from talon_one.models.digital_pass_template_id import DigitalPassTemplateId as DigitalPassTemplateId
 from talon_one.models.discard_risks_request import DiscardRisksRequest as DiscardRisksRequest
 from talon_one.models.effect import Effect as Effect
 from talon_one.models.effect_accept_coupon import EffectAcceptCoupon as EffectAcceptCoupon
@@ -1569,8 +1607,20 @@ from talon_one.models.integration_hub_flow_response import IntegrationHubFlowRes
 from talon_one.models.integration_hub_flow_with_config import IntegrationHubFlowWithConfig as IntegrationHubFlowWithConfig
 from talon_one.models.integration_hub_instance import IntegrationHubInstance as IntegrationHubInstance
 from talon_one.models.integration_hub_job_created import IntegrationHubJobCreated as IntegrationHubJobCreated
-from talon_one.models.integration_hub_job_params import IntegrationHubJobParams as IntegrationHubJobParams
 from talon_one.models.integration_hub_job_status import IntegrationHubJobStatus as IntegrationHubJobStatus
+from talon_one.models.integration_hub_marketplace_config_page import IntegrationHubMarketplaceConfigPage as IntegrationHubMarketplaceConfigPage
+from talon_one.models.integration_hub_marketplace_config_page_element import IntegrationHubMarketplaceConfigPageElement as IntegrationHubMarketplaceConfigPageElement
+from talon_one.models.integration_hub_marketplace_config_variable import IntegrationHubMarketplaceConfigVariable as IntegrationHubMarketplaceConfigVariable
+from talon_one.models.integration_hub_marketplace_config_variable_value import IntegrationHubMarketplaceConfigVariableValue as IntegrationHubMarketplaceConfigVariableValue
+from talon_one.models.integration_hub_marketplace_configuration import IntegrationHubMarketplaceConfiguration as IntegrationHubMarketplaceConfiguration
+from talon_one.models.integration_hub_marketplace_connection import IntegrationHubMarketplaceConnection as IntegrationHubMarketplaceConnection
+from talon_one.models.integration_hub_marketplace_connection_input import IntegrationHubMarketplaceConnectionInput as IntegrationHubMarketplaceConnectionInput
+from talon_one.models.integration_hub_marketplace_connection_status import IntegrationHubMarketplaceConnectionStatus as IntegrationHubMarketplaceConnectionStatus
+from talon_one.models.integration_hub_marketplace_content import IntegrationHubMarketplaceContent as IntegrationHubMarketplaceContent
+from talon_one.models.integration_hub_marketplace_customer_connection import IntegrationHubMarketplaceCustomerConnection as IntegrationHubMarketplaceCustomerConnection
+from talon_one.models.integration_hub_marketplace_input import IntegrationHubMarketplaceInput as IntegrationHubMarketplaceInput
+from talon_one.models.integration_hub_marketplace_instance import IntegrationHubMarketplaceInstance as IntegrationHubMarketplaceInstance
+from talon_one.models.integration_hub_marketplace_integration import IntegrationHubMarketplaceIntegration as IntegrationHubMarketplaceIntegration
 from talon_one.models.integration_hub_paginated_event_payload import IntegrationHubPaginatedEventPayload as IntegrationHubPaginatedEventPayload
 from talon_one.models.integration_hub_paginated_event_payload_data_inner import IntegrationHubPaginatedEventPayloadDataInner as IntegrationHubPaginatedEventPayloadDataInner
 from talon_one.models.integration_profile_entity import IntegrationProfileEntity as IntegrationProfileEntity
@@ -1728,6 +1778,7 @@ from talon_one.models.new_customer_profile import NewCustomerProfile as NewCusto
 from talon_one.models.new_customer_session import NewCustomerSession as NewCustomerSession
 from talon_one.models.new_customer_session_v2 import NewCustomerSessionV2 as NewCustomerSessionV2
 from talon_one.models.new_digital_pass import NewDigitalPass as NewDigitalPass
+from talon_one.models.new_digital_pass_template import NewDigitalPassTemplate as NewDigitalPassTemplate
 from talon_one.models.new_event import NewEvent as NewEvent
 from talon_one.models.new_event_type import NewEventType as NewEventType
 from talon_one.models.new_event_v3_entity import NewEventV3Entity as NewEventV3Entity
@@ -1740,6 +1791,8 @@ from talon_one.models.new_external_invitation import NewExternalInvitation as Ne
 from talon_one.models.new_giveaways_pool import NewGiveawaysPool as NewGiveawaysPool
 from talon_one.models.new_integration_hub_coupons import NewIntegrationHubCoupons as NewIntegrationHubCoupons
 from talon_one.models.new_integration_hub_job import NewIntegrationHubJob as NewIntegrationHubJob
+from talon_one.models.new_integration_hub_marketplace_customer_connection import NewIntegrationHubMarketplaceCustomerConnection as NewIntegrationHubMarketplaceCustomerConnection
+from talon_one.models.new_integration_hub_marketplace_instance import NewIntegrationHubMarketplaceInstance as NewIntegrationHubMarketplaceInstance
 from talon_one.models.new_internal_audience import NewInternalAudience as NewInternalAudience
 from talon_one.models.new_invitation import NewInvitation as NewInvitation
 from talon_one.models.new_invite_email import NewInviteEmail as NewInviteEmail
@@ -1875,6 +1928,7 @@ from talon_one.models.risk_affected_entity_item import RiskAffectedEntityItem as
 from talon_one.models.risk_criticality_update import RiskCriticalityUpdate as RiskCriticalityUpdate
 from talon_one.models.risk_detail import RiskDetail as RiskDetail
 from talon_one.models.risk_notification import RiskNotification as RiskNotification
+from talon_one.models.risks_config import RisksConfig as RisksConfig
 from talon_one.models.role import Role as Role
 from talon_one.models.role_assign import RoleAssign as RoleAssign
 from talon_one.models.role_membership import RoleMembership as RoleMembership
@@ -2021,12 +2075,14 @@ from talon_one.models.update_coupon_batch import UpdateCouponBatch as UpdateCoup
 from talon_one.models.update_custom_effect import UpdateCustomEffect as UpdateCustomEffect
 from talon_one.models.update_customer_profile_v2409_response import UpdateCustomerProfileV2409Response as UpdateCustomerProfileV2409Response
 from talon_one.models.update_customer_session_v2409_response import UpdateCustomerSessionV2409Response as UpdateCustomerSessionV2409Response
+from talon_one.models.update_digital_pass_template import UpdateDigitalPassTemplate as UpdateDigitalPassTemplate
 from talon_one.models.update_experiment import UpdateExperiment as UpdateExperiment
 from talon_one.models.update_experiment_blueprint import UpdateExperimentBlueprint as UpdateExperimentBlueprint
 from talon_one.models.update_experiment_variant import UpdateExperimentVariant as UpdateExperimentVariant
 from talon_one.models.update_experiment_variant_array import UpdateExperimentVariantArray as UpdateExperimentVariantArray
 from talon_one.models.update_experiment_variant_name import UpdateExperimentVariantName as UpdateExperimentVariantName
 from talon_one.models.update_export_job import UpdateExportJob as UpdateExportJob
+from talon_one.models.update_integration_hub_marketplace_configuration import UpdateIntegrationHubMarketplaceConfiguration as UpdateIntegrationHubMarketplaceConfiguration
 from talon_one.models.update_loyalty_card import UpdateLoyaltyCard as UpdateLoyaltyCard
 from talon_one.models.update_loyalty_card_request import UpdateLoyaltyCardRequest as UpdateLoyaltyCardRequest
 from talon_one.models.update_loyalty_points_expiry_block import UpdateLoyaltyPointsExpiryBlock as UpdateLoyaltyPointsExpiryBlock

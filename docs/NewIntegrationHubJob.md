@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | The type of integration hub job. | 
 **batch_size** | **int** | The number of events processed per batch. | [optional] [default to 1000]
-**params** | [**IntegrationHubJobParams**](IntegrationHubJobParams.md) |  | 
+**params** | [**IntegrationHubExpiringPointsJobParams**](IntegrationHubExpiringPointsJobParams.md) |  | 
 
 ## Example
 

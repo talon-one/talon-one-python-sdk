@@ -14,10 +14,10 @@
 
 import unittest
 
-from talon_one.models.integration_hub_job_params import IntegrationHubJobParams
+from talon_one.models.new_integration_hub_marketplace_customer_connection import NewIntegrationHubMarketplaceCustomerConnection
 
-class TestIntegrationHubJobParams(unittest.TestCase):
-    """IntegrationHubJobParams unit test stubs"""
+class TestNewIntegrationHubMarketplaceCustomerConnection(unittest.TestCase):
+    """NewIntegrationHubMarketplaceCustomerConnection unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,32 +25,33 @@ class TestIntegrationHubJobParams(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> IntegrationHubJobParams:
-        """Test IntegrationHubJobParams
+    def make_instance(self, include_optional) -> NewIntegrationHubMarketplaceCustomerConnection:
+        """Test NewIntegrationHubMarketplaceCustomerConnection
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `IntegrationHubJobParams`
+        # uncomment below to create an instance of `NewIntegrationHubMarketplaceCustomerConnection`
         """
-        model = IntegrationHubJobParams()
+        model = NewIntegrationHubMarketplaceCustomerConnection()
         if include_optional:
-            return IntegrationHubJobParams(
-                loyalty_program_id = 12,
-                subledger_id = 'subledger1',
-                minimum_points = 100,
-                after = '2026-12-01T00:00:00Z',
-                before = '2026-12-31T23:59:59Z'
+            return NewIntegrationHubMarketplaceCustomerConnection(
+                scoped_config_variable_id = 'U2NvcGVkQ29uZmlnVmFyaWFibGU6MTIz',
+                name = 'Klaviyo production',
+                inputs = [
+                    talon_one.models.integration_hub_marketplace_input.IntegrationHubMarketplaceInput(
+                        name = 'apiKey', 
+                        value = 'pk_live_123', 
+                        has_value = True, )
+                    ]
             )
         else:
-            return IntegrationHubJobParams(
-                loyalty_program_id = 12,
-                after = '2026-12-01T00:00:00Z',
-                before = '2026-12-31T23:59:59Z',
+            return NewIntegrationHubMarketplaceCustomerConnection(
+                scoped_config_variable_id = 'U2NvcGVkQ29uZmlnVmFyaWFibGU6MTIz',
         )
         """
 
-    def testIntegrationHubJobParams(self):
-        """Test IntegrationHubJobParams"""
+    def testNewIntegrationHubMarketplaceCustomerConnection(self):
+        """Test NewIntegrationHubMarketplaceCustomerConnection"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

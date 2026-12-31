@@ -3539,9 +3539,9 @@ class IntegrationApi:
         self,
         integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
         achievement_id: Annotated[StrictInt, Field(description="The achievement identifier. ")],
-        progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by customer progress status in the achievement. ")] = None,
-        start_date: Annotated[Optional[datetime], Field(description="Timestamp that filters the results to only contain achievements created on or after the start date.")] = None,
-        end_date: Annotated[Optional[datetime], Field(description="Timestamp that filters the results to only contain achievements created before or on the end date.")] = None,
+        progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the customer's progress status in each period: - `inprogress`: The customer has started the achievement in that period and has not yet reached the target. - `completed`: The customer reached the target in that period. - `expired`: The period ended before the customer reached the target. ")] = None,
+        start_date: Annotated[Optional[datetime], Field(description="Filter results to only include progress periods that started on or after this RFC3339 timestamp (`startDate` >= value). ")] = None,
+        end_date: Annotated[Optional[datetime], Field(description="Filter results to only include progress periods that end on or before this RFC3339 timestamp (`endDate` <= value). ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The number of items in the response.")] = None,
         skip: Annotated[Optional[StrictInt], Field(description="The number of items to skip when paging through large result sets.")] = None,
         _request_timeout: Union[
@@ -3559,17 +3559,17 @@ class IntegrationApi:
     ) -> GetCustomerAchievementHistory200Response:
         """List customer's achievement history
 
-        Retrieve all progress history of a given customer in the given achievement. 
+        Retrieve the full progress history of a customer in a specific achievement, including all past and current periods of a recurring achievement.  Each entry represents one progress period the customer has started (`inprogress`, `completed`, or `expired`) and includes progress details such as `progressTrackerId`, `progress`, `status`, `startDate`, `completionDate`, and `endDate`. If the customer has never started the achievement, `data` is empty.  Results are sorted by `startDate` in descending order (most recent first).  > [!note] Use this endpoint to audit or display a customer's progress across > past and current periods of a single achievement. To list all achievements > available to a customer, including achievements they have not started yet, > along with each achievement's configuration and current-period progress > only, use the [List customer's available achievements](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievements) > endpoint instead. 
 
         :param integration_id: The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
         :type integration_id: str
         :param achievement_id: The achievement identifier.  (required)
         :type achievement_id: int
-        :param progress_status: Filter by customer progress status in the achievement. 
+        :param progress_status: Filter by the customer's progress status in each period: - `inprogress`: The customer has started the achievement in that period and has not yet reached the target. - `completed`: The customer reached the target in that period. - `expired`: The period ended before the customer reached the target. 
         :type progress_status: List[str]
-        :param start_date: Timestamp that filters the results to only contain achievements created on or after the start date.
+        :param start_date: Filter results to only include progress periods that started on or after this RFC3339 timestamp (`startDate` >= value). 
         :type start_date: datetime
-        :param end_date: Timestamp that filters the results to only contain achievements created before or on the end date.
+        :param end_date: Filter results to only include progress periods that end on or before this RFC3339 timestamp (`endDate` <= value). 
         :type end_date: datetime
         :param page_size: The number of items in the response.
         :type page_size: int
@@ -3633,9 +3633,9 @@ class IntegrationApi:
         self,
         integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
         achievement_id: Annotated[StrictInt, Field(description="The achievement identifier. ")],
-        progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by customer progress status in the achievement. ")] = None,
-        start_date: Annotated[Optional[datetime], Field(description="Timestamp that filters the results to only contain achievements created on or after the start date.")] = None,
-        end_date: Annotated[Optional[datetime], Field(description="Timestamp that filters the results to only contain achievements created before or on the end date.")] = None,
+        progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the customer's progress status in each period: - `inprogress`: The customer has started the achievement in that period and has not yet reached the target. - `completed`: The customer reached the target in that period. - `expired`: The period ended before the customer reached the target. ")] = None,
+        start_date: Annotated[Optional[datetime], Field(description="Filter results to only include progress periods that started on or after this RFC3339 timestamp (`startDate` >= value). ")] = None,
+        end_date: Annotated[Optional[datetime], Field(description="Filter results to only include progress periods that end on or before this RFC3339 timestamp (`endDate` <= value). ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The number of items in the response.")] = None,
         skip: Annotated[Optional[StrictInt], Field(description="The number of items to skip when paging through large result sets.")] = None,
         _request_timeout: Union[
@@ -3653,17 +3653,17 @@ class IntegrationApi:
     ) -> ApiResponse[GetCustomerAchievementHistory200Response]:
         """List customer's achievement history
 
-        Retrieve all progress history of a given customer in the given achievement. 
+        Retrieve the full progress history of a customer in a specific achievement, including all past and current periods of a recurring achievement.  Each entry represents one progress period the customer has started (`inprogress`, `completed`, or `expired`) and includes progress details such as `progressTrackerId`, `progress`, `status`, `startDate`, `completionDate`, and `endDate`. If the customer has never started the achievement, `data` is empty.  Results are sorted by `startDate` in descending order (most recent first).  > [!note] Use this endpoint to audit or display a customer's progress across > past and current periods of a single achievement. To list all achievements > available to a customer, including achievements they have not started yet, > along with each achievement's configuration and current-period progress > only, use the [List customer's available achievements](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievements) > endpoint instead. 
 
         :param integration_id: The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
         :type integration_id: str
         :param achievement_id: The achievement identifier.  (required)
         :type achievement_id: int
-        :param progress_status: Filter by customer progress status in the achievement. 
+        :param progress_status: Filter by the customer's progress status in each period: - `inprogress`: The customer has started the achievement in that period and has not yet reached the target. - `completed`: The customer reached the target in that period. - `expired`: The period ended before the customer reached the target. 
         :type progress_status: List[str]
-        :param start_date: Timestamp that filters the results to only contain achievements created on or after the start date.
+        :param start_date: Filter results to only include progress periods that started on or after this RFC3339 timestamp (`startDate` >= value). 
         :type start_date: datetime
-        :param end_date: Timestamp that filters the results to only contain achievements created before or on the end date.
+        :param end_date: Filter results to only include progress periods that end on or before this RFC3339 timestamp (`endDate` <= value). 
         :type end_date: datetime
         :param page_size: The number of items in the response.
         :type page_size: int
@@ -3727,9 +3727,9 @@ class IntegrationApi:
         self,
         integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
         achievement_id: Annotated[StrictInt, Field(description="The achievement identifier. ")],
-        progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by customer progress status in the achievement. ")] = None,
-        start_date: Annotated[Optional[datetime], Field(description="Timestamp that filters the results to only contain achievements created on or after the start date.")] = None,
-        end_date: Annotated[Optional[datetime], Field(description="Timestamp that filters the results to only contain achievements created before or on the end date.")] = None,
+        progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the customer's progress status in each period: - `inprogress`: The customer has started the achievement in that period and has not yet reached the target. - `completed`: The customer reached the target in that period. - `expired`: The period ended before the customer reached the target. ")] = None,
+        start_date: Annotated[Optional[datetime], Field(description="Filter results to only include progress periods that started on or after this RFC3339 timestamp (`startDate` >= value). ")] = None,
+        end_date: Annotated[Optional[datetime], Field(description="Filter results to only include progress periods that end on or before this RFC3339 timestamp (`endDate` <= value). ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The number of items in the response.")] = None,
         skip: Annotated[Optional[StrictInt], Field(description="The number of items to skip when paging through large result sets.")] = None,
         _request_timeout: Union[
@@ -3747,17 +3747,17 @@ class IntegrationApi:
     ) -> RESTResponseType:
         """List customer's achievement history
 
-        Retrieve all progress history of a given customer in the given achievement. 
+        Retrieve the full progress history of a customer in a specific achievement, including all past and current periods of a recurring achievement.  Each entry represents one progress period the customer has started (`inprogress`, `completed`, or `expired`) and includes progress details such as `progressTrackerId`, `progress`, `status`, `startDate`, `completionDate`, and `endDate`. If the customer has never started the achievement, `data` is empty.  Results are sorted by `startDate` in descending order (most recent first).  > [!note] Use this endpoint to audit or display a customer's progress across > past and current periods of a single achievement. To list all achievements > available to a customer, including achievements they have not started yet, > along with each achievement's configuration and current-period progress > only, use the [List customer's available achievements](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievements) > endpoint instead. 
 
         :param integration_id: The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
         :type integration_id: str
         :param achievement_id: The achievement identifier.  (required)
         :type achievement_id: int
-        :param progress_status: Filter by customer progress status in the achievement. 
+        :param progress_status: Filter by the customer's progress status in each period: - `inprogress`: The customer has started the achievement in that period and has not yet reached the target. - `completed`: The customer reached the target in that period. - `expired`: The period ended before the customer reached the target. 
         :type progress_status: List[str]
-        :param start_date: Timestamp that filters the results to only contain achievements created on or after the start date.
+        :param start_date: Filter results to only include progress periods that started on or after this RFC3339 timestamp (`startDate` >= value). 
         :type start_date: datetime
-        :param end_date: Timestamp that filters the results to only contain achievements created before or on the end date.
+        :param end_date: Filter results to only include progress periods that end on or before this RFC3339 timestamp (`endDate` <= value). 
         :type end_date: datetime
         :param page_size: The number of items in the response.
         :type page_size: int
@@ -3926,11 +3926,11 @@ class IntegrationApi:
     @validate_call
     def get_customer_achievements(
         self,
-        integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
-        campaign_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Campaign IDs, separated by a comma.  **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned. ")] = None,
+        integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update   themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
+        campaign_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Campaign IDs, separated by a comma. Only achievements referenced in at least one rule of the specified running campaigns are returned.  **Note:** If no campaigns are specified, data for all running campaigns in the Application is returned. ")] = None,
         achievement_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Achievement IDs, separated by a comma.  **Note:** If no achievements are specified, data for all the achievements in the Application is returned. ")] = None,
-        achievement_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by status of the achievement.  **Note:** If the achievement status is not specified, only data for all active achievements in the Application is returned. ")] = None,
-        current_progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by customer progress status in the achievement. ")] = None,
+        achievement_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the status of the achievement:  - `active`: Currently open for participation (`fixedStartDate` is not   set or in the past, and `endDate` is not set or in the future). - `scheduled`: Starts in the future (`fixedStartDate` is in the future).  **Note:** If not specified, only `active` achievements are returned. ")] = None,
+        current_progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the customer's current progress status in the achievement:  - `inprogress`: The customer has started the achievement in the current   period and has not yet reached the `target`. - `completed`: The customer has reached the `target` in the current   period. - `not_started`: The customer has not started the achievement yet, or   the previous period of a recurring achievement has ended and they have   not made progress in the new period yet. ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The number of items in the response.")] = None,
         skip: Annotated[Optional[StrictInt], Field(description="The number of items to skip when paging through large result sets.")] = None,
         _request_timeout: Union[
@@ -3948,17 +3948,17 @@ class IntegrationApi:
     ) -> GetCustomerAchievements200Response:
         """List customer's available achievements
 
-        Retrieve all the achievements available to a given customer and their progress  in them. Use this endpoint to build an achievements page where customers can  browse the achievements they can participate in and see the details of each one.   The response contains one entry for each active achievement connected to  the Application, whether or not the customer has started it. Each entry  includes the achievement's details such as `target` and `period`, and the  customer's progress in the achievement. If the customer has not started  the achievement, `currentProgress.status` is `not_started`.   > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer's achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
+        Retrieve the achievements available to a customer and their current progress in each. Use this endpoint, for example, to build an achievements page where customers can browse achievements and track their progress.  An achievement is returned if it is connected to the Application and referenced in a rule of a running campaign, whether or not the customer has started it. By default, only active achievements are returned. To include scheduled achievements, use the `achievementStatus` parameter.  Each achievement appears only once, with the customer's progress in the current period. The response does not include progress from past periods of recurring achievements. When a period ends, the achievement's entry shows the customer's progress in the new period, or `not_started` if the customer has not made progress in it yet.  To retrieve the customer's progress in all past and current periods of an achievement, use the [List customer's achievement history](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievementHistory) endpoint. Future periods have no progress, so neither endpoint returns them.  Results are sorted by achievement ID in ascending order.  > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer's achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
 
-        :param integration_id: The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
+        :param integration_id: The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update   themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
         :type integration_id: str
-        :param campaign_ids: Filter by one or more Campaign IDs, separated by a comma.  **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned. 
+        :param campaign_ids: Filter by one or more Campaign IDs, separated by a comma. Only achievements referenced in at least one rule of the specified running campaigns are returned.  **Note:** If no campaigns are specified, data for all running campaigns in the Application is returned. 
         :type campaign_ids: List[str]
         :param achievement_ids: Filter by one or more Achievement IDs, separated by a comma.  **Note:** If no achievements are specified, data for all the achievements in the Application is returned. 
         :type achievement_ids: List[str]
-        :param achievement_status: Filter by status of the achievement.  **Note:** If the achievement status is not specified, only data for all active achievements in the Application is returned. 
+        :param achievement_status: Filter by the status of the achievement:  - `active`: Currently open for participation (`fixedStartDate` is not   set or in the past, and `endDate` is not set or in the future). - `scheduled`: Starts in the future (`fixedStartDate` is in the future).  **Note:** If not specified, only `active` achievements are returned. 
         :type achievement_status: List[str]
-        :param current_progress_status: Filter by customer progress status in the achievement. 
+        :param current_progress_status: Filter by the customer's current progress status in the achievement:  - `inprogress`: The customer has started the achievement in the current   period and has not yet reached the `target`. - `completed`: The customer has reached the `target` in the current   period. - `not_started`: The customer has not started the achievement yet, or   the previous period of a recurring achievement has ended and they have   not made progress in the new period yet. 
         :type current_progress_status: List[str]
         :param page_size: The number of items in the response.
         :type page_size: int
@@ -4020,11 +4020,11 @@ class IntegrationApi:
     @validate_call
     def get_customer_achievements_with_http_info(
         self,
-        integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
-        campaign_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Campaign IDs, separated by a comma.  **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned. ")] = None,
+        integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update   themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
+        campaign_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Campaign IDs, separated by a comma. Only achievements referenced in at least one rule of the specified running campaigns are returned.  **Note:** If no campaigns are specified, data for all running campaigns in the Application is returned. ")] = None,
         achievement_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Achievement IDs, separated by a comma.  **Note:** If no achievements are specified, data for all the achievements in the Application is returned. ")] = None,
-        achievement_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by status of the achievement.  **Note:** If the achievement status is not specified, only data for all active achievements in the Application is returned. ")] = None,
-        current_progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by customer progress status in the achievement. ")] = None,
+        achievement_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the status of the achievement:  - `active`: Currently open for participation (`fixedStartDate` is not   set or in the past, and `endDate` is not set or in the future). - `scheduled`: Starts in the future (`fixedStartDate` is in the future).  **Note:** If not specified, only `active` achievements are returned. ")] = None,
+        current_progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the customer's current progress status in the achievement:  - `inprogress`: The customer has started the achievement in the current   period and has not yet reached the `target`. - `completed`: The customer has reached the `target` in the current   period. - `not_started`: The customer has not started the achievement yet, or   the previous period of a recurring achievement has ended and they have   not made progress in the new period yet. ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The number of items in the response.")] = None,
         skip: Annotated[Optional[StrictInt], Field(description="The number of items to skip when paging through large result sets.")] = None,
         _request_timeout: Union[
@@ -4042,17 +4042,17 @@ class IntegrationApi:
     ) -> ApiResponse[GetCustomerAchievements200Response]:
         """List customer's available achievements
 
-        Retrieve all the achievements available to a given customer and their progress  in them. Use this endpoint to build an achievements page where customers can  browse the achievements they can participate in and see the details of each one.   The response contains one entry for each active achievement connected to  the Application, whether or not the customer has started it. Each entry  includes the achievement's details such as `target` and `period`, and the  customer's progress in the achievement. If the customer has not started  the achievement, `currentProgress.status` is `not_started`.   > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer's achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
+        Retrieve the achievements available to a customer and their current progress in each. Use this endpoint, for example, to build an achievements page where customers can browse achievements and track their progress.  An achievement is returned if it is connected to the Application and referenced in a rule of a running campaign, whether or not the customer has started it. By default, only active achievements are returned. To include scheduled achievements, use the `achievementStatus` parameter.  Each achievement appears only once, with the customer's progress in the current period. The response does not include progress from past periods of recurring achievements. When a period ends, the achievement's entry shows the customer's progress in the new period, or `not_started` if the customer has not made progress in it yet.  To retrieve the customer's progress in all past and current periods of an achievement, use the [List customer's achievement history](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievementHistory) endpoint. Future periods have no progress, so neither endpoint returns them.  Results are sorted by achievement ID in ascending order.  > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer's achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
 
-        :param integration_id: The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
+        :param integration_id: The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update   themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
         :type integration_id: str
-        :param campaign_ids: Filter by one or more Campaign IDs, separated by a comma.  **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned. 
+        :param campaign_ids: Filter by one or more Campaign IDs, separated by a comma. Only achievements referenced in at least one rule of the specified running campaigns are returned.  **Note:** If no campaigns are specified, data for all running campaigns in the Application is returned. 
         :type campaign_ids: List[str]
         :param achievement_ids: Filter by one or more Achievement IDs, separated by a comma.  **Note:** If no achievements are specified, data for all the achievements in the Application is returned. 
         :type achievement_ids: List[str]
-        :param achievement_status: Filter by status of the achievement.  **Note:** If the achievement status is not specified, only data for all active achievements in the Application is returned. 
+        :param achievement_status: Filter by the status of the achievement:  - `active`: Currently open for participation (`fixedStartDate` is not   set or in the past, and `endDate` is not set or in the future). - `scheduled`: Starts in the future (`fixedStartDate` is in the future).  **Note:** If not specified, only `active` achievements are returned. 
         :type achievement_status: List[str]
-        :param current_progress_status: Filter by customer progress status in the achievement. 
+        :param current_progress_status: Filter by the customer's current progress status in the achievement:  - `inprogress`: The customer has started the achievement in the current   period and has not yet reached the `target`. - `completed`: The customer has reached the `target` in the current   period. - `not_started`: The customer has not started the achievement yet, or   the previous period of a recurring achievement has ended and they have   not made progress in the new period yet. 
         :type current_progress_status: List[str]
         :param page_size: The number of items in the response.
         :type page_size: int
@@ -4114,11 +4114,11 @@ class IntegrationApi:
     @validate_call
     def get_customer_achievements_without_preload_content(
         self,
-        integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
-        campaign_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Campaign IDs, separated by a comma.  **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned. ")] = None,
+        integration_id: Annotated[StrictStr, Field(description="The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update   themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. ")],
+        campaign_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Campaign IDs, separated by a comma. Only achievements referenced in at least one rule of the specified running campaigns are returned.  **Note:** If no campaigns are specified, data for all running campaigns in the Application is returned. ")] = None,
         achievement_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by one or more Achievement IDs, separated by a comma.  **Note:** If no achievements are specified, data for all the achievements in the Application is returned. ")] = None,
-        achievement_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by status of the achievement.  **Note:** If the achievement status is not specified, only data for all active achievements in the Application is returned. ")] = None,
-        current_progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by customer progress status in the achievement. ")] = None,
+        achievement_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the status of the achievement:  - `active`: Currently open for participation (`fixedStartDate` is not   set or in the past, and `endDate` is not set or in the future). - `scheduled`: Starts in the future (`fixedStartDate` is in the future).  **Note:** If not specified, only `active` achievements are returned. ")] = None,
+        current_progress_status: Annotated[Optional[List[StrictStr]], Field(description="Filter by the customer's current progress status in the achievement:  - `inprogress`: The customer has started the achievement in the current   period and has not yet reached the `target`. - `completed`: The customer has reached the `target` in the current   period. - `not_started`: The customer has not started the achievement yet, or   the previous period of a recurring achievement has ended and they have   not made progress in the new period yet. ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The number of items in the response.")] = None,
         skip: Annotated[Optional[StrictInt], Field(description="The number of items to skip when paging through large result sets.")] = None,
         _request_timeout: Union[
@@ -4136,17 +4136,17 @@ class IntegrationApi:
     ) -> RESTResponseType:
         """List customer's available achievements
 
-        Retrieve all the achievements available to a given customer and their progress  in them. Use this endpoint to build an achievements page where customers can  browse the achievements they can participate in and see the details of each one.   The response contains one entry for each active achievement connected to  the Application, whether or not the customer has started it. Each entry  includes the achievement's details such as `target` and `period`, and the  customer's progress in the achievement. If the customer has not started  the achievement, `currentProgress.status` is `not_started`.   > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer's achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
+        Retrieve the achievements available to a customer and their current progress in each. Use this endpoint, for example, to build an achievements page where customers can browse achievements and track their progress.  An achievement is returned if it is connected to the Application and referenced in a rule of a running campaign, whether or not the customer has started it. By default, only active achievements are returned. To include scheduled achievements, use the `achievementStatus` parameter.  Each achievement appears only once, with the customer's progress in the current period. The response does not include progress from past periods of recurring achievements. When a period ends, the achievement's entry shows the customer's progress in the new period, or `not_started` if the customer has not made progress in it yet.  To retrieve the customer's progress in all past and current periods of an achievement, use the [List customer's achievement history](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievementHistory) endpoint. Future periods have no progress, so neither endpoint returns them.  Results are sorted by achievement ID in ascending order.  > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer's achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
 
-        :param integration_id: The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
+        :param integration_id: The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update   themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.  (required)
         :type integration_id: str
-        :param campaign_ids: Filter by one or more Campaign IDs, separated by a comma.  **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned. 
+        :param campaign_ids: Filter by one or more Campaign IDs, separated by a comma. Only achievements referenced in at least one rule of the specified running campaigns are returned.  **Note:** If no campaigns are specified, data for all running campaigns in the Application is returned. 
         :type campaign_ids: List[str]
         :param achievement_ids: Filter by one or more Achievement IDs, separated by a comma.  **Note:** If no achievements are specified, data for all the achievements in the Application is returned. 
         :type achievement_ids: List[str]
-        :param achievement_status: Filter by status of the achievement.  **Note:** If the achievement status is not specified, only data for all active achievements in the Application is returned. 
+        :param achievement_status: Filter by the status of the achievement:  - `active`: Currently open for participation (`fixedStartDate` is not   set or in the past, and `endDate` is not set or in the future). - `scheduled`: Starts in the future (`fixedStartDate` is in the future).  **Note:** If not specified, only `active` achievements are returned. 
         :type achievement_status: List[str]
-        :param current_progress_status: Filter by customer progress status in the achievement. 
+        :param current_progress_status: Filter by the customer's current progress status in the achievement:  - `inprogress`: The customer has started the achievement in the current   period and has not yet reached the `target`. - `completed`: The customer has reached the `target` in the current   period. - `not_started`: The customer has not started the achievement yet, or   the previous period of a recurring achievement has ended and they have   not made progress in the new period yet. 
         :type current_progress_status: List[str]
         :param page_size: The number of items in the response.
         :type page_size: int

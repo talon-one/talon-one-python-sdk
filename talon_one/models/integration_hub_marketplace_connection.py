@@ -17,25 +17,26 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
-from typing_extensions import Annotated
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from talon_one.models.integration_hub_marketplace_connection_input import IntegrationHubMarketplaceConnectionInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class IntegrationHubJobParams(BaseModel):
+class IntegrationHubMarketplaceConnection(BaseModel):
     """
-    The job type specific parameters. The `type` of the job picks the shape of the parameters.
+    IntegrationHubMarketplaceConnection
     """ # noqa: E501
-    loyalty_program_id: StrictInt = Field(description="The ID of the loyalty program the job runs for.", alias="loyaltyProgramId", json_schema_extra={"examples": [12]})
-    subledger_id: Optional[StrictStr] = Field(default=None, description="The ID of the subledger the job runs for. When not set, the job runs for all subledgers. An empty string selects the main ledger. ", alias="subledgerId", json_schema_extra={"examples": ["subledger1"]})
-    minimum_points: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=0, description="Only ledger entries with more than this number of points are included. Defaults to 0. ", alias="minimumPoints", json_schema_extra={"examples": [100]})
-    after: datetime = Field(description="The exclusive lower bound of the event window.", json_schema_extra={"examples": ["2026-12-01T00:00:00Z"]})
-    before: datetime = Field(description="The inclusive upper bound of the event window. Must be later than `after`. ", json_schema_extra={"examples": ["2026-12-31T23:59:59Z"]})
+    key: StrictStr = Field(description="The key of the connection type.", json_schema_extra={"examples": ["klaviyo-oauth"]})
+    label: StrictStr = Field(description="The label of the connection type.", json_schema_extra={"examples": ["Klaviyo OAuth 2.0"]})
+    oauth2_type: Optional[StrictStr] = Field(default=None, description="The OAuth 2.0 grant type. Absent for connections that do not use OAuth 2.0.", alias="oauth2Type", json_schema_extra={"examples": ["AUTHORIZATION_CODE"]})
+    inputs: List[IntegrationHubMarketplaceConnectionInput] = Field(description="The inputs that the user fills in for the connection.")
+    scoped_config_variable_id: Optional[StrictStr] = Field(default=None, description="The ID of the customer connection type. Set when the configuration variable takes a customer connection, which the customer creates once and links to any number of instances with `customerConnectionId`.", alias="scopedConfigVariableId", json_schema_extra={"examples": ["U2NvcGVkQ29uZmlnVmFyaWFibGU6MTIz"]})
+    scope: Optional[StrictStr] = Field(default=None, description="The scope of a customer connection type, for example `CUSTOMER`.", json_schema_extra={"examples": ["CUSTOMER"]})
+    managed_by: Optional[StrictStr] = Field(default=None, description="Who manages the connections of a customer connection type, for example `CUSTOMER` or `ORG`.", alias="managedBy", json_schema_extra={"examples": ["CUSTOMER"]})
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["loyaltyProgramId", "subledgerId", "minimumPoints", "after", "before"]
+    __properties: ClassVar[List[str]] = ["key", "label", "oauth2Type", "inputs", "scopedConfigVariableId", "scope", "managedBy"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -55,7 +56,7 @@ class IntegrationHubJobParams(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of IntegrationHubJobParams from a JSON string"""
+        """Create an instance of IntegrationHubMarketplaceConnection from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -78,6 +79,12 @@ class IntegrationHubJobParams(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in inputs (list)
+        _items = []
+        if self.inputs:
+            for _item_inputs in self.inputs:
+                _items.append(_item_inputs.to_dict() if _item_inputs is not None else None)
+            _dict['inputs'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -87,7 +94,7 @@ class IntegrationHubJobParams(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of IntegrationHubJobParams from a dict"""
+        """Create an instance of IntegrationHubMarketplaceConnection from a dict"""
         if obj is None:
             return None
 
@@ -95,11 +102,13 @@ class IntegrationHubJobParams(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "loyaltyProgramId": obj.get("loyaltyProgramId"),
-            "subledgerId": obj.get("subledgerId"),
-            "minimumPoints": obj.get("minimumPoints") if obj.get("minimumPoints") is not None else 0,
-            "after": obj.get("after"),
-            "before": obj.get("before")
+            "key": obj.get("key"),
+            "label": obj.get("label"),
+            "oauth2Type": obj.get("oauth2Type"),
+            "inputs": [IntegrationHubMarketplaceConnectionInput.from_dict(_item) for _item in obj["inputs"]] if obj.get("inputs") is not None else None,
+            "scopedConfigVariableId": obj.get("scopedConfigVariableId"),
+            "scope": obj.get("scope"),
+            "managedBy": obj.get("managedBy")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

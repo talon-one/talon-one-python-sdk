@@ -43,8 +43,8 @@ class TestCustomEffect(unittest.TestCase):
                     56
                     ],
                 is_per_item = True,
-                name = 'AXyB u   h9cRnacyv IL9 WTpJZ',
-                title = '=].]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]',
+                name = 'AWyA u   h8cQnacyv HK 8 VSpIY',
+                title = '; ],]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]',
                 payload = '',
                 description = '',
                 enabled = True,
@@ -63,8 +63,8 @@ class TestCustomEffect(unittest.TestCase):
                 application_ids = [
                     56
                     ],
-                name = 'AXyB u   h9cRnacyv IL9 WTpJZ',
-                title = '=].]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]',
+                name = 'AWyA u   h8cQnacyv HK 8 VSpIY',
+                title = '; ],]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]',
                 payload = '',
                 enabled = True,
                 created_by = 216,

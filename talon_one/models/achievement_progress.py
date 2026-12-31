@@ -28,7 +28,7 @@ class AchievementProgress(BaseModel):
     """
     The current progress of the customer in the achievement.
     """ # noqa: E501
-    status: StrictStr = Field(description="The status of the achievement.", json_schema_extra={"examples": ["completed"]})
+    status: StrictStr = Field(description="The status of the customer's progress in the achievement:  - `inprogress`: The customer has started the achievement and has not yet   reached the target. - `completed`: The customer has reached the target. - `expired`: The period ended before the customer reached the target. - `not_started`: The customer has not started the achievement yet, or the previous period of a recurring achievement has ended and they have not made progress in the new period yet. ", json_schema_extra={"examples": ["completed"]})
     progress: Union[StrictFloat, StrictInt] = Field(description="The current progress of the customer in the achievement.", json_schema_extra={"examples": [10]})
     start_date: Optional[datetime] = Field(default=None, description="Timestamp at which the customer started the achievement.", alias="startDate", json_schema_extra={"examples": ["2024-01-01T15:04:05Z07:00"]})
     completion_date: Optional[datetime] = Field(default=None, description="Timestamp at which point the customer completed the achievement.", alias="completionDate", json_schema_extra={"examples": ["2024-01-15T15:04:05Z07:00"]})

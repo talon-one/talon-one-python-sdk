@@ -37,12 +37,22 @@ class TestNewIntegrationHubJob(unittest.TestCase):
             return NewIntegrationHubJob(
                 type = 'expiring_points',
                 batch_size = 1000,
-                params = None
+                params = talon_one.models.integration_hub_expiring_points_job_params.IntegrationHubExpiringPointsJobParams(
+                    loyalty_program_id = 12, 
+                    subledger_id = 'subledger1', 
+                    minimum_points = 100, 
+                    after = '2026-12-01T00:00:00Z', 
+                    before = '2026-12-31T23:59:59Z', )
             )
         else:
             return NewIntegrationHubJob(
                 type = 'expiring_points',
-                params = None,
+                params = talon_one.models.integration_hub_expiring_points_job_params.IntegrationHubExpiringPointsJobParams(
+                    loyalty_program_id = 12, 
+                    subledger_id = 'subledger1', 
+                    minimum_points = 100, 
+                    after = '2026-12-01T00:00:00Z', 
+                    before = '2026-12-31T23:59:59Z', ),
         )
         """
 

@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from talon_one.models.integration_hub_job_params import IntegrationHubJobParams
+from talon_one.models.integration_hub_expiring_points_job_params import IntegrationHubExpiringPointsJobParams
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class NewIntegrationHubJob(BaseModel):
     """ # noqa: E501
     type: StrictStr = Field(description="The type of integration hub job.", json_schema_extra={"examples": ["expiring_points"]})
     batch_size: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=1000, description="The number of events processed per batch.", alias="batchSize", json_schema_extra={"examples": [1000]})
-    params: IntegrationHubJobParams
+    params: IntegrationHubExpiringPointsJobParams
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "batchSize", "params"]
 
@@ -105,7 +105,7 @@ class NewIntegrationHubJob(BaseModel):
         _obj = cls.model_validate({
             "type": obj.get("type"),
             "batchSize": obj.get("batchSize") if obj.get("batchSize") is not None else 1000,
-            "params": IntegrationHubJobParams.from_dict(obj["params"]) if obj.get("params") is not None else None
+            "params": IntegrationHubExpiringPointsJobParams.from_dict(obj["params"]) if obj.get("params") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

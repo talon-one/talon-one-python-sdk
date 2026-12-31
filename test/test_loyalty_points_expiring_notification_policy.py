@@ -37,7 +37,7 @@ class TestLoyaltyPointsExpiringNotificationPolicy(unittest.TestCase):
             return LoyaltyPointsExpiringNotificationPolicy(
                 name = 'Notification to Google',
                 triggers = [
-                    talon_one.models.loyalty_card_points_expiring_notification_trigger.LoyaltyCardPointsExpiringNotificationTrigger(
+                    talon_one.models.loyalty_points_expiring_notification_trigger.LoyaltyPointsExpiringNotificationTrigger(
                         amount = 1, 
                         period = 'w', )
                     ],
@@ -48,7 +48,7 @@ class TestLoyaltyPointsExpiringNotificationPolicy(unittest.TestCase):
             return LoyaltyPointsExpiringNotificationPolicy(
                 name = 'Notification to Google',
                 triggers = [
-                    talon_one.models.loyalty_card_points_expiring_notification_trigger.LoyaltyCardPointsExpiringNotificationTrigger(
+                    talon_one.models.loyalty_points_expiring_notification_trigger.LoyaltyPointsExpiringNotificationTrigger(
                         amount = 1, 
                         period = 'w', )
                     ],
